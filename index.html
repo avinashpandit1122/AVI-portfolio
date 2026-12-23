@@ -1,0 +1,1550 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Avinash Pandit — Healthcare × AI × Technology × Creativity</title>
+    <meta
+      name="description"
+      content="Personal portfolio of Avinash Pandit. Exploring the intersection of healthcare, artificial intelligence, technology, and human-centered product creation."
+    />
+
+    <!-- OpenGraph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Avinash Pandit — I Build Ideas Into Experiences That Matter." />
+    <meta
+      property="og:description"
+      content="Exploring the intersection of human needs and emerging technology across healthcare, AI, digital products, and creative media."
+    />
+    <meta property="og:site_name" content="Avinash Pandit" />
+    <meta property="og:locale" content="en_US" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Avinash Pandit — Healthcare × AI × Technology" />
+    <meta
+      name="twitter:description"
+      content="Exploring the intersection of human needs and emerging technology. Ideas, experiments, and concepts by Avinash Pandit."
+    />
+
+    <!-- JSON-LD Person Schema -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Avinash Pandit",
+        "description": "Exploring the intersection of human needs and emerging technology across healthcare, artificial intelligence, product development, and communication.",
+        "sameAs": ["https://www.linkedin.com/in/avinash-pandit-healthcare-research-ai"],
+        "knowsAbout": [
+          "Healthcare",
+          "Artificial Intelligence",
+          "Digital Health",
+          "Pharmaceutical Sciences",
+          "Product Development",
+          "Mobile Applications",
+          "Technology Innovation",
+          "Communication and Media"
+        ]
+      }
+    </script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="./tailwind.css" />
+  </head>
+  <body class="bg-white text-[#0F172A] selection:bg-[#84CC16]/30 selection:text-[#0F172A]">
+    <!-- Top Scroll Progress Bar -->
+    <div
+      id="scroll-progress-bar"
+      aria-hidden="true"
+      class="fixed top-0 left-0 z-[90] h-[3px] w-full origin-left bg-gradient-to-r from-[#65E61C] via-[#65A30D] to-[#15803D]"
+      style="transform: scaleX(0);"
+    ></div>
+    <!-- Skip Link -->
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-full focus:bg-[#15803D] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+    >
+      Skip to main content
+    </a>
+
+    <!-- Custom Desktop Cursor (pointer-events: none) -->
+    <div id="custom-cursor-dot" aria-hidden="true"></div>
+    <div id="custom-cursor-ring" aria-hidden="true">
+      <span id="custom-cursor-label">VIEW</span>
+    </div>
+
+    <!-- Floating Glass Navigation Header -->
+    <header class="fixed top-4 right-0 left-0 z-50 flex justify-center px-4">
+      <nav
+        aria-label="Primary navigation"
+        class="glass-panel flex w-full max-w-md items-center justify-between rounded-full px-5 py-2.5 md:w-fit md:max-w-none md:justify-center md:gap-5"
+      >
+        <a
+          href="#home"
+          class="font-display text-lg font-extrabold tracking-tight text-[#0F172A]"
+          aria-label="Avinash Pandit — Home"
+        >
+          AP<span class="text-[#65A30D]">.</span>
+        </a>
+
+        <span class="hidden h-4 w-[1px] bg-[#0F172A]/15 md:block" aria-hidden="true"></span>
+
+        <!-- Desktop Links -->
+        <ul class="hidden items-center justify-center gap-1 md:flex">
+          <li>
+            <a data-nav-link href="#home" aria-current="location" class="rounded-full bg-[#84CC16]/20 px-3.5 py-1.5 text-sm font-medium text-[#0F172A] transition-colors">Home</a>
+          </li>
+          <li>
+            <a data-nav-link href="#about" class="rounded-full px-3.5 py-1.5 text-sm font-medium text-[#475569] transition-colors hover:text-[#0F172A]">About</a>
+          </li>
+          <li>
+            <a data-nav-link href="#expertise" class="rounded-full px-3.5 py-1.5 text-sm font-medium text-[#475569] transition-colors hover:text-[#0F172A]">Expertise</a>
+          </li>
+          <li>
+            <a data-nav-link href="#projects" class="rounded-full px-3.5 py-1.5 text-sm font-medium text-[#475569] transition-colors hover:text-[#0F172A]">Projects</a>
+          </li>
+          <li>
+            <a data-nav-link href="#journey" class="rounded-full px-3.5 py-1.5 text-sm font-medium text-[#475569] transition-colors hover:text-[#0F172A]">Journey</a>
+          </li>
+          <li>
+            <a data-nav-link href="#connect" class="rounded-full px-3.5 py-1.5 text-sm font-medium text-[#475569] transition-colors hover:text-[#0F172A]">Connect</a>
+          </li>
+        </ul>
+
+        <!-- Mobile Menu Button -->
+        <button
+          id="mobile-menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobile-nav-drawer"
+          aria-label="Open navigation menu"
+          class="inline-flex items-center justify-center rounded-full border border-[#0F172A]/10 bg-[#F4FAF0] p-2 text-[#0F172A] md:hidden"
+        >
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </nav>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div
+      id="mobile-nav-drawer"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Mobile navigation"
+      class="fixed inset-0 z-[70] hidden flex-col justify-between bg-white/95 p-6 backdrop-blur-xl md:hidden"
+    >
+      <div class="flex items-center justify-between">
+        <span class="font-display text-xl font-extrabold text-[#0F172A]">AP<span class="text-[#65A30D]">.</span></span>
+        <button
+          id="mobile-menu-close"
+          type="button"
+          aria-label="Close navigation menu"
+          class="rounded-full border border-[#0F172A]/10 bg-[#F4FAF0] p-2.5 text-[#0F172A]"
+        >
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 6 6 18M6 6l12 12" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+      <ul class="flex flex-col gap-5">
+        <li><a data-mobile-nav-link href="#home" class="font-display text-3xl font-bold text-[#0F172A]">Home</a></li>
+        <li><a data-mobile-nav-link href="#about" class="font-display text-3xl font-bold text-[#334155] hover:text-[#15803D]">About</a></li>
+        <li><a data-mobile-nav-link href="#expertise" class="font-display text-3xl font-bold text-[#334155] hover:text-[#15803D]">Expertise</a></li>
+        <li><a data-mobile-nav-link href="#projects" class="font-display text-3xl font-bold text-[#334155] hover:text-[#15803D]">Projects</a></li>
+        <li><a data-mobile-nav-link href="#journey" class="font-display text-3xl font-bold text-[#334155] hover:text-[#15803D]">Journey</a></li>
+        <li><a data-mobile-nav-link href="#connect" class="font-display text-3xl font-bold text-[#334155] hover:text-[#15803D]">Connect</a></li>
+      </ul>
+      <p class="font-mono-tech text-xs text-[#475569]">Healthcare × AI × Technology × Creativity</p>
+    </div>
+
+    <main id="main-content">
+      <!-- SECTION 1: HERO -->
+      <section
+        id="home"
+        class="relative flex min-h-[100svh] items-center overflow-hidden bg-white pt-28 pb-20"
+      >
+        <div class="bg-arch-grid pointer-events-none absolute inset-0 opacity-80" aria-hidden="true"></div>
+        <div
+          id="hero-spotlight"
+          class="pointer-events-none absolute inset-0 transition-opacity duration-300"
+          style="background: radial-gradient(480px circle at 50% 45%, rgba(132,204,22,0.22) 0%, rgba(34,197,94,0.10) 42%, transparent 74%);"
+          aria-hidden="true"
+        ></div>
+        <canvas id="neural-canvas" class="pointer-events-none absolute inset-0 h-full w-full" aria-hidden="true"></canvas>
+
+        <div class="relative z-10 mx-auto w-full max-w-6xl px-5 sm:px-8">
+          <div class="mx-auto flex max-w-4xl flex-col items-center text-center">
+            <!-- Interactive Identity Pillar Switcher -->
+            <div
+              class="mb-4 inline-flex flex-wrap items-center justify-center gap-1.5 rounded-full border border-[#65A30D]/30 bg-white/80 p-1.5 shadow-sm backdrop-blur-md"
+              role="group"
+              aria-label="Explore core identity pillars"
+            >
+              <button
+                type="button"
+                data-hero-pillar="healthcare"
+                aria-pressed="true"
+                class="rounded-full bg-[#ECFCCB] px-3.5 py-1 font-mono-tech text-xs font-semibold text-[#3F6212] transition-all"
+              >
+                Healthcare
+              </button>
+              <span class="text-xs text-[#65A30D]" aria-hidden="true">×</span>
+              <button
+                type="button"
+                data-hero-pillar="ai"
+                aria-pressed="false"
+                class="rounded-full px-3.5 py-1 font-mono-tech text-xs font-medium text-[#475569] transition-all hover:text-[#15803D]"
+              >
+                AI
+              </button>
+              <span class="text-xs text-[#65A30D]" aria-hidden="true">×</span>
+              <button
+                type="button"
+                data-hero-pillar="technology"
+                aria-pressed="false"
+                class="rounded-full px-3.5 py-1 font-mono-tech text-xs font-medium text-[#475569] transition-all hover:text-[#15803D]"
+              >
+                Technology
+              </button>
+              <span class="text-xs text-[#65A30D]" aria-hidden="true">×</span>
+              <button
+                type="button"
+                data-hero-pillar="creativity"
+                aria-pressed="false"
+                class="rounded-full px-3.5 py-1 font-mono-tech text-xs font-medium text-[#475569] transition-all hover:text-[#15803D]"
+              >
+                Creativity
+              </button>
+            </div>
+
+            <p
+              id="hero-pillar-caption"
+              aria-live="polite"
+              class="font-mono-tech mb-5 min-h-[1.25rem] text-xs text-[#15803D] transition-opacity duration-200"
+            >
+              Grounded in B.Pharm — designing calmer, faster care coordination.
+            </p>
+
+            <p class="font-mono-tech mb-4 text-xs font-semibold tracking-[0.22em] text-[#15803D] uppercase sm:text-sm">
+              AVINASH PANDIT
+            </p>
+
+            <h1 class="font-display mb-6 text-[clamp(2.5rem,6.2vw,5.4rem)] leading-[1.03] font-extrabold tracking-[-0.03em] text-[#0F172A]">
+              <span class="hero-word-mask"><span class="hero-word" style="animation-delay: 0.08s;">I</span></span>
+              <span class="hero-word-mask"><span class="hero-word" style="animation-delay: 0.16s;">Build</span></span>
+              <span class="hero-word-mask"><span class="hero-word" style="animation-delay: 0.24s;">Ideas</span></span>
+              <span class="hero-word-mask"><span class="hero-word" style="animation-delay: 0.32s;">Into</span></span>
+              <br class="hidden sm:inline" />
+              <span class="hero-word-mask"><span class="hero-word gradient-text" style="animation-delay: 0.44s;">Experiences</span></span>
+              <span class="hero-word-mask"><span class="hero-word gradient-text" style="animation-delay: 0.54s;">That</span></span>
+              <span class="hero-word-mask"><span class="hero-word gradient-text" style="animation-delay: 0.64s;">Matter.</span></span>
+            </h1>
+
+            <p class="mx-auto mb-10 max-w-2xl text-lg leading-relaxed text-[#334155] sm:text-xl">
+              Exploring the intersection of human needs and emerging technology.
+            </p>
+
+            <div class="mb-12 flex flex-wrap items-center justify-center gap-4">
+              <a
+                href="#projects"
+                data-magnetic
+                class="magnetic-btn gradient-btn inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold text-white"
+              >
+                Explore My Work
+                <span aria-hidden="true">→</span>
+              </a>
+              <a
+                href="#connect"
+                data-magnetic
+                class="magnetic-btn glass-panel inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold text-[#0F172A] transition-colors hover:border-[#65A30D]/50 hover:bg-[#F4FAF0]"
+              >
+                Let's Connect
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Subtle Scroll Indicator -->
+        <a
+          href="#anatomy"
+          aria-label="Scroll to Human Skeleton Portfolio Anatomy"
+          class="absolute bottom-7 left-1/2 flex -translate-x-1/2 flex-col items-center gap-2 text-[#475569] transition-colors hover:text-[#15803D]"
+        >
+          <span class="font-mono-tech text-[10px] tracking-[0.2em]">SCROLL</span>
+          <span class="relative h-9 w-[1px] overflow-hidden bg-[#0F172A]/15">
+            <span class="scroll-pulse absolute top-0 left-0 h-4 w-full bg-[#65A30D]"></span>
+          </span>
+        </a>
+      </section>
+
+      <!-- FULL-VIEWPORT INTERACTIVE HUMAN SKELETON ANATOMY -->
+      <section
+        id="anatomy"
+        class="relative flex min-h-[100svh] w-full flex-col justify-center overflow-hidden bg-[#F4FAF0]/60 py-20 transition-colors duration-300"
+      >
+        <div
+          id="skeleton-atlas-card"
+          class="mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center px-5 text-left sm:px-10"
+        >
+          <div class="mb-8 flex flex-wrap items-center justify-between gap-3 border-b border-[#0F172A]/[0.08] pb-4">
+            <div class="flex items-center gap-2.5">
+              <span class="h-2.5 w-2.5 rounded-full bg-[#65E61C] shadow-[0_0_10px_#65E61C]"></span>
+              <span id="skeleton-atlas-title" class="font-mono-tech text-xs font-semibold uppercase tracking-wider text-[#15803D] sm:text-sm">
+                Human Skeleton · Portfolio Anatomy
+              </span>
+            </div>
+            <button
+              id="skeleton-xray-toggle"
+              type="button"
+              aria-pressed="false"
+              class="rounded-full border border-[#65A30D]/40 bg-[#ECFCCB] px-4 py-1.5 font-mono-tech text-xs font-semibold text-[#3F6212] transition-colors hover:bg-[#65A30D] hover:text-white"
+            >
+              Parrot X-Ray: OFF
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
+            <!-- Anatomical SVG Human Skeleton -->
+            <div id="skeleton-stage-box" class="relative flex flex-col items-center justify-center overflow-visible p-3 lg:col-span-6">
+              <svg
+                id="human-skeleton-svg"
+                viewBox="0 0 240 420"
+                overflow="visible"
+                style="touch-action: none; overflow: visible;"
+                class="relative z-20 h-[52vh] w-auto cursor-grab overflow-visible select-none active:cursor-grabbing sm:h-[64vh]"
+                aria-label="Interactive movable human skeleton portfolio map"
+              >
+                    <!-- Subtle Clinical Axis & Measurement Ticks -->
+                    <g opacity="0.22" pointer-events="none">
+                      <line x1="120" y1="8" x2="120" y2="412" stroke="#65A30D" stroke-width="0.75" stroke-dasharray="3 4" />
+                      <line x1="20" y1="112" x2="220" y2="112" stroke="#65A30D" stroke-width="0.6" stroke-dasharray="2 4" />
+                      <line x1="20" y1="215" x2="220" y2="215" stroke="#65A30D" stroke-width="0.6" stroke-dasharray="2 4" />
+                      <circle cx="120" cy="112" r="76" fill="none" stroke="#65A30D" stroke-width="0.5" stroke-dasharray="2 5" />
+                    </g>
+
+                    <!-- 1. CRANIUM & MANDIBLE (Articulated Head Joint) -->
+                    <g id="sk-joint-head">
+                    <g data-bone="cranium" tabindex="0" role="button" aria-label="Cranium: A Little About Me" class="cursor-pointer transition-opacity duration-200">
+                      <!-- Cranium Dome -->
+                      <path
+                        d="M 120 14 C 101 14, 91 27, 92 42 C 92 50, 96 55, 99 58 L 101 66 C 101 72, 108 76, 120 76 C 132 76, 139 72, 139 66 L 141 58 C 144 55, 148 50, 148 42 C 149 27, 139 14, 120 14 Z"
+                        fill="rgba(132,204,22,0.12)"
+                        stroke="#0F172A"
+                        stroke-width="1.6"
+                        stroke-linejoin="round"
+                      />
+                      <!-- Zygomatic Arches / Cheekbones -->
+                      <path d="M 96 47 Q 104 52 110 49 M 144 47 Q 136 52 130 49" fill="none" stroke="#0F172A" stroke-width="1.1" />
+                      <!-- Orbital Sockets -->
+                      <ellipse cx="109" cy="41" rx="6" ry="5.5" fill="rgba(15,23,42,0.08)" stroke="#0F172A" stroke-width="1.4" />
+                      <ellipse cx="131" cy="41" rx="6" ry="5.5" fill="rgba(15,23,42,0.08)" stroke="#0F172A" stroke-width="1.4" />
+                      <!-- Nasal Aperture -->
+                      <path d="M 120 46 L 117 55 L 123 55 Z" fill="rgba(15,23,42,0.1)" stroke="#0F172A" stroke-width="1.1" stroke-linejoin="round" />
+                      <!-- Maxilla / Teeth Line & Jaw -->
+                      <path d="M 108 61 Q 120 64 132 61" fill="none" stroke="#0F172A" stroke-width="1.2" />
+                      <path d="M 111 66 Q 120 69 129 66" fill="none" stroke="#0F172A" stroke-width="1.1" />
+                      <!-- Cranial Suture -->
+                      <path d="M 120 16 L 120 26" stroke="#65A30D" stroke-width="1" stroke-dasharray="2 2" />
+                    </g>
+                    </g>
+
+                    <!-- 2. VERTEBRAL COLUMN (SPINE) -->
+                    <g data-bone="spine" tabindex="0" role="button" aria-label="Spine: My Journey" class="cursor-pointer transition-opacity duration-200">
+                      <!-- Cervical & Lumbar Spine Blocks -->
+                      <rect x="115" y="77" width="10" height="5" rx="1.5" fill="rgba(132,204,22,0.18)" stroke="#0F172A" stroke-width="1.2" />
+                      <rect x="115" y="84" width="10" height="5" rx="1.5" fill="rgba(132,204,22,0.18)" stroke="#0F172A" stroke-width="1.2" />
+                      <rect x="114" y="156" width="12" height="6" rx="1.5" fill="rgba(132,204,22,0.18)" stroke="#0F172A" stroke-width="1.2" />
+                      <rect x="114" y="164" width="12" height="6" rx="1.5" fill="rgba(132,204,22,0.18)" stroke="#0F172A" stroke-width="1.2" />
+                      <rect x="114" y="172" width="12" height="6" rx="1.5" fill="rgba(132,204,22,0.18)" stroke="#0F172A" stroke-width="1.2" />
+                      <rect x="113" y="180" width="14" height="6" rx="1.5" fill="rgba(132,204,22,0.18)" stroke="#0F172A" stroke-width="1.2" />
+                      <rect x="113" y="188" width="14" height="6" rx="1.5" fill="rgba(132,204,22,0.18)" stroke="#0F172A" stroke-width="1.2" />
+                      <!-- Central Spinal Axis -->
+                      <line x1="120" y1="77" x2="120" y2="196" stroke="#65A30D" stroke-width="1.4" />
+                    </g>
+
+                    <!-- 3. CLAVICLES, STERNUM & RIBCAGE (THORAX) -->
+                    <g data-bone="thorax" tabindex="0" role="button" aria-label="Ribcage: What I Explore" class="cursor-pointer transition-opacity duration-200">
+                      <!-- S-Curved Clavicles -->
+                      <path d="M 116 90 C 102 84, 88 92, 74 91" fill="none" stroke="#0F172A" stroke-width="2.2" stroke-linecap="round" />
+                      <path d="M 124 90 C 138 84, 152 92, 166 91" fill="none" stroke="#0F172A" stroke-width="2.2" stroke-linecap="round" />
+                      <!-- Manubrium & Sternum -->
+                      <path d="M 114 91 L 126 91 L 123 102 L 122 142 L 120 148 L 118 142 L 117 102 Z" fill="rgba(132,204,22,0.22)" stroke="#0F172A" stroke-width="1.4" stroke-linejoin="round" />
+                      <!-- 7 Pairs of Anatomically Curved Ribs -->
+                      <path d="M 116 96 C 96 93, 86 101, 90 107 C 94 111, 108 109, 117 107" fill="none" stroke="#0F172A" stroke-width="1.4" />
+                      <path d="M 124 96 C 144 93, 154 101, 150 107 C 146 111, 132 109, 123 107" fill="none" stroke="#0F172A" stroke-width="1.4" />
+
+                      <path d="M 116 104 C 91 101, 80 112, 85 119 C 90 123, 107 120, 117 117" fill="none" stroke="#0F172A" stroke-width="1.4" />
+                      <path d="M 124 104 C 149 101, 160 112, 155 119 C 150 123, 133 120, 123 117" fill="none" stroke="#0F172A" stroke-width="1.4" />
+
+                      <path d="M 117 114 C 87 112, 78 124, 84 131 C 91 136, 108 131, 118 127" fill="none" stroke="#0F172A" stroke-width="1.4" />
+                      <path d="M 123 114 C 153 112, 162 124, 156 131 C 149 136, 132 131, 122 127" fill="none" stroke="#0F172A" stroke-width="1.4" />
+
+                      <path d="M 117 124 C 88 123, 81 136, 89 143 C 96 147, 110 140, 118 137" fill="none" stroke="#0F172A" stroke-width="1.4" />
+                      <path d="M 123 124 C 152 123, 159 136, 151 143 C 144 147, 130 140, 122 137" fill="none" stroke="#0F172A" stroke-width="1.4" />
+
+                      <path d="M 118 134 C 92 135, 87 147, 96 152 C 102 155, 112 148, 118 145" fill="none" stroke="#0F172A" stroke-width="1.35" />
+                      <path d="M 122 134 C 148 135, 153 147, 144 152 C 138 155, 128 148, 122 145" fill="none" stroke="#0F172A" stroke-width="1.35" />
+
+                      <!-- Floating Ribs -->
+                      <path d="M 115 147 C 102 150, 96 156, 94 160" fill="none" stroke="#0F172A" stroke-width="1.25" stroke-linecap="round" />
+                      <path d="M 125 147 C 138 150, 144 156, 146 160" fill="none" stroke="#0F172A" stroke-width="1.25" stroke-linecap="round" />
+                    </g>
+
+                    <!-- 4. HUMERUS, RADIUS/ULNA & ARTICULATED HANDS -->
+                    <g data-bone="hands" tabindex="0" role="button" aria-label="Arms and Hands: Ideas, Experiments and Real Projects" class="cursor-pointer transition-opacity duration-200">
+                      <!-- Left Arm Joint -->
+                      <g id="sk-joint-left-arm">
+                        <circle cx="74" cy="95" r="5" fill="rgba(132,204,22,0.18)" stroke="#0F172A" stroke-width="1.4" />
+                        <path d="M 71 99 L 58 156 L 63 158 L 76 100 Z" fill="rgba(132,204,22,0.1)" stroke="#0F172A" stroke-width="1.3" />
+                        <!-- Left Forearm Joint -->
+                        <g id="sk-joint-left-forearm">
+                          <circle cx="60" cy="159" r="3.5" fill="#65A30D" />
+                          <line x1="58" y1="162" x2="48" y2="216" stroke="#0F172A" stroke-width="1.5" stroke-linecap="round" />
+                          <line x1="62" y1="162" x2="53" y2="216" stroke="#0F172A" stroke-width="1.3" stroke-linecap="round" />
+                          <rect x="46" y="217" width="9" height="6" rx="2" fill="rgba(132,204,22,0.22)" stroke="#0F172A" stroke-width="1.2" />
+                          <path d="M 46 223 L 43 234 M 48 223 L 46 238 M 50 223 L 50 240 M 52 223 L 53 238 M 55 221 L 58 231" stroke="#0F172A" stroke-width="1.2" stroke-linecap="round" />
+                        </g>
+                      </g>
+
+                      <!-- Right Arm Joint -->
+                      <g id="sk-joint-right-arm">
+                        <circle cx="166" cy="95" r="5" fill="rgba(132,204,22,0.18)" stroke="#0F172A" stroke-width="1.4" />
+                        <path d="M 164 100 L 177 158 L 182 156 L 169 99 Z" fill="rgba(132,204,22,0.1)" stroke="#0F172A" stroke-width="1.3" />
+                        <!-- Right Forearm Joint -->
+                        <g id="sk-joint-right-forearm">
+                          <circle cx="180" cy="159" r="3.5" fill="#65A30D" />
+                          <line x1="178" y1="162" x2="187" y2="216" stroke="#0F172A" stroke-width="1.3" stroke-linecap="round" />
+                          <line x1="182" y1="162" x2="192" y2="216" stroke="#0F172A" stroke-width="1.5" stroke-linecap="round" />
+                          <rect x="185" y="217" width="9" height="6" rx="2" fill="rgba(132,204,22,0.22)" stroke="#0F172A" stroke-width="1.2" />
+                          <path d="M 185 221 L 182 231 M 188 223 L 187 238 M 190 223 L 190 240 M 192 223 L 194 238 M 194 223 L 197 234" stroke="#0F172A" stroke-width="1.2" stroke-linecap="round" />
+                        </g>
+                      </g>
+                    </g>
+
+                    <!-- 5. PELVIC GIRDLE (ILIAC CRESTS & SACRUM) -->
+                    <g data-bone="pelvis" tabindex="0" role="button" aria-label="Pelvis: Connect and Collaborate" class="cursor-pointer transition-opacity duration-200">
+                      <!-- Left & Right Iliac Wings -->
+                      <path
+                        d="M 114 196 C 102 188, 86 190, 84 204 C 82 216, 91 226, 98 232 C 104 236, 114 232, 118 224 L 122 224 C 126 232, 136 236, 142 232 C 149 226, 158 216, 156 204 C 154 190, 138 188, 126 196 Z"
+                        fill="rgba(132,204,22,0.16)"
+                        stroke="#0F172A"
+                        stroke-width="1.6"
+                        stroke-linejoin="round"
+                      />
+                      <!-- Sacrum -->
+                      <path d="M 113 196 L 127 196 L 120 218 Z" fill="rgba(101,163,13,0.22)" stroke="#0F172A" stroke-width="1.2" />
+                      <!-- Obturator Foramina -->
+                      <ellipse cx="106" cy="222" rx="5" ry="4" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.1" />
+                      <ellipse cx="134" cy="222" rx="5" ry="4" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.1" />
+                    </g>
+
+                    <!-- 6. FEMURS, PATELLAE, TIBIA/FIBULA & FEET -->
+                    <g data-bone="legs" tabindex="0" role="button" aria-label="Legs: Beyond the Screen Journal" class="cursor-pointer transition-opacity duration-200">
+                      <g id="sk-joint-left-leg">
+                        <circle cx="95" cy="224" r="5" fill="rgba(132,204,22,0.18)" stroke="#0F172A" stroke-width="1.4" />
+                        <path d="M 88 226 L 94 304 L 101 304 L 96 226 Z" fill="rgba(132,204,22,0.1)" stroke="#0F172A" stroke-width="1.4" />
+                        <ellipse cx="97" cy="308" rx="4.5" ry="4" fill="#65A30D" stroke="#0F172A" stroke-width="1.1" />
+                        <path d="M 94 313 L 94 388 L 99 388 L 100 313 Z" fill="rgba(132,204,22,0.1)" stroke="#0F172A" stroke-width="1.35" />
+                        <line x1="90" y1="316" x2="91" y2="386" stroke="#0F172A" stroke-width="1.2" stroke-linecap="round" />
+                        <path d="M 90 390 L 99 390 L 102 400 L 82 400 Z" fill="rgba(132,204,22,0.18)" stroke="#0F172A" stroke-width="1.4" stroke-linejoin="round" />
+                      </g>
+
+                      <g id="sk-joint-right-leg">
+                        <circle cx="145" cy="224" r="5" fill="rgba(132,204,22,0.18)" stroke="#0F172A" stroke-width="1.4" />
+                        <path d="M 144 226 L 139 304 L 146 304 L 152 226 Z" fill="rgba(132,204,22,0.1)" stroke="#0F172A" stroke-width="1.4" />
+                        <ellipse cx="143" cy="308" rx="4.5" ry="4" fill="#65A30D" stroke="#0F172A" stroke-width="1.1" />
+                        <path d="M 140 313 L 141 388 L 146 388 L 146 313 Z" fill="rgba(132,204,22,0.1)" stroke="#0F172A" stroke-width="1.35" />
+                        <line x1="150" y1="316" x2="149" y2="386" stroke="#0F172A" stroke-width="1.2" stroke-linecap="round" />
+                        <path d="M 141 390 L 150 390 L 158 400 L 138 400 Z" fill="rgba(132,204,22,0.18)" stroke="#0F172A" stroke-width="1.4" stroke-linejoin="round" />
+                      </g>
+                    </g>
+
+                    <!-- Active Hotspot Pulse Ring -->
+                    <circle
+                      id="skeleton-hotspot-ring"
+                      cx="120"
+                      cy="42"
+                      r="16"
+                      fill="none"
+                      stroke="#65E61C"
+                      stroke-width="2"
+                      stroke-dasharray="4 3"
+                      opacity="0.95"
+                    />
+                  </svg>
+
+                  <!-- Pose & Position Controls -->
+                  <div class="mt-2 flex flex-wrap justify-center gap-1" role="group" aria-label="Skeleton pose presets">
+                    <button type="button" data-skeleton-pose="idle" aria-pressed="true" class="rounded-full border border-[#65A30D]/50 bg-[#ECFCCB] px-2.5 py-0.5 font-mono-tech text-[10px] font-semibold text-[#3F6212]">Idle</button>
+                    <button type="button" data-skeleton-pose="wave" aria-pressed="false" class="rounded-full border border-[#0F172A]/10 bg-white px-2.5 py-0.5 font-mono-tech text-[10px] text-[#475569]">Wave</button>
+                    <button type="button" data-skeleton-pose="thinker" aria-pressed="false" class="rounded-full border border-[#0F172A]/10 bg-white px-2.5 py-0.5 font-mono-tech text-[10px] text-[#475569]">Think</button>
+                    <button type="button" data-skeleton-pose="builder" aria-pressed="false" class="rounded-full border border-[#0F172A]/10 bg-white px-2.5 py-0.5 font-mono-tech text-[10px] text-[#475569]">Build</button>
+                    <button type="button" id="skeleton-reset-pos" class="hidden rounded-full border border-[#65A30D]/40 bg-[#F4FAF0] px-2.5 py-0.5 font-mono-tech text-[10px] font-medium text-[#15803D]">Reset</button>
+                  </div>
+                  <p class="mt-1 font-mono-tech text-[10px] text-[#475569]">
+                    Gravity ON · Lift &amp; release any limb
+                  </p>
+                </div>
+
+            <!-- Live Anatomical Inspector -->
+            <div class="flex flex-col justify-between space-y-6 lg:col-span-6">
+              <div>
+                <span id="bone-badge" class="mb-3 inline-block rounded-full border border-[#65A30D]/40 bg-[#ECFCCB] px-3.5 py-1 font-mono-tech text-xs font-semibold text-[#3F6212]">
+                  CRANIUM · IDENTITY
+                </span>
+                <h2 id="bone-title" class="font-display mb-3 text-3xl font-bold text-[#0F172A] sm:text-4xl">
+                  Mindset &amp; B.Pharm Lens
+                </h2>
+                <p id="bone-desc" class="max-w-xl text-base leading-relaxed text-[#334155] sm:text-lg">
+                  Where pharmaceutical sciences meet curiosity, human empathy, and creative problem-solving.
+                </p>
+              </div>
+
+              <!-- Quick Bone Selector Pills -->
+              <div class="flex flex-wrap gap-2" role="group" aria-label="Select skeleton region">
+                <button type="button" data-bone-pill="cranium" class="rounded-full border border-[#65A30D]/60 bg-[#ECFCCB] px-3.5 py-1.5 font-mono-tech text-xs font-semibold text-[#3F6212]">Cranium</button>
+                <button type="button" data-bone-pill="thorax" class="rounded-full border border-[#0F172A]/10 bg-white px-3.5 py-1.5 font-mono-tech text-xs text-[#475569]">Ribcage</button>
+                <button type="button" data-bone-pill="hands" class="rounded-full border border-[#0F172A]/10 bg-white px-3.5 py-1.5 font-mono-tech text-xs text-[#475569]">Hands</button>
+                <button type="button" data-bone-pill="spine" class="rounded-full border border-[#0F172A]/10 bg-white px-3.5 py-1.5 font-mono-tech text-xs text-[#475569]">Spine</button>
+                <button type="button" data-bone-pill="legs" class="rounded-full border border-[#0F172A]/10 bg-white px-3.5 py-1.5 font-mono-tech text-xs text-[#475569]">Stride</button>
+                <button type="button" data-bone-pill="pelvis" class="rounded-full border border-[#0F172A]/10 bg-white px-3.5 py-1.5 font-mono-tech text-xs text-[#475569]">Core</button>
+              </div>
+
+              <div class="pt-2">
+                <a
+                  id="bone-jump-link"
+                  href="#about"
+                  class="inline-flex items-center gap-2 font-mono-tech text-sm font-semibold text-[#15803D] hover:underline"
+                >
+                  Jump to A Little About Me →
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: ABOUT ME -->
+      <section id="about" class="relative overflow-hidden bg-white py-24 sm:py-32">
+        <div class="mx-auto max-w-6xl px-5 sm:px-8">
+          <!-- Editorial Header Spread -->
+          <div class="reveal mb-14 grid grid-cols-1 gap-6 border-b border-[#0F172A]/[0.08] pb-12 lg:grid-cols-12 lg:items-end">
+            <div class="lg:col-span-5">
+              <p class="font-mono-tech mb-3 text-xs font-semibold tracking-[0.18em] text-[#15803D] uppercase">
+                01 / About
+              </p>
+              <h2 class="font-display text-[clamp(2.2rem,4.4vw,3.5rem)] leading-[1.06] font-bold tracking-[-0.025em] text-[#0F172A]">
+                A Little About Me
+              </h2>
+            </div>
+            <div class="lg:col-span-7">
+              <p class="text-xl leading-relaxed font-medium text-[#0F172A] sm:text-2xl">
+                Curious by nature, multidisciplinary by choice—I work where <span class="text-[#15803D]">human empathy</span> meets <span class="text-[#65A30D]">emerging technology</span>.
+              </p>
+            </div>
+          </div>
+
+          <!-- Asymmetrical Story + Interactive Lens Layout -->
+          <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
+            <!-- Left Column: Academic Card & Interactive Venn Lens -->
+            <div class="reveal flex flex-col gap-6 lg:col-span-5">
+              <div id="about-lens-card" class="glass-panel rounded-3xl bg-[#F4FAF0]/85 p-6 transition-transform duration-200 sm:p-8">
+                <div class="mb-5 flex items-center justify-between">
+                  <span class="font-mono-tech text-xs font-semibold uppercase tracking-wider text-[#15803D]">
+                    Academic Lens
+                  </span>
+                  <span class="rounded-full border border-[#65A30D]/40 bg-[#ECFCCB] px-3 py-1 font-mono-tech text-xs font-semibold text-[#3F6212]">
+                    B.Pharm
+                  </span>
+                </div>
+
+                <!-- Interactive Intersection Diagram -->
+                <svg viewBox="0 0 320 200" class="mb-5 w-full" aria-label="Interactive intersection of Pharma, AI, Media, and Product">
+                  <g data-about-lens="healthcare" tabindex="0" role="button" aria-label="Highlight Healthcare and Pharma pillar" class="cursor-pointer transition-all duration-200">
+                    <circle cx="115" cy="105" r="54" fill="rgba(132,204,22,0.16)" stroke="#65A30D" stroke-opacity="0.65" stroke-width="1.5" />
+                    <text x="82" y="110" text-anchor="middle" fill="#3F6212" font-size="10" font-weight="700" font-family="JetBrains Mono, monospace">PHARMA</text>
+                  </g>
+                  <g data-about-lens="ai" tabindex="0" role="button" aria-label="Highlight AI and Tech pillar" class="cursor-pointer transition-all duration-200">
+                    <circle cx="160" cy="64" r="50" fill="rgba(34,197,94,0.12)" stroke="#16A34A" stroke-opacity="0.65" stroke-width="1.5" />
+                    <text x="160" y="38" text-anchor="middle" fill="#15803D" font-size="10" font-weight="700" font-family="JetBrains Mono, monospace">AI &amp; TECH</text>
+                  </g>
+                  <g data-about-lens="media" tabindex="0" role="button" aria-label="Highlight Media and Communication pillar" class="cursor-pointer transition-all duration-200">
+                    <circle cx="205" cy="105" r="54" fill="rgba(77,124,15,0.10)" stroke="#4D7C0F" stroke-opacity="0.65" stroke-width="1.5" />
+                    <text x="238" y="110" text-anchor="middle" fill="#3F6212" font-size="10" font-weight="700" font-family="JetBrains Mono, monospace">MEDIA</text>
+                  </g>
+                  <g data-about-lens="product" tabindex="0" role="button" aria-label="Highlight Product Development pillar" class="cursor-pointer transition-all duration-200">
+                    <circle cx="160" cy="142" r="44" fill="rgba(101,163,13,0.12)" stroke="#65A30D" stroke-opacity="0.55" stroke-width="1.5" />
+                    <text x="160" y="168" text-anchor="middle" fill="#15803D" font-size="10" font-weight="700" font-family="JetBrains Mono, monospace">PRODUCT</text>
+                  </g>
+                  <circle cx="160" cy="102" r="6" fill="#15803D" />
+                  <circle cx="160" cy="102" r="12" fill="none" stroke="#65E61C" stroke-width="1.5" stroke-opacity="0.7" />
+                </svg>
+
+                <div
+                  id="about-lens-insight"
+                  aria-live="polite"
+                  class="rounded-2xl border border-[#65A30D]/25 bg-white/80 px-4 py-3 text-center font-mono-tech text-xs text-[#15803D]"
+                >
+                  Hover or tap any circle or pillar card to explore →
+                </div>
+              </div>
+
+              <!-- Editorial Narrative Block -->
+              <div class="space-y-4 border-l-2 border-[#65A30D] pl-5">
+                <p class="text-base leading-relaxed text-[#334155]">
+                  I'm Avinash Pandit, a builder and explorer drawn to the spaces where healthcare, artificial intelligence, product design, and storytelling intersect. My academic background is in pharmaceutical sciences (<strong class="font-semibold text-[#0F172A]">B.Pharm</strong>), paired with a deep interest in how clear communication and emerging technology can serve real human needs.
+                </p>
+                <p class="text-base leading-relaxed text-[#334155]">
+                  Whether I'm sketching an emergency healthcare coordination concept, designing an offline-first learning tool, or experimenting with interactive digital experiences, I focus on one question: <em class="font-medium text-[#0F172A]">does this genuinely serve the person on the other side of the screen?</em>
+                </p>
+              </div>
+            </div>
+
+            <!-- Right Column: 2x2 Interactive Pillar Bento Grid -->
+            <div class="reveal grid grid-cols-1 gap-5 sm:grid-cols-2 lg:col-span-7">
+              <article
+                data-about-pillar="healthcare"
+                class="spotlight-card glass-panel rounded-2xl p-6 transition-all hover:border-[#65A30D]/55"
+              >
+                <div class="mb-4 flex items-center justify-between">
+                  <span class="font-mono-tech text-xs font-semibold text-[#15803D]">01 · HEALTHCARE</span>
+                  <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#ECFCCB] text-[#3F6212]">
+                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+                  </span>
+                </div>
+                <h3 class="font-display mb-2 text-lg font-bold text-[#0F172A]">
+                  Healthcare &amp; Pharmaceutical Knowledge
+                </h3>
+                <p class="text-sm leading-relaxed text-[#475569]">
+                  Grounded in pharmaceutical sciences and patient-centered thinking, looking at how care systems and medical information can become more accessible and responsive.
+                </p>
+              </article>
+
+              <article
+                data-about-pillar="media"
+                class="spotlight-card glass-panel rounded-2xl p-6 transition-all hover:border-[#65A30D]/55"
+              >
+                <div class="mb-4 flex items-center justify-between">
+                  <span class="font-mono-tech text-xs font-semibold text-[#15803D]">02 · COMMUNICATION</span>
+                  <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#ECFCCB] text-[#3F6212]">
+                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                  </span>
+                </div>
+                <h3 class="font-display mb-2 text-lg font-bold text-[#0F172A]">
+                  Media &amp; Communication
+                </h3>
+                <p class="text-sm leading-relaxed text-[#475569]">
+                  Focused on translating complex healthcare and technical ideas into clear narratives, intuitive interfaces, and meaningful digital stories.
+                </p>
+              </article>
+
+              <article
+                data-about-pillar="ai"
+                class="spotlight-card glass-panel rounded-2xl p-6 transition-all hover:border-[#65A30D]/55"
+              >
+                <div class="mb-4 flex items-center justify-between">
+                  <span class="font-mono-tech text-xs font-semibold text-[#15803D]">03 · EMERGING TECH</span>
+                  <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#ECFCCB] text-[#3F6212]">
+                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48 2.83 2.83M2 12h4m12 0h4"/></svg>
+                  </span>
+                </div>
+                <h3 class="font-display mb-2 text-lg font-bold text-[#0F172A]">
+                  AI &amp; Technology Exploration
+                </h3>
+                <p class="text-sm leading-relaxed text-[#475569]">
+                  Investigating how artificial intelligence, mobile platforms, and spatial computing can solve everyday friction points without losing the human touch.
+                </p>
+              </article>
+
+              <article
+                data-about-pillar="product"
+                class="spotlight-card glass-panel rounded-2xl p-6 transition-all hover:border-[#65A30D]/55"
+              >
+                <div class="mb-4 flex items-center justify-between">
+                  <span class="font-mono-tech text-xs font-semibold text-[#15803D]">04 · EXECUTION</span>
+                  <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#ECFCCB] text-[#3F6212]">
+                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>
+                  </span>
+                </div>
+                <h3 class="font-display mb-2 text-lg font-bold text-[#0F172A]">
+                  Product Development &amp; Creative Problem-Solving
+                </h3>
+                <p class="text-sm leading-relaxed text-[#475569]">
+                  Turning raw observations into structured product concepts—from early problem framing and user flows to interactive prototypes and creative experiments.
+                </p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: EXPERTISE -->
+      <section id="expertise" class="relative bg-[#F4FAF0]/75 py-24 sm:py-32">
+        <div class="mx-auto max-w-6xl px-5 sm:px-8">
+          <div class="reveal mb-8 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+            <div class="max-w-2xl">
+              <p class="font-mono-tech mb-3 text-xs font-semibold tracking-[0.18em] text-[#15803D] uppercase">
+                02 / Domains
+              </p>
+              <h2 class="font-display mb-3 text-[clamp(2rem,4vw,3.25rem)] leading-[1.08] font-bold tracking-[-0.025em] text-[#0F172A]">
+                What I Explore
+              </h2>
+              <p class="text-base leading-relaxed text-[#475569]">
+                Click or hover any domain to inspect the guiding question and related concepts.
+              </p>
+            </div>
+
+            <!-- Domain Cluster Filters -->
+            <div class="flex flex-wrap gap-2" role="group" aria-label="Filter exploration domains">
+              <button type="button" data-expertise-filter="all" aria-pressed="true" class="rounded-full border border-[#65A30D]/60 bg-[#ECFCCB] px-3.5 py-1.5 font-mono-tech text-xs font-medium text-[#0F172A] transition-colors">All (8)</button>
+              <button type="button" data-expertise-filter="health-science" aria-pressed="false" class="rounded-full border border-[#0F172A]/10 bg-white/70 px-3.5 py-1.5 font-mono-tech text-xs text-[#475569] transition-colors hover:text-[#0F172A]">Health &amp; Science</button>
+              <button type="button" data-expertise-filter="ai-tech" aria-pressed="false" class="rounded-full border border-[#0F172A]/10 bg-white/70 px-3.5 py-1.5 font-mono-tech text-xs text-[#475569] transition-colors hover:text-[#0F172A]">AI &amp; Tech</button>
+              <button type="button" data-expertise-filter="product-media" aria-pressed="false" class="rounded-full border border-[#0F172A]/10 bg-white/70 px-3.5 py-1.5 font-mono-tech text-xs text-[#475569] transition-colors hover:text-[#0F172A]">Product &amp; Media</button>
+            </div>
+          </div>
+
+          <!-- Live Domain Explorer Strip -->
+          <div
+            id="expertise-explorer"
+            aria-live="polite"
+            class="reveal glass-panel mb-6 flex flex-col justify-between gap-4 rounded-2xl bg-white/90 p-5 sm:flex-row sm:items-center"
+          >
+            <div>
+              <div class="mb-1 flex items-center gap-2">
+                <span id="explorer-tag" class="rounded-full border border-[#65A30D]/35 bg-[#ECFCCB] px-2.5 py-0.5 font-mono-tech text-[11px] font-semibold text-[#3F6212]"></span>
+                <span id="explorer-title" class="font-display text-base font-bold text-[#0F172A]"></span>
+              </div>
+              <p id="explorer-question" class="text-sm text-[#334155]"></p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-mono-tech text-[11px] uppercase tracking-wider text-[#475569]">Related:</span>
+              <div id="explorer-projects" class="flex flex-wrap gap-2"></div>
+            </div>
+          </div>
+
+          <div
+            id="expertise-grid"
+            class="reveal grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4"
+          ></div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: PROJECTS -->
+      <section id="projects" class="relative bg-white py-24 sm:py-32">
+        <div class="mx-auto max-w-6xl px-5 sm:px-8">
+          <div class="reveal mb-8 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+            <div class="max-w-2xl">
+              <p class="font-mono-tech mb-3 text-xs font-semibold tracking-[0.18em] text-[#15803D] uppercase">
+                03 / Selected Work
+              </p>
+              <h2 class="font-display mb-3 text-[clamp(2rem,4vw,3.25rem)] leading-[1.08] font-bold tracking-[-0.025em] text-[#0F172A]">
+                Ideas. Experiments. Real Projects.
+              </h2>
+              <p class="text-base leading-relaxed text-[#475569]">
+                Toggle between <strong class="font-medium text-[#0F172A]">Overview</strong> and <strong class="font-medium text-[#0F172A]">Problem &amp; Concept</strong> on any card, or open the full brief.
+              </p>
+            </div>
+
+            <!-- Live Search & Count -->
+            <div class="flex flex-wrap items-center gap-3">
+              <div class="relative">
+                <input
+                  id="project-search"
+                  type="search"
+                  placeholder="Search projects..."
+                  aria-label="Search projects"
+                  class="w-48 rounded-full border border-[#0F172A]/15 bg-[#F4FAF0]/70 py-2 pr-4 pl-9 font-mono-tech text-xs text-[#0F172A] placeholder-[#475569] transition-colors focus:border-[#65A30D] focus:bg-white sm:w-56"
+                />
+                <svg class="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-[#475569]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+                </svg>
+              </div>
+              <span id="projects-count" class="rounded-full border border-[#65A30D]/30 bg-[#ECFCCB] px-3 py-1.5 font-mono-tech text-xs font-medium text-[#3F6212]">
+                7 / 7
+              </span>
+            </div>
+          </div>
+
+          <!-- Filter Pills & View Switcher -->
+          <div class="reveal mb-8 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex flex-wrap gap-2" role="group" aria-label="Filter projects by category">
+              <button type="button" data-project-filter="all" aria-pressed="true" class="rounded-full border border-[#65A30D]/60 bg-[#ECFCCB] px-3.5 py-1.5 font-mono-tech text-xs font-medium text-[#0F172A] transition-colors">All (7)</button>
+              <button type="button" data-project-filter="healthcare-ai" aria-pressed="false" class="rounded-full border border-[#0F172A]/10 px-3.5 py-1.5 font-mono-tech text-xs text-[#475569] transition-colors hover:text-[#0F172A]">Healthcare &amp; AI</button>
+              <button type="button" data-project-filter="digital-edtech" aria-pressed="false" class="rounded-full border border-[#0F172A]/10 px-3.5 py-1.5 font-mono-tech text-xs text-[#475569] transition-colors hover:text-[#0F172A]">Digital &amp; EdTech</button>
+              <button type="button" data-project-filter="gaming-ar" aria-pressed="false" class="rounded-full border border-[#0F172A]/10 px-3.5 py-1.5 font-mono-tech text-xs text-[#475569] transition-colors hover:text-[#0F172A]">Gaming &amp; AR</button>
+              <button type="button" data-project-filter="product-work" aria-pressed="false" class="rounded-full border border-[#0F172A]/10 px-3.5 py-1.5 font-mono-tech text-xs text-[#475569] transition-colors hover:text-[#0F172A]">Product Work</button>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3">
+              <button
+                type="button"
+                id="projects-shuffle-btn"
+                class="inline-flex items-center gap-1.5 rounded-full border border-[#65A30D]/45 bg-[#ECFCCB]/85 px-3.5 py-1.5 font-mono-tech text-xs font-semibold text-[#3F6212] transition-all hover:border-[#65A30D] hover:bg-[#ECFCCB] active:scale-95"
+              >
+                <span aria-hidden="true">⇄</span>
+                Shuffle
+              </button>
+              <div class="inline-flex rounded-full border border-[#0F172A]/10 bg-[#F4FAF0] p-1" role="group" aria-label="Projects layout view">
+                <button type="button" data-projects-view="stage" aria-pressed="true" class="rounded-full bg-white px-3.5 py-1 font-mono-tech text-xs font-semibold text-[#15803D] shadow-sm transition-colors">
+                  Card Swap
+                </button>
+                <button type="button" data-projects-view="grid" aria-pressed="false" class="rounded-full px-3.5 py-1 font-mono-tech text-xs text-[#475569] transition-colors hover:text-[#0F172A]">
+                  All Cards
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Card Swap Deck -->
+          <div id="projects-stage-wrapper" class="reveal space-y-12">
+            <div id="project-stage" class="relative mx-auto min-h-[430px] w-full max-w-4xl"></div>
+            <div id="project-dock" class="grid grid-cols-2 gap-3 pt-4 sm:grid-cols-4 lg:grid-cols-7"></div>
+          </div>
+
+          <!-- Grid View -->
+          <div id="projects-grid" class="reveal hidden grid-cols-1 gap-6 md:grid-cols-2"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 5: BEYOND THE SCREEN -->
+      <section id="beyond" class="relative bg-[#F4FAF0]/75 py-24 sm:py-32">
+        <div class="mx-auto grid max-w-6xl grid-cols-1 gap-12 px-5 sm:px-8 lg:grid-cols-12">
+          <div class="reveal lg:col-span-5">
+            <p class="font-mono-tech mb-3 text-xs font-semibold tracking-[0.18em] text-[#15803D] uppercase">
+              04 / Journal &amp; Perspective
+            </p>
+            <h2 class="font-display mb-4 text-[clamp(2rem,4vw,3.25rem)] leading-[1.08] font-bold tracking-[-0.025em] text-[#0F172A]">
+              There's More Than Just Projects.
+            </h2>
+            <p class="text-base leading-relaxed text-[#475569]">
+              Notes, questions, and observations from the space between ideas and execution.
+            </p>
+          </div>
+          <div id="journal-list" class="reveal lg:col-span-7"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 6: MY JOURNEY -->
+      <section id="journey" class="relative bg-white py-24 sm:py-32">
+        <div class="mx-auto grid max-w-6xl grid-cols-1 gap-12 px-5 sm:px-8 lg:grid-cols-12">
+          <div class="reveal lg:sticky lg:top-28 lg:col-span-5 lg:self-start">
+            <p class="font-mono-tech mb-3 text-xs font-semibold tracking-[0.18em] text-[#15803D] uppercase">
+              05 / Timeline
+            </p>
+            <h2 class="font-display mb-4 text-[clamp(2rem,4vw,3.25rem)] leading-[1.08] font-bold tracking-[-0.025em] text-[#0F172A]">
+              Every Idea Has a Beginning.
+            </h2>
+            <p class="text-base leading-relaxed text-[#475569]">
+              Key phases that shaped how I think, learn, and build.
+            </p>
+          </div>
+
+          <div class="reveal lg:col-span-7">
+            <div id="journey-track" class="relative border-l border-[#0F172A]/12">
+              <div
+                id="journey-progress-line"
+                class="absolute top-0 left-[-1px] h-full w-[2px] origin-top bg-gradient-to-b from-[#65A30D] to-[#16A34A]"
+                style="transform: scaleY(0);"
+                aria-hidden="true"
+              ></div>
+              <div id="journey-list"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 7: STARTUP GROWTH -->
+      <section id="startups" class="relative bg-[#F4FAF0]/60 py-24 sm:py-32">
+        <div class="mx-auto max-w-6xl px-5 sm:px-8">
+          <div class="reveal mb-12 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+            <div class="max-w-2xl">
+              <p class="font-mono-tech mb-3 text-xs font-semibold tracking-[0.18em] text-[#15803D] uppercase">
+                06 / Startup Growth
+              </p>
+              <h2 class="font-display mb-4 text-[clamp(2rem,4.2vw,3.35rem)] leading-[1.06] font-extrabold tracking-[-0.025em] text-[#0F172A]">
+                We Work With Startups. <br class="hidden sm:inline" />
+                <span class="gradient-text">And Make Them Growthful.</span>
+              </h2>
+              <p class="text-base leading-relaxed text-[#475569] sm:text-lg">
+                From zero-to-one MVP launches to compounding user traction, we partner with ambitious founders to build products people adopt, trust, and grow with.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Startup growth stage selector">
+              <button
+                type="button"
+                data-startup-stage="zero-to-one"
+                aria-pressed="true"
+                class="rounded-full border border-[#65A30D]/60 bg-[#ECFCCB] px-4 py-2 font-mono-tech text-xs font-semibold text-[#3F6212] transition-all"
+              >
+                01 · 0 → 1 MVP
+              </button>
+              <button
+                type="button"
+                data-startup-stage="traction"
+                aria-pressed="false"
+                class="rounded-full border border-[#0F172A]/12 bg-white px-4 py-2 font-mono-tech text-xs text-[#475569] transition-all hover:border-[#65A30D]/45 hover:text-[#0F172A]"
+              >
+                02 · Product-Market Fit
+              </button>
+              <button
+                type="button"
+                data-startup-stage="scale"
+                aria-pressed="false"
+                class="rounded-full border border-[#0F172A]/12 bg-white px-4 py-2 font-mono-tech text-xs text-[#475569] transition-all hover:border-[#65A30D]/45 hover:text-[#0F172A]"
+              >
+                03 · Scale &amp; Momentum
+              </button>
+            </div>
+          </div>
+
+          <!-- Interactive Growth Stage Panel -->
+          <div class="reveal glass-panel mb-10 grid grid-cols-1 gap-6 rounded-3xl border border-[#0F172A]/10 bg-white/95 p-6 shadow-sm lg:grid-cols-12 lg:p-8">
+            <div class="flex flex-col justify-between gap-5 lg:col-span-7">
+              <div>
+                <span id="startup-stage-badge" class="inline-flex items-center gap-2 rounded-full border border-[#65A30D]/40 bg-[#ECFCCB] px-3 py-1 font-mono-tech text-[11px] font-semibold text-[#3F6212]">
+                  STAGE 01 · ZERO TO ONE
+                </span>
+                <h3 id="startup-stage-title" class="font-display mt-4 mb-2 text-2xl font-extrabold text-[#0F172A] sm:text-3xl">
+                  Turn Raw Founder Vision Into a Shippable Product
+                </h3>
+                <p id="startup-stage-desc" class="text-sm leading-relaxed text-[#334155] sm:text-base">
+                  We cut through over-engineering to design, prototype, and launch lean MVPs that real users can test—giving your startup clarity and early momentum fast.
+                </p>
+              </div>
+
+              <div>
+                <p class="font-mono-tech mb-2.5 text-[10px] font-semibold uppercase tracking-wider text-[#475569]">
+                  Toggle Growth Levers (Click to Select)
+                </p>
+                <div id="startup-stage-levers" class="flex flex-wrap gap-2"></div>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-3 border-t border-[#0F172A]/[0.08] pt-4">
+                <a
+                  href="#connect"
+                  id="startup-cta-link"
+                  class="gradient-btn inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-semibold text-white"
+                >
+                  Grow Your Startup With Us
+                  <span aria-hidden="true">→</span>
+                </a>
+                <span id="startup-stage-metric" class="font-mono-tech text-xs font-semibold text-[#15803D]">
+                  Focus: Speed × Validation
+                </span>
+              </div>
+            </div>
+
+            <!-- Right: Interactive Growth Trajectory Card -->
+            <div class="flex flex-col justify-between rounded-2xl border border-[#65A30D]/25 bg-gradient-to-br from-[#F4FAF0] via-white to-[#ECFCCB]/60 p-5 lg:col-span-5">
+              <div class="mb-3 flex items-center justify-between">
+                <span class="font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-[#15803D]">
+                  Interactive Growth Trajectory
+                </span>
+                <span id="startup-growth-multiplier" class="rounded-full border border-[#65A30D]/40 bg-[#ECFCCB] px-2.5 py-0.5 font-mono-tech text-[11px] font-bold text-[#3F6212]">
+                  +Launch Velocity
+                </span>
+              </div>
+
+              <div class="my-2 rounded-xl border border-[#0F172A]/[0.08] bg-white/90 p-4">
+                <svg viewBox="0 0 280 120" class="h-28 w-full" fill="none" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="startupGrowthFill" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#84CC16" stop-opacity="0.38" />
+                      <stop offset="100%" stop-color="#16A34A" stop-opacity="0.02" />
+                    </linearGradient>
+                  </defs>
+                  <!-- Grid lines -->
+                  <line x1="16" y1="96" x2="264" y2="96" stroke="rgba(15,23,42,0.08)" stroke-width="1" />
+                  <line x1="16" y1="64" x2="264" y2="64" stroke="rgba(15,23,42,0.06)" stroke-dasharray="4 4" stroke-width="1" />
+                  <line x1="16" y1="32" x2="264" y2="32" stroke="rgba(15,23,42,0.06)" stroke-dasharray="4 4" stroke-width="1" />
+
+                  <!-- Area + Curve -->
+                  <path
+                    id="startup-curve-area"
+                    d="M20 94 C70 92, 110 82, 150 64 C190 46, 225 28, 260 18 L260 96 L20 96 Z"
+                    fill="url(#startupGrowthFill)"
+                    class="transition-all duration-500"
+                  />
+                  <path
+                    id="startup-curve-line"
+                    d="M20 94 C70 92, 110 82, 150 64 C190 46, 225 28, 260 18"
+                    stroke="#16A34A"
+                    stroke-width="2.5"
+                    stroke-linecap="round"
+                    class="transition-all duration-500"
+                  />
+
+                  <!-- Clickable Stage Milestone Dots -->
+                  <circle id="startup-dot-0" data-startup-dot="zero-to-one" cx="68" cy="86" r="6" fill="#16A34A" stroke="#FFFFFF" stroke-width="2" class="cursor-pointer transition-all duration-300" />
+                  <circle id="startup-dot-1" data-startup-dot="traction" cx="154" cy="62" r="4.5" fill="#CBD5E1" stroke="#FFFFFF" stroke-width="2" class="cursor-pointer transition-all duration-300" />
+                  <circle id="startup-dot-2" data-startup-dot="scale" cx="252" cy="20" r="4.5" fill="#CBD5E1" stroke="#FFFFFF" stroke-width="2" class="cursor-pointer transition-all duration-300" />
+                </svg>
+              </div>
+
+              <!-- Interactive Experiment Pace Slider -->
+              <div class="my-2 rounded-xl border border-[#0F172A]/[0.08] bg-white/80 px-3.5 py-2.5">
+                <div class="mb-1.5 flex items-center justify-between font-mono-tech text-[10px]">
+                  <label for="startup-pace-slider" class="font-semibold uppercase tracking-wider text-[#475569]">
+                    Experiment Pace
+                  </label>
+                  <span id="startup-pace-label" class="font-bold text-[#15803D]">2x · Weekly Sprints</span>
+                </div>
+                <input
+                  id="startup-pace-slider"
+                  type="range"
+                  min="1"
+                  max="3"
+                  step="1"
+                  value="2"
+                  class="h-1.5 w-full cursor-pointer accent-[#16A34A]"
+                />
+              </div>
+
+              <div class="grid grid-cols-3 gap-2 pt-1 text-center font-mono-tech text-[10px]">
+                <button type="button" data-startup-dot="zero-to-one" class="rounded-lg bg-[#ECFCCB] px-2 py-1.5 font-semibold text-[#3F6212] transition-colors">MVP</button>
+                <button type="button" data-startup-dot="traction" class="rounded-lg bg-white/80 px-2 py-1.5 text-[#475569] transition-colors hover:bg-white">Traction</button>
+                <button type="button" data-startup-dot="scale" class="rounded-lg bg-white/80 px-2 py-1.5 text-[#475569] transition-colors hover:bg-white">Scale</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4 Interactive Growth Pillars -->
+          <div id="startups-pillars" class="reveal grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            <button type="button" data-startup-pillar="Idea to MVP Fast" aria-pressed="true" class="glass-panel rounded-2xl border-[#65A30D]/55 bg-[#ECFCCB]/50 p-5 text-left transition-all hover:-translate-y-0.5">
+              <span class="font-mono-tech text-xs font-semibold text-[#15803D]">01 / VELOCITY</span>
+              <h3 class="font-display mt-2 mb-1.5 text-lg font-bold text-[#0F172A]">Idea to MVP Fast</h3>
+              <p class="text-sm leading-relaxed text-[#475569]">
+                Go from concept sketches to interactive, testable products without months of wasted build time.
+              </p>
+            </button>
+            <button type="button" data-startup-pillar="Healthcare & AI Edge" aria-pressed="false" class="glass-panel rounded-2xl bg-white p-5 text-left transition-all hover:-translate-y-0.5 hover:border-[#65A30D]/45">
+              <span class="font-mono-tech text-xs font-semibold text-[#15803D]">02 / DOMAIN EDGE</span>
+              <h3 class="font-display mt-2 mb-1.5 text-lg font-bold text-[#0F172A]">Healthcare &amp; AI</h3>
+              <p class="text-sm leading-relaxed text-[#475569]">
+                Deep domain empathy for healthtech, AI assistants, EdTech, and human-centered digital startups.
+              </p>
+            </button>
+            <button type="button" data-startup-pillar="Conversion-First UX" aria-pressed="false" class="glass-panel rounded-2xl bg-white p-5 text-left transition-all hover:-translate-y-0.5 hover:border-[#65A30D]/45">
+              <span class="font-mono-tech text-xs font-semibold text-[#15803D]">03 / ACTIVATION</span>
+              <h3 class="font-display mt-2 mb-1.5 text-lg font-bold text-[#0F172A]">Conversion-First UX</h3>
+              <p class="text-sm leading-relaxed text-[#475569]">
+                Clear onboarding, high-trust interfaces, and frictionless flows that turn visitors into active users.
+              </p>
+            </button>
+            <button type="button" data-startup-pillar="Compounding Growth" aria-pressed="false" class="glass-panel rounded-2xl bg-white p-5 text-left transition-all hover:-translate-y-0.5 hover:border-[#65A30D]/45">
+              <span class="font-mono-tech text-xs font-semibold text-[#15803D]">04 / MOMENTUM</span>
+              <h3 class="font-display mt-2 mb-1.5 text-lg font-bold text-[#0F172A]">Compounding Growth</h3>
+              <p class="text-sm leading-relaxed text-[#475569]">
+                Continuous experiments, feedback loops, and product iterations built to sustain long-term growth.
+              </p>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 8: CONNECT -->
+      <section id="connect" class="relative overflow-hidden bg-[#F4FAF0]/85 py-24 sm:py-32">
+        <div
+          class="pointer-events-none absolute inset-0"
+          style="background: radial-gradient(circle at 50% 50%, rgba(132,204,22,0.18) 0%, rgba(34,197,94,0.1) 40%, transparent 72%);"
+          aria-hidden="true"
+        ></div>
+        <div class="reveal relative z-10 mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-5 sm:px-8 lg:grid-cols-12">
+          <!-- Left: Editorial Collaboration Call -->
+          <div class="lg:col-span-6">
+            <p class="font-mono-tech mb-3 text-xs font-semibold tracking-[0.18em] text-[#15803D] uppercase">
+              07 / Connect
+            </p>
+            <h2 class="font-display mb-5 text-[clamp(2.2rem,4.6vw,3.6rem)] leading-[1.06] font-extrabold tracking-[-0.03em] text-[#0F172A]">
+              Have an Idea? <br class="hidden sm:inline" />
+              <span class="gradient-text">Let's Make It Matter.</span>
+            </h2>
+            <p class="mb-8 max-w-xl text-base leading-relaxed text-[#334155] sm:text-lg">
+              Whether you're thinking about a healthcare challenge, an AI experiment, a digital product, or just want to exchange perspectives on technology and communication—I'm always open to thoughtful conversations and collaborations.
+            </p>
+
+            <div class="mb-6 flex flex-wrap items-center gap-3">
+              <a
+                href="https://www.linkedin.com/in/avinash-pandit-healthcare-research-ai"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-magnetic
+                class="magnetic-btn gradient-btn inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold text-white"
+              >
+                Let's Connect on LinkedIn
+                <span aria-hidden="true">↗</span>
+              </a>
+
+              <button
+                id="copy-email-btn"
+                type="button"
+                class="glass-panel inline-flex items-center gap-2 rounded-full px-5 py-3.5 text-sm font-medium text-[#0F172A] transition-colors hover:border-[#65A30D]/50 hover:bg-white"
+              >
+                Copy Email
+              </button>
+            </div>
+
+            <p class="font-mono-tech text-xs text-[#475569]">
+              Email: <a href="mailto:avinashpandit944@gmail.com" class="underline hover:text-[#15803D]">avinashpandit944@gmail.com</a>
+            </p>
+            <p
+              id="copy-toast"
+              role="status"
+              aria-live="polite"
+              class="font-mono-tech mt-3 min-h-[1rem] text-xs font-medium text-[#15803D] opacity-0 transition-opacity duration-300"
+            ></p>
+          </div>
+
+          <!-- Right: Gamified Collaboration Quest -->
+          <div class="glass-panel rounded-3xl bg-white/95 p-6 sm:p-8 lg:col-span-6">
+            <div class="mb-4 flex items-center justify-between gap-2">
+              <span class="font-mono-tech text-xs font-semibold uppercase tracking-wider text-[#15803D]">
+                Collaboration Quest
+              </span>
+              <span
+                id="quest-progress-label"
+                aria-live="polite"
+                class="inline-flex items-center gap-1.5 rounded-full border border-[#65A30D]/35 bg-[#ECFCCB] px-2.5 py-0.5 font-mono-tech text-[11px] font-semibold text-[#3F6212]"
+              >
+                <span class="h-1.5 w-1.5 rounded-full bg-[#65E61C]"></span>
+                Quest 66% Ready
+              </span>
+            </div>
+
+            <!-- Quest Readiness Bar -->
+            <div class="mb-6 h-2 w-full overflow-hidden rounded-full bg-[#F4FAF0]" aria-hidden="true">
+              <div
+                id="quest-progress-bar"
+                class="h-full rounded-full bg-gradient-to-r from-[#65E61C] via-[#65A30D] to-[#15803D] transition-all duration-300"
+                style="width: 66%;"
+              ></div>
+            </div>
+
+            <p class="font-mono-tech mb-2 text-[11px] uppercase tracking-wider text-[#475569]">
+              Stage 01 · Choose Mission Track
+            </p>
+            <div class="mb-5 flex flex-wrap gap-2" role="group" aria-label="Select mission track">
+              <button type="button" data-connect-topic="Healthcare × AI" aria-pressed="true" class="rounded-full border border-[#65A30D]/60 bg-[#ECFCCB] px-3.5 py-1.5 font-mono-tech text-xs font-semibold text-[#3F6212] transition-all">Healthcare × AI</button>
+              <button type="button" data-connect-topic="Digital Product" aria-pressed="false" class="rounded-full border border-[#0F172A]/10 bg-[#F4FAF0] px-3.5 py-1.5 font-mono-tech text-xs text-[#475569] transition-all hover:text-[#0F172A]">Digital Product</button>
+              <button type="button" data-connect-topic="Creative Experiment" aria-pressed="false" class="rounded-full border border-[#0F172A]/10 bg-[#F4FAF0] px-3.5 py-1.5 font-mono-tech text-xs text-[#475569] transition-all hover:text-[#0F172A]">Creative Experiment</button>
+              <button type="button" data-connect-topic="Just Say Hello" aria-pressed="false" class="rounded-full border border-[#0F172A]/10 bg-[#F4FAF0] px-3.5 py-1.5 font-mono-tech text-xs text-[#475569] transition-all hover:text-[#0F172A]">Just Say Hello</button>
+            </div>
+
+            <p class="font-mono-tech mb-2 text-[11px] uppercase tracking-wider text-[#475569]">
+              Stage 02 · Equip Collaboration Mode
+            </p>
+            <div class="mb-5 flex flex-wrap gap-2" role="group" aria-label="Select collaboration mode">
+              <button type="button" data-quest-mode="Brainstorm" aria-pressed="true" class="rounded-full border border-[#65A30D]/60 bg-[#ECFCCB] px-3 py-1 font-mono-tech text-[11px] font-semibold text-[#3F6212] transition-all">+ Brainstorm</button>
+              <button type="button" data-quest-mode="Prototype" aria-pressed="false" class="rounded-full border border-[#0F172A]/10 bg-[#F4FAF0] px-3 py-1 font-mono-tech text-[11px] text-[#475569] transition-all hover:text-[#0F172A]">+ Prototype</button>
+              <button type="button" data-quest-mode="Design" aria-pressed="false" class="rounded-full border border-[#0F172A]/10 bg-[#F4FAF0] px-3 py-1 font-mono-tech text-[11px] text-[#475569] transition-all hover:text-[#0F172A]">+ Design</button>
+              <button type="button" data-quest-mode="Feedback" aria-pressed="false" class="rounded-full border border-[#0F172A]/10 bg-[#F4FAF0] px-3 py-1 font-mono-tech text-[11px] text-[#475569] transition-all hover:text-[#0F172A]">+ Feedback</button>
+            </div>
+
+            <label for="connect-idea-input" class="font-mono-tech mb-2 block text-[11px] uppercase tracking-wider text-[#475569]">
+              Stage 03 · Drop Your Idea Spark
+            </label>
+            <textarea
+              id="connect-idea-input"
+              rows="2"
+              placeholder="Hi Avinash, let's team up on..."
+              class="mb-5 w-full rounded-2xl border border-[#0F172A]/12 bg-[#F4FAF0]/60 p-3.5 text-sm text-[#0F172A] placeholder-[#475569] transition-colors focus:border-[#65A30D] focus:bg-white"
+            ></textarea>
+
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <button
+                id="quest-submit-btn"
+                type="button"
+                class="gradient-btn inline-flex items-center gap-2 rounded-full px-6 py-2.5 text-xs font-semibold text-white"
+              >
+                Submit Quest →
+              </button>
+              <a
+                href="./quest/"
+                class="font-mono-tech text-xs font-semibold text-[#15803D] hover:underline"
+              >
+                View All Quests (/quest) ↗
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- INTERACTIVE TECH + HEALTHCARE BOTTOM BAR / FOOTER -->
+    <footer id="interactive-footer" class="relative overflow-hidden border-t border-[#0F172A]/[0.08] bg-gradient-to-b from-[#F4FAF0]/75 via-white to-white pt-14 pb-10">
+      <div
+        class="pointer-events-none absolute inset-x-0 top-0 h-40 opacity-70"
+        style="background: radial-gradient(circle at 22% 0%, rgba(132,204,22,0.16), transparent 55%), radial-gradient(circle at 78% 0%, rgba(22,163,74,0.12), transparent 55%);"
+        aria-hidden="true"
+      ></div>
+
+      <div class="relative z-10 mx-auto max-w-6xl px-5 sm:px-8">
+        <!-- Interactive Tech + Healthcare Console (3D Flippable Card with QR Back) -->
+        <div class="console-card-scene mb-10">
+          <div id="console-card-inner" class="console-card-inner">
+            <!-- FRONT FACE: Tech + Healthcare Console -->
+            <div
+              id="console-card-front"
+              class="console-card-face console-card-front glass-panel grid cursor-pointer grid-cols-1 gap-6 rounded-3xl border border-[#0F172A]/10 bg-white/95 p-6 shadow-sm lg:grid-cols-12 lg:p-8"
+            >
+              <!-- Left: Mode & Focus Selector -->
+              <div class="flex flex-col justify-between gap-5 lg:col-span-6">
+                <div>
+                  <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                      <span class="inline-flex h-2 w-2 rounded-full bg-[#16A34A]"></span>
+                      <span class="font-mono-tech text-[11px] font-semibold uppercase tracking-[0.16em] text-[#15803D]">
+                        Tech + Healthcare Console
+                      </span>
+                    </div>
+                    <button
+                      type="button"
+                      id="console-flip-to-qr"
+                      class="inline-flex items-center gap-1.5 rounded-full border border-[#65A30D]/45 bg-[#ECFCCB]/85 px-3 py-1 font-mono-tech text-[11px] font-semibold text-[#3F6212] transition-all hover:border-[#65A30D] hover:bg-[#ECFCCB]"
+                    >
+                      <span aria-hidden="true">↻</span>
+                      QR Details Card
+                    </button>
+                  </div>
+                  <p class="font-display text-2xl font-extrabold tracking-tight text-[#0F172A] sm:text-3xl">
+                    AVINASH PANDIT
+                  </p>
+                  <p class="mt-1.5 text-sm leading-relaxed text-[#475569]">
+                    "Building, exploring and creating with purpose — where clinical empathy meets intelligent technology."
+                  </p>
+                </div>
+
+                <!-- Interactive Mode Switcher -->
+                <div>
+                  <p class="font-mono-tech mb-2 text-[10px] font-semibold uppercase tracking-wider text-[#475569]">
+                    Switch Lens
+                  </p>
+                  <div class="flex flex-wrap gap-2" role="group" aria-label="Footer Tech and Healthcare lens">
+                    <button
+                      type="button"
+                      data-footer-mode="synthesis"
+                      aria-pressed="true"
+                      class="rounded-full border border-[#65A30D]/60 bg-[#ECFCCB] px-3.5 py-1.5 font-mono-tech text-xs font-semibold text-[#3F6212] transition-all"
+                    >
+                      Tech + Healthcare
+                    </button>
+                    <button
+                      type="button"
+                      data-footer-mode="healthcare"
+                      aria-pressed="false"
+                      class="rounded-full border border-[#0F172A]/12 bg-white px-3.5 py-1.5 font-mono-tech text-xs text-[#475569] transition-all hover:border-[#65A30D]/40 hover:text-[#0F172A]"
+                    >
+                      Healthcare
+                    </button>
+                    <button
+                      type="button"
+                      data-footer-mode="tech"
+                      aria-pressed="false"
+                      class="rounded-full border border-[#0F172A]/12 bg-white px-3.5 py-1.5 font-mono-tech text-xs text-[#475569] transition-all hover:border-[#65A30D]/40 hover:text-[#0F172A]"
+                    >
+                      AI &amp; Tech
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Interactive Focus Chips -->
+                <div>
+                  <p class="font-mono-tech mb-2 text-[10px] font-semibold uppercase tracking-wider text-[#475569]">
+                    Explore Signal Nodes
+                  </p>
+                  <div id="footer-signal-nodes" class="flex flex-wrap gap-1.5"></div>
+                </div>
+              </div>
+
+              <!-- Right: Live Synthesis Card with ECG + Circuit Wave -->
+              <div class="flex flex-col justify-between rounded-2xl border border-[#65A30D]/25 bg-gradient-to-br from-[#F4FAF0]/90 via-white to-[#ECFCCB]/50 p-5 lg:col-span-6">
+                <div>
+                  <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+                    <span id="footer-live-badge" class="rounded-full border border-[#65A30D]/40 bg-[#ECFCCB] px-2.5 py-0.5 font-mono-tech text-[10px] font-semibold uppercase tracking-wider text-[#3F6212]">
+                      SYNTHESIS · LIVE
+                    </span>
+                    <button
+                      type="button"
+                      id="footer-shuffle-spark"
+                      class="inline-flex items-center gap-1 rounded-full border border-[#0F172A]/12 bg-white px-2.5 py-1 font-mono-tech text-[10px] font-semibold text-[#15803D] transition-colors hover:border-[#65A30D]/50 hover:bg-[#F4FAF0]"
+                    >
+                      <span aria-hidden="true">⇄</span>
+                      Next Signal
+                    </button>
+                  </div>
+
+                  <!-- Live ECG + Circuit SVG Waveform -->
+                  <div class="mb-3 overflow-hidden rounded-xl border border-[#0F172A]/[0.08] bg-white/90 px-3 py-2">
+                    <svg viewBox="0 0 260 44" class="h-9 w-full" fill="none" aria-hidden="true">
+                      <path
+                        d="M0 24 H42 L52 24 L58 10 L65 36 L72 6 L79 32 L85 24 H130 L140 16 H172 L182 24 H206 L213 13 L220 33 L226 24 H260"
+                        stroke="rgba(15,23,42,0.08)"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                      <path
+                        id="footer-wave-path"
+                        d="M0 24 H42 L52 24 L58 10 L65 36 L72 6 L79 32 L85 24 H130 L140 16 H172 L182 24 H206 L213 13 L220 33 L226 24 H260"
+                        stroke="#16A34A"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        class="footer-pulse-wave"
+                      />
+                    </svg>
+                  </div>
+
+                  <h3 id="footer-live-title" class="font-display mb-1.5 text-xl font-bold text-[#0F172A]"></h3>
+                  <p id="footer-live-desc" class="mb-4 text-sm leading-relaxed text-[#334155]"></p>
+                </div>
+
+                <div class="border-t border-[#0F172A]/[0.08] pt-3">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="font-mono-tech text-[10px] font-semibold uppercase tracking-wider text-[#475569]">
+                      Connected Builds:
+                    </span>
+                    <div id="footer-live-projects" class="flex flex-wrap gap-1.5"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- BACK FACE: Scannable QR Contact Details Card -->
+            <div
+              id="console-card-back"
+              aria-hidden="true"
+              class="console-card-face console-card-back glass-panel flex cursor-pointer flex-col justify-between overflow-y-auto rounded-3xl border border-[#65A30D]/30 bg-gradient-to-br from-white via-[#F4FAF0]/90 to-[#ECFCCB]/60 p-6 shadow-sm lg:p-8"
+            >
+              <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#0F172A]/[0.08] pb-4">
+                <div class="flex items-center gap-2">
+                  <span class="inline-flex h-2 w-2 rounded-full bg-[#16A34A]"></span>
+                  <span class="font-mono-tech text-[11px] font-semibold uppercase tracking-[0.16em] text-[#15803D]">
+                    Digital Contact Card · Scan QR
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  id="console-flip-to-front"
+                  class="inline-flex items-center gap-1.5 rounded-full border border-[#0F172A]/15 bg-white px-3.5 py-1 font-mono-tech text-[11px] font-semibold text-[#0F172A] transition-colors hover:border-[#65A30D]/50 hover:bg-[#ECFCCB]"
+                >
+                  <span aria-hidden="true">↻</span>
+                  Back to Console
+                </button>
+              </div>
+
+              <div class="my-auto grid grid-cols-1 items-center gap-6 py-4 md:grid-cols-12">
+                <!-- Details Summary -->
+                <div class="space-y-3 md:col-span-7">
+                  <div>
+                    <h3 class="font-display text-2xl font-extrabold text-[#0F172A] sm:text-3xl">
+                      Avinash Pandit
+                    </h3>
+                    <p class="font-mono-tech mt-1 text-xs font-semibold text-[#15803D]">
+                      Healthcare × AI × Technology · B.Pharm
+                    </p>
+                  </div>
+
+                  <div class="space-y-2 rounded-2xl border border-[#0F172A]/[0.08] bg-white/85 p-4 text-xs sm:text-sm">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                      <span class="font-mono-tech text-[11px] uppercase tracking-wider text-[#475569]">Email</span>
+                      <span class="font-mono-tech font-medium text-[#0F172A]">avinashpandit944@gmail.com</span>
+                    </div>
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-t border-[#0F172A]/[0.06] pt-2">
+                      <span class="font-mono-tech text-[11px] uppercase tracking-wider text-[#475569]">LinkedIn</span>
+                      <span class="font-mono-tech text-xs text-[#15803D]">/in/avinash-pandit-healthcare-research-ai</span>
+                    </div>
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-t border-[#0F172A]/[0.06] pt-2">
+                      <span class="font-mono-tech text-[11px] uppercase tracking-wider text-[#475569]">Focus</span>
+                      <span class="text-xs text-[#334155]">Healthcare, AI, Digital Health &amp; Product</span>
+                    </div>
+                  </div>
+
+                  <div class="flex flex-wrap items-center gap-2.5 pt-1">
+                    <button
+                      type="button"
+                      id="footer-download-vcf"
+                      class="gradient-btn inline-flex items-center gap-1.5 rounded-full px-4 py-2 font-mono-tech text-xs font-semibold text-white"
+                    >
+                      Save Contact (.vcf) ↓
+                    </button>
+                    <div class="inline-flex rounded-full border border-[#0F172A]/10 bg-white p-0.5" role="group" aria-label="QR code mode">
+                      <button
+                        type="button"
+                        data-qr-payload="vcard"
+                        aria-pressed="true"
+                        class="rounded-full bg-[#ECFCCB] px-3 py-1 font-mono-tech text-[10px] font-semibold text-[#3F6212]"
+                      >
+                        Contact QR
+                      </button>
+                      <button
+                        type="button"
+                        data-qr-payload="url"
+                        aria-pressed="false"
+                        class="rounded-full px-3 py-1 font-mono-tech text-[10px] text-[#475569] hover:text-[#0F172A]"
+                      >
+                        LinkedIn QR
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Scannable QR Code -->
+                <div class="flex flex-col items-center justify-center md:col-span-5">
+                  <div class="rounded-2xl border border-[#65A30D]/35 bg-white p-3.5 shadow-md">
+                    <div id="footer-qr-box" class="flex h-40 w-40 items-center justify-center overflow-hidden rounded-xl bg-white sm:h-44 sm:w-44"></div>
+                  </div>
+                  <p id="footer-qr-caption" class="mt-2.5 text-center font-mono-tech text-[11px] text-[#475569]">
+                    Scan to view &amp; save my details
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Navigation & Action Strip -->
+        <div class="flex flex-col justify-between gap-5 border-t border-[#0F172A]/[0.08] pt-6 md:flex-row md:items-center">
+          <ul class="flex flex-wrap items-center gap-4 text-xs font-medium text-[#475569] sm:gap-5 sm:text-sm">
+            <li><a href="#home" class="transition-colors hover:text-[#15803D]">Home</a></li>
+            <li><a href="#about" class="transition-colors hover:text-[#15803D]">About</a></li>
+            <li><a href="#expertise" class="transition-colors hover:text-[#15803D]">Expertise</a></li>
+            <li><a href="#projects" class="transition-colors hover:text-[#15803D]">Projects</a></li>
+            <li><a href="#journey" class="transition-colors hover:text-[#15803D]">Journey</a></li>
+            <li><a href="#startups" class="transition-colors hover:text-[#15803D]">Startups</a></li>
+            <li><a href="#connect" class="transition-colors hover:text-[#15803D]">Connect</a></li>
+          </ul>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button
+              type="button"
+              id="footer-copy-email"
+              class="rounded-full border border-[#0F172A]/12 bg-[#F4FAF0] px-3.5 py-1.5 font-mono-tech text-xs font-semibold text-[#15803D] transition-colors hover:border-[#65A30D]/50 hover:bg-[#ECFCCB]"
+            >
+              Copy Email
+            </button>
+            <a
+              href="./quest/"
+              class="rounded-full border border-[#0F172A]/12 bg-white px-3.5 py-1.5 font-mono-tech text-xs font-semibold text-[#0F172A] transition-colors hover:border-[#65A30D]/50 hover:bg-[#F4FAF0]"
+            >
+              Quest Board ↗
+            </a>
+            <a
+              href="https://www.linkedin.com/in/avinash-pandit-healthcare-research-ai"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="rounded-full border border-[#0F172A]/12 bg-white px-3.5 py-1.5 font-mono-tech text-xs text-[#475569] transition-colors hover:border-[#65A30D]/50 hover:text-[#15803D]"
+            >
+              LinkedIn ↗
+            </a>
+            <button
+              type="button"
+              id="footer-top-btn"
+              aria-label="Scroll back to top"
+              class="gradient-btn rounded-full px-3.5 py-1.5 font-mono-tech text-xs font-semibold text-white"
+            >
+              Top ↑
+            </button>
+          </div>
+        </div>
+
+        <p class="mt-5 font-mono-tech text-[11px] text-[#64748B]">
+          © <span id="footer-year"></span> Avinash Pandit · Healthcare × AI × Technology · Built with intention.
+        </p>
+      </div>
+    </footer>
+
+    <!-- Slide-Over Project Case Study Drawer -->
+    <div
+      id="project-drawer"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="drawer-project-title"
+      class="fixed inset-0 z-[80] hidden justify-end"
+    >
+      <div
+        id="project-drawer-backdrop"
+        class="fixed inset-0 bg-[#0F172A]/40 backdrop-blur-sm"
+        aria-hidden="true"
+      ></div>
+
+      <aside class="relative z-10 ml-auto flex h-full w-full max-w-xl flex-col overflow-y-auto border-l border-[#0F172A]/10 bg-white shadow-2xl">
+        <div class="flex items-center justify-between border-b border-[#0F172A]/[0.08] px-6 py-4">
+          <span class="font-mono-tech text-xs text-[#475569]">PROJECT BRIEF</span>
+          <button
+            id="drawer-close-btn"
+            type="button"
+            aria-label="Close project details"
+            class="rounded-full border border-[#0F172A]/10 bg-[#F4FAF0] p-2 text-[#0F172A] hover:border-[#65A30D]/50"
+          >
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 6 6 18M6 6l12 12" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+
+        <div id="drawer-artwork" class="h-52 w-full border-b border-[#0F172A]/[0.08]"></div>
+
+        <div class="flex-1 space-y-6 p-6">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="drawer-category" class="rounded-full border border-[#0F172A]/10 bg-[#F4FAF0] px-3 py-1 font-mono-tech text-xs text-[#334155]"></span>
+            <span id="drawer-status" class="rounded-full border border-[#65A30D]/35 bg-[#ECFCCB] px-3 py-1 font-mono-tech text-xs font-medium text-[#3F6212]"></span>
+          </div>
+
+          <div>
+            <h3 id="drawer-project-title" class="font-display mb-2 text-3xl font-bold text-[#0F172A]"></h3>
+            <p id="drawer-short-desc" class="text-base leading-relaxed text-[#334155]"></p>
+          </div>
+
+          <div>
+            <h4 class="font-mono-tech mb-1.5 text-xs font-semibold uppercase tracking-wider text-[#15803D]">Problem Being Addressed</h4>
+            <p id="drawer-problem" class="text-sm leading-relaxed text-[#334155]"></p>
+          </div>
+
+          <div>
+            <h4 class="font-mono-tech mb-1.5 text-xs font-semibold uppercase tracking-wider text-[#4D7C0F]">Concept &amp; Solution</h4>
+            <p id="drawer-solution" class="text-sm leading-relaxed text-[#334155]"></p>
+          </div>
+
+          <div>
+            <h4 class="font-mono-tech mb-2 text-xs uppercase tracking-wider text-[#475569]">Technology &amp; Focus</h4>
+            <div id="drawer-tech-stack" class="flex flex-wrap gap-2"></div>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between border-t border-[#0F172A]/[0.08] px-6 py-4">
+          <button
+            id="drawer-prev-btn"
+            type="button"
+            class="rounded-full border border-[#0F172A]/10 bg-[#F4FAF0] px-4 py-2 text-xs font-medium text-[#0F172A] hover:border-[#65A30D]/50"
+          >
+            ← Previous
+          </button>
+          <button
+            id="drawer-next-btn"
+            type="button"
+            class="rounded-full border border-[#0F172A]/10 bg-[#F4FAF0] px-4 py-2 text-xs font-medium text-[#0F172A] hover:border-[#65A30D]/50"
+          >
+            Next →
+          </button>
+        </div>
+      </aside>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+    <script src="./js/data.js"></script>
+    <script src="./js/app.js"></script>
+  </body>
+</html>

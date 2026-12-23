@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quest Board — Avinash Pandit</title>
+    <meta
+      name="description"
+      content="Collaboration Quest Board for Avinash Pandit — view, filter, and manage submitted collaboration quests."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="../tailwind.css" />
+  </head>
+  <body class="relative min-h-screen bg-white text-[#0F172A] selection:bg-[#84CC16]/30 selection:text-[#0F172A]">
+    <!-- Subtle Architectural Grid & Ambient Glow -->
+    <div class="bg-arch-grid pointer-events-none fixed inset-0 -z-20 opacity-60" aria-hidden="true"></div>
+    <div
+      class="pointer-events-none fixed inset-0 -z-10"
+      style="background: radial-gradient(circle at 18% 12%, rgba(132, 204, 22, 0.14) 0%, transparent 42%), radial-gradient(circle at 85% 22%, rgba(22, 163, 74, 0.1) 0%, transparent 45%);"
+      aria-hidden="true"
+    ></div>
+
+    <!-- Floating Pill Navigation -->
+    <header class="fixed top-4 right-0 left-0 z-50 flex justify-center px-4">
+      <nav
+        aria-label="Quest page navigation"
+        class="glass-panel flex items-center gap-4 rounded-full bg-white/85 px-5 py-2.5 shadow-sm sm:gap-5"
+      >
+        <a href="../#home" class="font-display text-lg font-extrabold tracking-tight text-[#0F172A]">
+          AP<span class="text-[#65A30D]">.</span>
+        </a>
+        <span class="h-4 w-[1px] bg-[#0F172A]/15" aria-hidden="true"></span>
+        <a
+          href="../#connect"
+          class="inline-flex items-center gap-1.5 font-mono-tech text-xs font-semibold text-[#15803D] transition-colors hover:text-[#0F172A]"
+        >
+          <span aria-hidden="true">+</span>
+          New Quest
+        </a>
+        <a href="../#home" class="font-mono-tech text-xs text-[#475569] transition-colors hover:text-[#0F172A]">
+          Portfolio
+        </a>
+        <button
+          id="quest-logout-btn"
+          type="button"
+          class="hidden inline-flex items-center gap-1.5 rounded-full border border-[#0F172A]/12 bg-[#F4FAF0] px-3 py-1 font-mono-tech text-[11px] font-semibold text-[#0F172A] transition-colors hover:border-[#65A30D]/50 hover:bg-[#ECFCCB]"
+        >
+          <svg class="h-3 w-3 text-[#15803D]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+            <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+          </svg>
+          Lock
+        </button>
+      </nav>
+    </header>
+
+    <!-- Login Gate -->
+    <section id="quest-login-gate" class="mx-auto flex min-h-[86vh] max-w-4xl items-center px-5 pt-24 pb-16 sm:px-8">
+      <div class="glass-panel grid w-full grid-cols-1 overflow-hidden rounded-[2rem] border border-[#0F172A]/10 bg-white/90 shadow-xl md:grid-cols-12">
+        <!-- Left Editorial Panel -->
+        <div class="relative flex flex-col justify-between border-b border-[#0F172A]/[0.08] bg-gradient-to-br from-[#F4FAF0] via-white to-[#ECFCCB]/60 p-8 md:col-span-5 md:border-r md:border-b-0">
+          <div>
+            <div class="mb-6 inline-flex items-center gap-2 rounded-full border border-[#65A30D]/40 bg-[#ECFCCB] px-3 py-1">
+              <span class="h-2 w-2 rounded-full bg-[#16A34A]"></span>
+              <span class="font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-[#3F6212]">
+                Protected Route
+              </span>
+            </div>
+            <h1 class="font-display mb-3 text-3xl leading-[1.08] font-extrabold tracking-tight text-[#0F172A]">
+              Quest <span class="gradient-text">Vault.</span>
+            </h1>
+            <p class="text-sm leading-relaxed text-[#475569]">
+              Private collaboration inbox for ideas, experiments, and project sparks submitted from your portfolio.
+            </p>
+          </div>
+
+          <div class="mt-8 space-y-2.5 border-t border-[#0F172A]/[0.08] pt-5">
+            <div class="flex items-center justify-between font-mono-tech text-[11px]">
+              <span class="text-[#475569]">ENDPOINT</span>
+              <span class="font-semibold text-[#15803D]">/quest</span>
+            </div>
+            <div class="flex items-center justify-between font-mono-tech text-[11px]">
+              <span class="text-[#475569]">STORAGE</span>
+              <span class="text-[#0F172A]">Local · Session Auth</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Sign-In Form -->
+        <div class="p-7 sm:p-9 md:col-span-7">
+          <div class="mb-6">
+            <p class="font-mono-tech mb-1 text-xs font-semibold uppercase tracking-wider text-[#15803D]">
+              Authenticate
+            </p>
+            <h2 class="font-display text-2xl font-bold text-[#0F172A]">
+              Unlock Quest Board
+            </h2>
+          </div>
+
+          <form id="quest-login-form" class="space-y-4">
+            <div>
+              <label for="quest-login-user" class="font-mono-tech mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-[#475569]">
+                Username
+              </label>
+              <input
+                id="quest-login-user"
+                type="text"
+                required
+                autocomplete="username"
+                placeholder="Enter username"
+                class="w-full rounded-2xl border border-[#0F172A]/15 bg-[#F4FAF0]/60 px-4 py-3 text-sm text-[#0F172A] placeholder-[#64748B] transition-colors focus:border-[#65A30D] focus:bg-white focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label for="quest-login-pass" class="font-mono-tech mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-[#475569]">
+                Passcode
+              </label>
+              <div class="relative">
+                <input
+                  id="quest-login-pass"
+                  type="password"
+                  required
+                  autocomplete="current-password"
+                  placeholder="Enter passcode"
+                  class="w-full rounded-2xl border border-[#0F172A]/15 bg-[#F4FAF0]/60 py-3 pr-16 pl-4 text-sm text-[#0F172A] placeholder-[#64748B] transition-colors focus:border-[#65A30D] focus:bg-white focus:outline-none"
+                />
+                <button
+                  id="quest-toggle-pass"
+                  type="button"
+                  aria-label="Show passcode"
+                  class="absolute top-1/2 right-3 -translate-y-1/2 rounded-full px-2.5 py-1 font-mono-tech text-[10px] font-semibold text-[#475569] transition-colors hover:bg-[#ECFCCB] hover:text-[#15803D]"
+                >
+                  SHOW
+                </button>
+              </div>
+            </div>
+
+            <p id="quest-login-error" role="alert" class="hidden rounded-xl border border-red-200 bg-red-50 px-3.5 py-2 font-mono-tech text-xs text-red-700"></p>
+
+            <button
+              type="submit"
+              class="gradient-btn mt-2 inline-flex w-full items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold text-white"
+            >
+              <span>Unlock Quest Board</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Protected Quest Command Center -->
+    <main id="quest-protected-content" class="mx-auto hidden min-h-[86vh] max-w-6xl px-5 pt-28 pb-24 sm:px-8">
+      <!-- Header -->
+      <div class="mb-8 flex flex-col justify-between gap-6 border-b border-[#0F172A]/[0.08] pb-8 lg:flex-row lg:items-end">
+        <div>
+          <div class="mb-3 inline-flex items-center gap-2 rounded-full border border-[#65A30D]/35 bg-[#ECFCCB]/85 px-3 py-1">
+            <span class="h-2 w-2 rounded-full bg-[#16A34A]"></span>
+            <span class="font-mono-tech text-[11px] font-semibold uppercase tracking-[0.14em] text-[#3F6212]">
+              /quest · Collaboration Inbox
+            </span>
+          </div>
+          <h1 class="font-display mb-2 text-[clamp(2rem,4.5vw,3.4rem)] leading-[1.06] font-extrabold tracking-[-0.025em] text-[#0F172A]">
+            Collaboration Quests
+          </h1>
+          <p class="max-w-2xl text-sm leading-relaxed text-[#475569] sm:text-base">
+            Review incoming idea sparks, track progress across statuses, and export or respond directly.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <a
+            href="../#connect"
+            class="gradient-btn inline-flex items-center gap-1.5 rounded-full px-4 py-2 font-mono-tech text-xs font-semibold text-white"
+          >
+            <span aria-hidden="true">+</span>
+            New Quest
+          </a>
+          <button
+            id="quest-export-btn"
+            type="button"
+            class="glass-panel inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 font-mono-tech text-xs font-semibold text-[#0F172A] transition-colors hover:border-[#65A30D]/50 hover:bg-[#F4FAF0]"
+          >
+            Export JSON
+          </button>
+          <button
+            id="quest-clear-btn"
+            type="button"
+            class="rounded-full border border-red-200 bg-red-50/90 px-4 py-2 font-mono-tech text-xs font-semibold text-red-700 transition-colors hover:bg-red-100"
+          >
+            Clear All
+          </button>
+        </div>
+      </div>
+
+      <!-- KPI Bento Strip -->
+      <div class="mb-8 grid grid-cols-2 gap-4 lg:grid-cols-4">
+        <div class="glass-panel rounded-2xl bg-[#F4FAF0]/80 p-5">
+          <div class="flex items-center justify-between">
+            <span class="font-mono-tech text-[11px] uppercase tracking-wider text-[#475569]">Total Quests</span>
+            <span class="h-2 w-2 rounded-full bg-[#0F172A]/30"></span>
+          </div>
+          <p id="stat-total" class="font-display mt-2 text-3xl font-extrabold text-[#0F172A]">0</p>
+          <div class="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-[#0F172A]/10">
+            <div id="stat-progress-bar" class="h-full rounded-full bg-gradient-to-r from-[#65A30D] to-[#16A34A] transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div class="glass-panel rounded-2xl bg-white p-5">
+          <div class="flex items-center justify-between">
+            <span class="font-mono-tech text-[11px] uppercase tracking-wider text-[#15803D]">New / Active</span>
+            <span class="h-2 w-2 rounded-full bg-[#16A34A]"></span>
+          </div>
+          <p id="stat-active" class="font-display mt-2 text-3xl font-extrabold text-[#15803D]">0</p>
+          <p class="mt-2 font-mono-tech text-[11px] text-[#475569]">Awaiting review</p>
+        </div>
+
+        <div class="glass-panel rounded-2xl bg-white p-5">
+          <div class="flex items-center justify-between">
+            <span class="font-mono-tech text-[11px] uppercase tracking-wider text-amber-700">In Review</span>
+            <span class="h-2 w-2 rounded-full bg-amber-500"></span>
+          </div>
+          <p id="stat-review" class="font-display mt-2 text-3xl font-extrabold text-amber-700">0</p>
+          <p class="mt-2 font-mono-tech text-[11px] text-[#475569]">Active discussion</p>
+        </div>
+
+        <div class="glass-panel rounded-2xl bg-white p-5">
+          <div class="flex items-center justify-between">
+            <span class="font-mono-tech text-[11px] uppercase tracking-wider text-[#4D7C0F]">Completed</span>
+            <span class="h-2 w-2 rounded-full bg-[#84CC16]"></span>
+          </div>
+          <p id="stat-completed" class="font-display mt-2 text-3xl font-extrabold text-[#4D7C0F]">0</p>
+          <p id="stat-completion-rate" class="mt-2 font-mono-tech text-[11px] text-[#475569]">0% resolved</p>
+        </div>
+      </div>
+
+      <!-- Toolbar: Filters, Search & View Switcher -->
+      <div class="mb-7 flex flex-col justify-between gap-4 rounded-2xl border border-[#0F172A]/[0.08] bg-white/80 p-3.5 backdrop-blur-md lg:flex-row lg:items-center">
+        <div class="flex flex-wrap gap-2" role="group" aria-label="Filter quests by status">
+          <button type="button" data-quest-status-filter="all" aria-pressed="true" class="rounded-full border border-[#65A30D]/60 bg-[#ECFCCB] px-3.5 py-1.5 font-mono-tech text-xs font-semibold text-[#3F6212] transition-colors">
+            All
+          </button>
+          <button type="button" data-quest-status-filter="New" aria-pressed="false" class="rounded-full border border-[#0F172A]/10 px-3.5 py-1.5 font-mono-tech text-xs text-[#475569] transition-colors hover:text-[#0F172A]">
+            New
+          </button>
+          <button type="button" data-quest-status-filter="In Review" aria-pressed="false" class="rounded-full border border-[#0F172A]/10 px-3.5 py-1.5 font-mono-tech text-xs text-[#475569] transition-colors hover:text-[#0F172A]">
+            In Review
+          </button>
+          <button type="button" data-quest-status-filter="Completed" aria-pressed="false" class="rounded-full border border-[#0F172A]/10 px-3.5 py-1.5 font-mono-tech text-xs text-[#475569] transition-colors hover:text-[#0F172A]">
+            Completed
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <div class="relative flex-1 sm:flex-initial">
+            <svg class="pointer-events-none absolute top-1/2 left-3.5 h-3.5 w-3.5 -translate-y-1/2 text-[#475569]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.3-4.3" />
+            </svg>
+            <input
+              id="quest-search"
+              type="search"
+              placeholder="Search track, mode, or note..."
+              aria-label="Search quests"
+              class="w-full rounded-full border border-[#0F172A]/15 bg-[#F4FAF0]/70 py-2 pr-4 pl-9 font-mono-tech text-xs text-[#0F172A] placeholder-[#475569] transition-colors focus:border-[#65A30D] focus:bg-white focus:outline-none sm:w-64"
+            />
+          </div>
+
+          <div class="inline-flex rounded-full border border-[#0F172A]/10 bg-[#F4FAF0] p-1" role="group" aria-label="Quest layout view">
+            <button type="button" data-quest-view="list" aria-pressed="true" class="rounded-full bg-white px-3 py-1 font-mono-tech text-xs font-semibold text-[#15803D] shadow-sm transition-colors">
+              List
+            </button>
+            <button type="button" data-quest-view="board" aria-pressed="false" class="rounded-full px-3 py-1 font-mono-tech text-xs text-[#475569] transition-colors hover:text-[#0F172A]">
+              Board
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quest List / Board -->
+      <div id="quest-board-list" class="space-y-4"></div>
+    </main>
+
+    <footer class="border-t border-[#0F172A]/[0.08] bg-white/85 py-10 backdrop-blur-sm">
+      <div class="mx-auto flex max-w-6xl flex-col justify-between gap-3 px-5 text-xs text-[#475569] sm:flex-row sm:items-center sm:px-8">
+        <p>© <span id="footer-year"></span> Avinash Pandit. Healthcare × AI × Technology.</p>
+        <a
+          href="https://www.linkedin.com/in/avinash-pandit-healthcare-research-ai"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="font-medium transition-colors hover:text-[#15803D]"
+        >
+          LinkedIn ↗
+        </a>
+      </div>
+    </footer>
+
+    <script src="../js/data.js"></script>
+    <script src="../js/quest.js"></script>
+  </body>
+</html>
