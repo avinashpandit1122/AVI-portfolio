@@ -127,7 +127,7 @@
           aria-expanded="false"
           aria-controls="mobile-nav-drawer"
           aria-label="Open navigation menu"
-          class="inline-flex items-center justify-center rounded-full border border-[#0F172A]/10 bg-[#F4FAF0] p-2 text-[#0F172A] md:hidden"
+          class="inline-flex min-h-[40px] min-w-[40px] items-center justify-center rounded-full border border-[#0F172A]/10 bg-[#F4FAF0] p-2 text-[#0F172A] md:hidden"
         >
           <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/>
@@ -187,7 +187,7 @@
           <div class="mx-auto flex max-w-4xl flex-col items-center text-center">
             <!-- Interactive Identity Pillar Switcher -->
             <div
-              class="mb-4 inline-flex flex-wrap items-center justify-center gap-1.5 rounded-full border border-[#65A30D]/30 bg-white/80 p-1.5 shadow-sm backdrop-blur-md"
+              class="mb-4 inline-flex flex-wrap items-center justify-center gap-1.5 rounded-2xl border border-[#65A30D]/30 bg-white/80 p-1.5 shadow-sm backdrop-blur-md sm:rounded-full"
               role="group"
               aria-label="Explore core identity pillars"
             >
@@ -240,7 +240,7 @@
               AVINASH PANDIT
             </p>
 
-            <h1 class="font-display mb-6 text-[clamp(2.5rem,6.2vw,5.4rem)] leading-[1.03] font-extrabold tracking-[-0.03em] text-[#0F172A]">
+            <h1 class="font-display mb-6 text-[clamp(1.85rem,6vw,5.4rem)] leading-[1.03] font-extrabold tracking-[-0.03em] text-[#0F172A]">
               <span class="hero-word-mask"><span class="hero-word" style="animation-delay: 0.08s;">I</span></span>
               <span class="hero-word-mask"><span class="hero-word" style="animation-delay: 0.16s;">Build</span></span>
               <span class="hero-word-mask"><span class="hero-word" style="animation-delay: 0.24s;">Ideas</span></span>
@@ -322,7 +322,7 @@
                 viewBox="0 0 240 420"
                 overflow="visible"
                 style="touch-action: none; overflow: visible;"
-                class="relative z-20 h-[52vh] w-auto cursor-grab overflow-visible select-none active:cursor-grabbing sm:h-[64vh]"
+                class="relative z-20 h-[44vh] max-h-[380px] w-auto max-w-full cursor-grab overflow-visible select-none active:cursor-grabbing sm:h-[64vh] sm:max-h-none"
                 aria-label="Interactive movable human skeleton portfolio map"
               >
                     <!-- Subtle Clinical Axis & Measurement Ticks -->
@@ -485,12 +485,12 @@
                   </svg>
 
                   <!-- Pose & Position Controls -->
-                  <div class="mt-2 flex flex-wrap justify-center gap-1" role="group" aria-label="Skeleton pose presets">
-                    <button type="button" data-skeleton-pose="idle" aria-pressed="true" class="rounded-full border border-[#65A30D]/50 bg-[#ECFCCB] px-2.5 py-0.5 font-mono-tech text-[10px] font-semibold text-[#3F6212]">Idle</button>
-                    <button type="button" data-skeleton-pose="wave" aria-pressed="false" class="rounded-full border border-[#0F172A]/10 bg-white px-2.5 py-0.5 font-mono-tech text-[10px] text-[#475569]">Wave</button>
-                    <button type="button" data-skeleton-pose="thinker" aria-pressed="false" class="rounded-full border border-[#0F172A]/10 bg-white px-2.5 py-0.5 font-mono-tech text-[10px] text-[#475569]">Think</button>
-                    <button type="button" data-skeleton-pose="builder" aria-pressed="false" class="rounded-full border border-[#0F172A]/10 bg-white px-2.5 py-0.5 font-mono-tech text-[10px] text-[#475569]">Build</button>
-                    <button type="button" id="skeleton-reset-pos" class="hidden rounded-full border border-[#65A30D]/40 bg-[#F4FAF0] px-2.5 py-0.5 font-mono-tech text-[10px] font-medium text-[#15803D]">Reset</button>
+                  <div class="mt-2 flex flex-wrap justify-center gap-1.5" role="group" aria-label="Skeleton pose presets">
+                    <button type="button" data-skeleton-pose="idle" aria-pressed="true" class="rounded-full border border-[#65A30D]/50 bg-[#ECFCCB] px-3 py-1 font-mono-tech text-[10px] font-semibold text-[#3F6212]">Idle</button>
+                    <button type="button" data-skeleton-pose="wave" aria-pressed="false" class="rounded-full border border-[#0F172A]/10 bg-white px-3 py-1 font-mono-tech text-[10px] text-[#475569]">Wave</button>
+                    <button type="button" data-skeleton-pose="thinker" aria-pressed="false" class="rounded-full border border-[#0F172A]/10 bg-white px-3 py-1 font-mono-tech text-[10px] text-[#475569]">Think</button>
+                    <button type="button" data-skeleton-pose="builder" aria-pressed="false" class="rounded-full border border-[#0F172A]/10 bg-white px-3 py-1 font-mono-tech text-[10px] text-[#475569]">Build</button>
+                    <button type="button" id="skeleton-reset-pos" class="hidden rounded-full border border-[#65A30D]/40 bg-[#F4FAF0] px-3 py-1 font-mono-tech text-[10px] font-medium text-[#15803D]">Reset</button>
                   </div>
                   <p class="mt-1 font-mono-tech text-[10px] text-[#475569]">
                     Gravity ON · Lift &amp; release any limb
@@ -741,7 +741,7 @@
       </section>
 
       <!-- SECTION 4: PROJECTS -->
-      <section id="projects" class="relative bg-white py-24 sm:py-32">
+      <section id="projects" class="relative overflow-x-clip bg-white py-24 sm:py-32">
         <div class="mx-auto max-w-6xl px-5 sm:px-8">
           <div class="reveal mb-8 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <div class="max-w-2xl">
@@ -757,14 +757,14 @@
             </div>
 
             <!-- Live Search & Count -->
-            <div class="flex flex-wrap items-center gap-3">
-              <div class="relative">
+            <div class="flex w-full flex-wrap items-center gap-3 lg:w-auto">
+              <div class="relative min-w-0 flex-1 sm:flex-none">
                 <input
                   id="project-search"
                   type="search"
                   placeholder="Search projects..."
                   aria-label="Search projects"
-                  class="w-48 rounded-full border border-[#0F172A]/15 bg-[#F4FAF0]/70 py-2 pr-4 pl-9 font-mono-tech text-xs text-[#0F172A] placeholder-[#475569] transition-colors focus:border-[#65A30D] focus:bg-white sm:w-56"
+                  class="w-full rounded-full border border-[#0F172A]/15 bg-[#F4FAF0]/70 py-2 pr-4 pl-9 font-mono-tech text-xs text-[#0F172A] placeholder-[#475569] transition-colors focus:border-[#65A30D] focus:bg-white sm:w-56"
                 />
                 <svg class="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-[#475569]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
@@ -865,7 +865,7 @@
       </section>
 
       <!-- SECTION 7: STARTUP GROWTH -->
-      <section id="startups" class="relative bg-[#F4FAF0]/60 py-24 sm:py-32">
+      <section id="startups" class="relative overflow-x-clip bg-[#F4FAF0]/60 py-24 sm:py-32">
         <div class="mx-auto max-w-6xl px-5 sm:px-8">
           <div class="reveal mb-12 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <div class="max-w-2xl">
@@ -995,7 +995,7 @@
 
               <!-- Interactive Experiment Pace Slider -->
               <div class="my-2 rounded-xl border border-[#0F172A]/[0.08] bg-white/80 px-3.5 py-2.5">
-                <div class="mb-1.5 flex items-center justify-between font-mono-tech text-[10px]">
+                <div class="mb-1.5 flex flex-wrap items-center justify-between gap-1 font-mono-tech text-[10px]">
                   <label for="startup-pace-slider" class="font-semibold uppercase tracking-wider text-[#475569]">
                     Experiment Pace
                   </label>
@@ -1097,7 +1097,7 @@
             </div>
 
             <p class="font-mono-tech text-xs text-[#475569]">
-              Email: <a href="mailto:avinashpandit944@gmail.com" class="underline hover:text-[#15803D]">avinashpandit944@gmail.com</a>
+              Email: <a href="mailto:avinashpandit944@gmail.com" class="break-all underline hover:text-[#15803D]">avinashpandit944@gmail.com</a>
             </p>
             <p
               id="copy-toast"
@@ -1108,7 +1108,7 @@
           </div>
 
           <!-- Right: Gamified Collaboration Quest -->
-          <div class="glass-panel rounded-3xl bg-white/95 p-6 sm:p-8 lg:col-span-6">
+          <div class="glass-panel rounded-3xl bg-white/95 p-5 sm:p-8 lg:col-span-6">
             <div class="mb-4 flex items-center justify-between gap-2">
               <span class="font-mono-tech text-xs font-semibold uppercase tracking-wider text-[#15803D]">
                 Collaboration Quest
@@ -1197,7 +1197,7 @@
             <!-- FRONT FACE: Tech + Healthcare Console -->
             <div
               id="console-card-front"
-              class="console-card-face console-card-front glass-panel grid cursor-pointer grid-cols-1 gap-6 rounded-3xl border border-[#0F172A]/10 bg-white/95 p-6 shadow-sm lg:grid-cols-12 lg:p-8"
+              class="console-card-face console-card-front glass-panel grid cursor-pointer grid-cols-1 gap-6 rounded-3xl border border-[#0F172A]/10 bg-white/95 p-5 shadow-sm sm:p-6 lg:grid-cols-12 lg:p-8"
             >
               <!-- Left: Mode & Focus Selector -->
               <div class="flex flex-col justify-between gap-5 lg:col-span-6">
@@ -1326,7 +1326,7 @@
             <div
               id="console-card-back"
               aria-hidden="true"
-              class="console-card-face console-card-back glass-panel flex cursor-pointer flex-col justify-between overflow-y-auto rounded-3xl border border-[#65A30D]/30 bg-gradient-to-br from-white via-[#F4FAF0]/90 to-[#ECFCCB]/60 p-6 shadow-sm lg:p-8"
+              class="console-card-face console-card-back glass-panel flex cursor-pointer flex-col justify-between rounded-3xl border border-[#65A30D]/30 bg-gradient-to-br from-white via-[#F4FAF0]/90 to-[#ECFCCB]/60 p-5 shadow-sm sm:p-6 lg:p-8"
             >
               <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#0F172A]/[0.08] pb-4">
                 <div class="flex items-center gap-2">
@@ -1345,7 +1345,7 @@
                 </button>
               </div>
 
-              <div class="my-auto grid grid-cols-1 items-center gap-6 py-4 md:grid-cols-12">
+              <div class="grid grid-cols-1 items-center gap-6 pt-5 md:my-auto md:grid-cols-12 md:py-4">
                 <!-- Details Summary -->
                 <div class="space-y-3 md:col-span-7">
                   <div>
@@ -1360,11 +1360,11 @@
                   <div class="space-y-2 rounded-2xl border border-[#0F172A]/[0.08] bg-white/85 p-4 text-xs sm:text-sm">
                     <div class="flex flex-wrap items-center justify-between gap-2">
                       <span class="font-mono-tech text-[11px] uppercase tracking-wider text-[#475569]">Email</span>
-                      <span class="font-mono-tech font-medium text-[#0F172A]">avinashpandit944@gmail.com</span>
+                      <span class="font-mono-tech break-all font-medium text-[#0F172A]">avinashpandit944@gmail.com</span>
                     </div>
                     <div class="flex flex-wrap items-center justify-between gap-2 border-t border-[#0F172A]/[0.06] pt-2">
                       <span class="font-mono-tech text-[11px] uppercase tracking-wider text-[#475569]">LinkedIn</span>
-                      <span class="font-mono-tech text-xs text-[#15803D]">/in/avinash-pandit-healthcare-research-ai</span>
+                      <span class="font-mono-tech break-all text-xs text-[#15803D]">/in/avinash-pandit-healthcare-research-ai</span>
                     </div>
                     <div class="flex flex-wrap items-center justify-between gap-2 border-t border-[#0F172A]/[0.06] pt-2">
                       <span class="font-mono-tech text-[11px] uppercase tracking-wider text-[#475569]">Focus</span>
@@ -1404,7 +1404,7 @@
                 <!-- Scannable QR Code -->
                 <div class="flex flex-col items-center justify-center md:col-span-5">
                   <div class="rounded-2xl border border-[#65A30D]/35 bg-white p-3.5 shadow-md">
-                    <div id="footer-qr-box" class="flex h-40 w-40 items-center justify-center overflow-hidden rounded-xl bg-white sm:h-44 sm:w-44"></div>
+                    <div id="footer-qr-box" class="flex h-36 w-36 items-center justify-center overflow-hidden rounded-xl bg-white sm:h-44 sm:w-44"></div>
                   </div>
                   <p id="footer-qr-caption" class="mt-2.5 text-center font-mono-tech text-[11px] text-[#475569]">
                     Scan to view &amp; save my details

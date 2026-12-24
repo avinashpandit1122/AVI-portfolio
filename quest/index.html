@@ -17,7 +17,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="../tailwind.css" />
   </head>
-  <body class="relative min-h-screen bg-white text-[#0F172A] selection:bg-[#84CC16]/30 selection:text-[#0F172A]">
+  <body class="relative min-h-screen overflow-x-hidden bg-white text-[#0F172A] selection:bg-[#84CC16]/30 selection:text-[#0F172A]">
     <!-- Subtle Architectural Grid & Ambient Glow -->
     <div class="bg-arch-grid pointer-events-none fixed inset-0 -z-20 opacity-60" aria-hidden="true"></div>
     <div
@@ -27,29 +27,29 @@
     ></div>
 
     <!-- Floating Pill Navigation -->
-    <header class="fixed top-4 right-0 left-0 z-50 flex justify-center px-4">
+    <header class="fixed top-3 right-0 left-0 z-50 flex justify-center px-3 sm:top-4 sm:px-4">
       <nav
         aria-label="Quest page navigation"
-        class="glass-panel flex items-center gap-4 rounded-full bg-white/85 px-5 py-2.5 shadow-sm sm:gap-5"
+        class="glass-panel flex max-w-[calc(100vw-1.5rem)] flex-wrap items-center justify-center gap-x-2.5 gap-y-1.5 rounded-2xl bg-white/85 px-3.5 py-2 shadow-sm sm:max-w-[calc(100vw-2rem)] sm:gap-5 sm:rounded-full sm:px-5 sm:py-2.5"
       >
-        <a href="../#home" class="font-display text-lg font-extrabold tracking-tight text-[#0F172A]">
+        <a href="../#home" class="font-display shrink-0 text-base font-extrabold tracking-tight text-[#0F172A] sm:text-lg">
           AP<span class="text-[#65A30D]">.</span>
         </a>
-        <span class="h-4 w-[1px] bg-[#0F172A]/15" aria-hidden="true"></span>
+        <span class="h-4 w-[1px] shrink-0 bg-[#0F172A]/15" aria-hidden="true"></span>
         <a
           href="../#connect"
-          class="inline-flex items-center gap-1.5 font-mono-tech text-xs font-semibold text-[#15803D] transition-colors hover:text-[#0F172A]"
+          class="inline-flex shrink-0 items-center gap-1 whitespace-nowrap py-0.5 font-mono-tech text-[11px] font-semibold text-[#15803D] transition-colors hover:text-[#0F172A] sm:gap-1.5 sm:text-xs"
         >
           <span aria-hidden="true">+</span>
           New Quest
         </a>
-        <a href="../#home" class="font-mono-tech text-xs text-[#475569] transition-colors hover:text-[#0F172A]">
+        <a href="../#home" class="shrink-0 whitespace-nowrap py-0.5 font-mono-tech text-[11px] text-[#475569] transition-colors hover:text-[#0F172A] sm:text-xs">
           Portfolio
         </a>
         <button
           id="quest-logout-btn"
           type="button"
-          class="hidden inline-flex items-center gap-1.5 rounded-full border border-[#0F172A]/12 bg-[#F4FAF0] px-3 py-1 font-mono-tech text-[11px] font-semibold text-[#0F172A] transition-colors hover:border-[#65A30D]/50 hover:bg-[#ECFCCB]"
+          class="hidden inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-[#0F172A]/12 bg-[#F4FAF0] px-2.5 py-1 font-mono-tech text-[11px] font-semibold text-[#0F172A] transition-colors hover:border-[#65A30D]/50 hover:bg-[#ECFCCB] sm:px-3"
         >
           <svg class="h-3 w-3 text-[#15803D]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
             <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
@@ -61,18 +61,18 @@
     </header>
 
     <!-- Login Gate -->
-    <section id="quest-login-gate" class="mx-auto flex min-h-[86vh] max-w-4xl items-center px-5 pt-24 pb-16 sm:px-8">
-      <div class="glass-panel grid w-full grid-cols-1 overflow-hidden rounded-[2rem] border border-[#0F172A]/10 bg-white/90 shadow-xl md:grid-cols-12">
+    <section id="quest-login-gate" class="mx-auto flex min-h-[86vh] max-w-4xl items-center px-4 pt-24 pb-12 sm:px-8 sm:pt-28 sm:pb-16">
+      <div class="glass-panel grid w-full grid-cols-1 overflow-hidden rounded-[1.5rem] border border-[#0F172A]/10 bg-white/90 shadow-xl sm:rounded-[2rem] md:grid-cols-12">
         <!-- Left Editorial Panel -->
-        <div class="relative flex flex-col justify-between border-b border-[#0F172A]/[0.08] bg-gradient-to-br from-[#F4FAF0] via-white to-[#ECFCCB]/60 p-8 md:col-span-5 md:border-r md:border-b-0">
+        <div class="relative flex flex-col justify-between border-b border-[#0F172A]/[0.08] bg-gradient-to-br from-[#F4FAF0] via-white to-[#ECFCCB]/60 p-5 sm:p-8 md:col-span-5 md:border-r md:border-b-0">
           <div>
-            <div class="mb-6 inline-flex items-center gap-2 rounded-full border border-[#65A30D]/40 bg-[#ECFCCB] px-3 py-1">
+            <div class="mb-5 inline-flex items-center gap-2 rounded-full border border-[#65A30D]/40 bg-[#ECFCCB] px-3 py-1 sm:mb-6">
               <span class="h-2 w-2 rounded-full bg-[#16A34A]"></span>
               <span class="font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-[#3F6212]">
                 Protected Route
               </span>
             </div>
-            <h1 class="font-display mb-3 text-3xl leading-[1.08] font-extrabold tracking-tight text-[#0F172A]">
+            <h1 class="font-display mb-2.5 text-2xl leading-[1.08] font-extrabold tracking-tight text-[#0F172A] sm:mb-3 sm:text-3xl">
               Quest <span class="gradient-text">Vault.</span>
             </h1>
             <p class="text-sm leading-relaxed text-[#475569]">
@@ -80,12 +80,12 @@
             </p>
           </div>
 
-          <div class="mt-8 space-y-2.5 border-t border-[#0F172A]/[0.08] pt-5">
-            <div class="flex items-center justify-between font-mono-tech text-[11px]">
+          <div class="mt-6 space-y-2.5 border-t border-[#0F172A]/[0.08] pt-4 sm:mt-8 sm:pt-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 font-mono-tech text-[11px]">
               <span class="text-[#475569]">ENDPOINT</span>
               <span class="font-semibold text-[#15803D]">/quest</span>
             </div>
-            <div class="flex items-center justify-between font-mono-tech text-[11px]">
+            <div class="flex flex-wrap items-center justify-between gap-2 font-mono-tech text-[11px]">
               <span class="text-[#475569]">STORAGE</span>
               <span class="text-[#0F172A]">Local · Session Auth</span>
             </div>
@@ -93,12 +93,12 @@
         </div>
 
         <!-- Right Sign-In Form -->
-        <div class="p-7 sm:p-9 md:col-span-7">
-          <div class="mb-6">
+        <div class="p-5 sm:p-9 md:col-span-7">
+          <div class="mb-5 sm:mb-6">
             <p class="font-mono-tech mb-1 text-xs font-semibold uppercase tracking-wider text-[#15803D]">
               Authenticate
             </p>
-            <h2 class="font-display text-2xl font-bold text-[#0F172A]">
+            <h2 class="font-display text-xl font-bold text-[#0F172A] sm:text-2xl">
               Unlock Quest Board
             </h2>
           </div>
@@ -114,7 +114,7 @@
                 required
                 autocomplete="username"
                 placeholder="Enter username"
-                class="w-full rounded-2xl border border-[#0F172A]/15 bg-[#F4FAF0]/60 px-4 py-3 text-sm text-[#0F172A] placeholder-[#64748B] transition-colors focus:border-[#65A30D] focus:bg-white focus:outline-none"
+                class="w-full rounded-2xl border border-[#0F172A]/15 bg-[#F4FAF0]/60 px-4 py-3 text-base text-[#0F172A] placeholder-[#64748B] transition-colors focus:border-[#65A30D] focus:bg-white focus:outline-none sm:text-sm"
               />
             </div>
 
@@ -129,7 +129,7 @@
                   required
                   autocomplete="current-password"
                   placeholder="Enter passcode"
-                  class="w-full rounded-2xl border border-[#0F172A]/15 bg-[#F4FAF0]/60 py-3 pr-16 pl-4 text-sm text-[#0F172A] placeholder-[#64748B] transition-colors focus:border-[#65A30D] focus:bg-white focus:outline-none"
+                  class="w-full rounded-2xl border border-[#0F172A]/15 bg-[#F4FAF0]/60 py-3 pr-16 pl-4 text-base text-[#0F172A] placeholder-[#64748B] transition-colors focus:border-[#65A30D] focus:bg-white focus:outline-none sm:text-sm"
                 />
                 <button
                   id="quest-toggle-pass"
@@ -157,17 +157,17 @@
     </section>
 
     <!-- Protected Quest Command Center -->
-    <main id="quest-protected-content" class="mx-auto hidden min-h-[86vh] max-w-6xl px-5 pt-28 pb-24 sm:px-8">
+    <main id="quest-protected-content" class="mx-auto hidden min-h-[86vh] max-w-6xl px-4 pt-24 pb-16 sm:px-8 sm:pt-28 sm:pb-24">
       <!-- Header -->
-      <div class="mb-8 flex flex-col justify-between gap-6 border-b border-[#0F172A]/[0.08] pb-8 lg:flex-row lg:items-end">
+      <div class="mb-6 flex flex-col justify-between gap-5 border-b border-[#0F172A]/[0.08] pb-6 sm:mb-8 sm:gap-6 sm:pb-8 lg:flex-row lg:items-end">
         <div>
           <div class="mb-3 inline-flex items-center gap-2 rounded-full border border-[#65A30D]/35 bg-[#ECFCCB]/85 px-3 py-1">
-            <span class="h-2 w-2 rounded-full bg-[#16A34A]"></span>
-            <span class="font-mono-tech text-[11px] font-semibold uppercase tracking-[0.14em] text-[#3F6212]">
+            <span class="h-2 w-2 shrink-0 rounded-full bg-[#16A34A]"></span>
+            <span class="font-mono-tech text-[10px] font-semibold uppercase tracking-[0.1em] text-[#3F6212] sm:text-[11px] sm:tracking-[0.14em]">
               /quest · Collaboration Inbox
             </span>
           </div>
-          <h1 class="font-display mb-2 text-[clamp(2rem,4.5vw,3.4rem)] leading-[1.06] font-extrabold tracking-[-0.025em] text-[#0F172A]">
+          <h1 class="font-display mb-2 text-[clamp(1.75rem,6vw,3.4rem)] leading-[1.06] font-extrabold tracking-[-0.025em] text-[#0F172A]">
             Collaboration Quests
           </h1>
           <p class="max-w-2xl text-sm leading-relaxed text-[#475569] sm:text-base">
@@ -175,10 +175,10 @@
           </p>
         </div>
 
-        <div class="flex flex-wrap items-center gap-2.5">
+        <div class="flex flex-wrap items-center gap-2 sm:gap-2.5">
           <a
             href="../#connect"
-            class="gradient-btn inline-flex items-center gap-1.5 rounded-full px-4 py-2 font-mono-tech text-xs font-semibold text-white"
+            class="gradient-btn inline-flex min-h-[38px] items-center gap-1.5 rounded-full px-4 py-2 font-mono-tech text-xs font-semibold text-white"
           >
             <span aria-hidden="true">+</span>
             New Quest
@@ -186,14 +186,14 @@
           <button
             id="quest-export-btn"
             type="button"
-            class="glass-panel inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 font-mono-tech text-xs font-semibold text-[#0F172A] transition-colors hover:border-[#65A30D]/50 hover:bg-[#F4FAF0]"
+            class="glass-panel inline-flex min-h-[38px] items-center gap-1.5 rounded-full bg-white px-4 py-2 font-mono-tech text-xs font-semibold text-[#0F172A] transition-colors hover:border-[#65A30D]/50 hover:bg-[#F4FAF0]"
           >
             Export JSON
           </button>
           <button
             id="quest-clear-btn"
             type="button"
-            class="rounded-full border border-red-200 bg-red-50/90 px-4 py-2 font-mono-tech text-xs font-semibold text-red-700 transition-colors hover:bg-red-100"
+            class="inline-flex min-h-[38px] items-center rounded-full border border-red-200 bg-red-50/90 px-4 py-2 font-mono-tech text-xs font-semibold text-red-700 transition-colors hover:bg-red-100"
           >
             Clear All
           </button>
@@ -201,65 +201,65 @@
       </div>
 
       <!-- KPI Bento Strip -->
-      <div class="mb-8 grid grid-cols-2 gap-4 lg:grid-cols-4">
-        <div class="glass-panel rounded-2xl bg-[#F4FAF0]/80 p-5">
-          <div class="flex items-center justify-between">
-            <span class="font-mono-tech text-[11px] uppercase tracking-wider text-[#475569]">Total Quests</span>
-            <span class="h-2 w-2 rounded-full bg-[#0F172A]/30"></span>
+      <div class="mb-6 grid grid-cols-2 gap-3 sm:mb-8 sm:gap-4 lg:grid-cols-4">
+        <div class="glass-panel rounded-2xl bg-[#F4FAF0]/80 p-3.5 sm:p-5">
+          <div class="flex items-center justify-between gap-1.5">
+            <span class="font-mono-tech text-[10px] uppercase tracking-wider text-[#475569] sm:text-[11px]">Total Quests</span>
+            <span class="h-2 w-2 shrink-0 rounded-full bg-[#0F172A]/30"></span>
           </div>
-          <p id="stat-total" class="font-display mt-2 text-3xl font-extrabold text-[#0F172A]">0</p>
+          <p id="stat-total" class="font-display mt-2 text-2xl font-extrabold text-[#0F172A] sm:text-3xl">0</p>
           <div class="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-[#0F172A]/10">
             <div id="stat-progress-bar" class="h-full rounded-full bg-gradient-to-r from-[#65A30D] to-[#16A34A] transition-all duration-300" style="width: 0%"></div>
           </div>
         </div>
 
-        <div class="glass-panel rounded-2xl bg-white p-5">
-          <div class="flex items-center justify-between">
-            <span class="font-mono-tech text-[11px] uppercase tracking-wider text-[#15803D]">New / Active</span>
-            <span class="h-2 w-2 rounded-full bg-[#16A34A]"></span>
+        <div class="glass-panel rounded-2xl bg-white p-3.5 sm:p-5">
+          <div class="flex items-center justify-between gap-1.5">
+            <span class="font-mono-tech text-[10px] uppercase tracking-wider text-[#15803D] sm:text-[11px]">New / Active</span>
+            <span class="h-2 w-2 shrink-0 rounded-full bg-[#16A34A]"></span>
           </div>
-          <p id="stat-active" class="font-display mt-2 text-3xl font-extrabold text-[#15803D]">0</p>
+          <p id="stat-active" class="font-display mt-2 text-2xl font-extrabold text-[#15803D] sm:text-3xl">0</p>
           <p class="mt-2 font-mono-tech text-[11px] text-[#475569]">Awaiting review</p>
         </div>
 
-        <div class="glass-panel rounded-2xl bg-white p-5">
-          <div class="flex items-center justify-between">
-            <span class="font-mono-tech text-[11px] uppercase tracking-wider text-amber-700">In Review</span>
-            <span class="h-2 w-2 rounded-full bg-amber-500"></span>
+        <div class="glass-panel rounded-2xl bg-white p-3.5 sm:p-5">
+          <div class="flex items-center justify-between gap-1.5">
+            <span class="font-mono-tech text-[10px] uppercase tracking-wider text-amber-700 sm:text-[11px]">In Review</span>
+            <span class="h-2 w-2 shrink-0 rounded-full bg-amber-500"></span>
           </div>
-          <p id="stat-review" class="font-display mt-2 text-3xl font-extrabold text-amber-700">0</p>
+          <p id="stat-review" class="font-display mt-2 text-2xl font-extrabold text-amber-700 sm:text-3xl">0</p>
           <p class="mt-2 font-mono-tech text-[11px] text-[#475569]">Active discussion</p>
         </div>
 
-        <div class="glass-panel rounded-2xl bg-white p-5">
-          <div class="flex items-center justify-between">
-            <span class="font-mono-tech text-[11px] uppercase tracking-wider text-[#4D7C0F]">Completed</span>
-            <span class="h-2 w-2 rounded-full bg-[#84CC16]"></span>
+        <div class="glass-panel rounded-2xl bg-white p-3.5 sm:p-5">
+          <div class="flex items-center justify-between gap-1.5">
+            <span class="font-mono-tech text-[10px] uppercase tracking-wider text-[#4D7C0F] sm:text-[11px]">Completed</span>
+            <span class="h-2 w-2 shrink-0 rounded-full bg-[#84CC16]"></span>
           </div>
-          <p id="stat-completed" class="font-display mt-2 text-3xl font-extrabold text-[#4D7C0F]">0</p>
+          <p id="stat-completed" class="font-display mt-2 text-2xl font-extrabold text-[#4D7C0F] sm:text-3xl">0</p>
           <p id="stat-completion-rate" class="mt-2 font-mono-tech text-[11px] text-[#475569]">0% resolved</p>
         </div>
       </div>
 
       <!-- Toolbar: Filters, Search & View Switcher -->
-      <div class="mb-7 flex flex-col justify-between gap-4 rounded-2xl border border-[#0F172A]/[0.08] bg-white/80 p-3.5 backdrop-blur-md lg:flex-row lg:items-center">
-        <div class="flex flex-wrap gap-2" role="group" aria-label="Filter quests by status">
-          <button type="button" data-quest-status-filter="all" aria-pressed="true" class="rounded-full border border-[#65A30D]/60 bg-[#ECFCCB] px-3.5 py-1.5 font-mono-tech text-xs font-semibold text-[#3F6212] transition-colors">
+      <div class="mb-6 flex flex-col justify-between gap-3.5 rounded-2xl border border-[#0F172A]/[0.08] bg-white/80 p-3 backdrop-blur-md sm:mb-7 sm:gap-4 sm:p-3.5 lg:flex-row lg:items-center">
+        <div class="flex flex-wrap gap-1.5 sm:gap-2" role="group" aria-label="Filter quests by status">
+          <button type="button" data-quest-status-filter="all" aria-pressed="true" class="min-h-[34px] rounded-full border border-[#65A30D]/60 bg-[#ECFCCB] px-3 py-1.5 font-mono-tech text-xs font-semibold text-[#3F6212] transition-colors sm:px-3.5">
             All
           </button>
-          <button type="button" data-quest-status-filter="New" aria-pressed="false" class="rounded-full border border-[#0F172A]/10 px-3.5 py-1.5 font-mono-tech text-xs text-[#475569] transition-colors hover:text-[#0F172A]">
+          <button type="button" data-quest-status-filter="New" aria-pressed="false" class="min-h-[34px] rounded-full border border-[#0F172A]/10 px-3 py-1.5 font-mono-tech text-xs text-[#475569] transition-colors hover:text-[#0F172A] sm:px-3.5">
             New
           </button>
-          <button type="button" data-quest-status-filter="In Review" aria-pressed="false" class="rounded-full border border-[#0F172A]/10 px-3.5 py-1.5 font-mono-tech text-xs text-[#475569] transition-colors hover:text-[#0F172A]">
+          <button type="button" data-quest-status-filter="In Review" aria-pressed="false" class="min-h-[34px] rounded-full border border-[#0F172A]/10 px-3 py-1.5 font-mono-tech text-xs text-[#475569] transition-colors hover:text-[#0F172A] sm:px-3.5">
             In Review
           </button>
-          <button type="button" data-quest-status-filter="Completed" aria-pressed="false" class="rounded-full border border-[#0F172A]/10 px-3.5 py-1.5 font-mono-tech text-xs text-[#475569] transition-colors hover:text-[#0F172A]">
+          <button type="button" data-quest-status-filter="Completed" aria-pressed="false" class="min-h-[34px] rounded-full border border-[#0F172A]/10 px-3 py-1.5 font-mono-tech text-xs text-[#475569] transition-colors hover:text-[#0F172A] sm:px-3.5">
             Completed
           </button>
         </div>
 
-        <div class="flex flex-wrap items-center gap-3">
-          <div class="relative flex-1 sm:flex-initial">
+        <div class="flex w-full flex-col gap-2.5 sm:w-auto sm:flex-row sm:items-center sm:gap-3">
+          <div class="relative w-full min-w-0 sm:w-64">
             <svg class="pointer-events-none absolute top-1/2 left-3.5 h-3.5 w-3.5 -translate-y-1/2 text-[#475569]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <circle cx="11" cy="11" r="8" />
               <path d="m21 21-4.3-4.3" />
@@ -269,15 +269,15 @@
               type="search"
               placeholder="Search track, mode, or note..."
               aria-label="Search quests"
-              class="w-full rounded-full border border-[#0F172A]/15 bg-[#F4FAF0]/70 py-2 pr-4 pl-9 font-mono-tech text-xs text-[#0F172A] placeholder-[#475569] transition-colors focus:border-[#65A30D] focus:bg-white focus:outline-none sm:w-64"
+              class="w-full rounded-full border border-[#0F172A]/15 bg-[#F4FAF0]/70 py-2 pr-4 pl-9 font-mono-tech text-base text-[#0F172A] placeholder-[#475569] transition-colors focus:border-[#65A30D] focus:bg-white focus:outline-none sm:text-xs"
             />
           </div>
 
-          <div class="inline-flex rounded-full border border-[#0F172A]/10 bg-[#F4FAF0] p-1" role="group" aria-label="Quest layout view">
-            <button type="button" data-quest-view="list" aria-pressed="true" class="rounded-full bg-white px-3 py-1 font-mono-tech text-xs font-semibold text-[#15803D] shadow-sm transition-colors">
+          <div class="inline-flex shrink-0 self-start rounded-full border border-[#0F172A]/10 bg-[#F4FAF0] p-1 sm:self-auto" role="group" aria-label="Quest layout view">
+            <button type="button" data-quest-view="list" aria-pressed="true" class="min-h-[30px] rounded-full bg-white px-3 py-1 font-mono-tech text-xs font-semibold text-[#15803D] shadow-sm transition-colors">
               List
             </button>
-            <button type="button" data-quest-view="board" aria-pressed="false" class="rounded-full px-3 py-1 font-mono-tech text-xs text-[#475569] transition-colors hover:text-[#0F172A]">
+            <button type="button" data-quest-view="board" aria-pressed="false" class="min-h-[30px] rounded-full px-3 py-1 font-mono-tech text-xs text-[#475569] transition-colors hover:text-[#0F172A]">
               Board
             </button>
           </div>
@@ -288,8 +288,8 @@
       <div id="quest-board-list" class="space-y-4"></div>
     </main>
 
-    <footer class="border-t border-[#0F172A]/[0.08] bg-white/85 py-10 backdrop-blur-sm">
-      <div class="mx-auto flex max-w-6xl flex-col justify-between gap-3 px-5 text-xs text-[#475569] sm:flex-row sm:items-center sm:px-8">
+    <footer class="border-t border-[#0F172A]/[0.08] bg-white/85 py-8 backdrop-blur-sm sm:py-10">
+      <div class="mx-auto flex max-w-6xl flex-col justify-between gap-3 px-4 text-xs text-[#475569] sm:flex-row sm:items-center sm:px-8">
         <p>© <span id="footer-year"></span> Avinash Pandit. Healthcare × AI × Technology.</p>
         <a
           href="https://www.linkedin.com/in/avinash-pandit-healthcare-research-ai"

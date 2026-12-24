@@ -115,26 +115,26 @@
     return `
       <article class="glass-panel relative overflow-hidden rounded-2xl bg-white/95 transition-all hover:border-[#65A30D]/45 hover:shadow-md">
         <div class="absolute top-0 bottom-0 left-0 w-1 ${meta.accent}" aria-hidden="true"></div>
-        <div class="${compact ? "p-4 pl-5" : "p-5 pl-6 sm:p-6 sm:pl-7"}">
+        <div class="${compact ? "p-3.5 pl-4 sm:p-4 sm:pl-5" : "p-4 pl-5 sm:p-6 sm:pl-7"}">
           <div class="mb-3 flex flex-wrap items-start justify-between gap-2.5">
-            <div class="flex flex-wrap items-center gap-1.5">
-              <span class="rounded-full border border-[#65A30D]/40 bg-[#ECFCCB] px-2.5 py-0.5 font-mono-tech text-[11px] font-semibold text-[#3F6212]">
+            <div class="flex min-w-0 flex-wrap items-center gap-1.5">
+              <span class="max-w-full break-words rounded-full border border-[#65A30D]/40 bg-[#ECFCCB] px-2.5 py-0.5 font-mono-tech text-[11px] font-semibold text-[#3F6212]">
                 ${escapeHtml(q.track)}
               </span>
               ${(q.modes || [])
                 .map(
                   (m) =>
-                    `<span class="rounded-full border border-[#0F172A]/10 bg-[#F4FAF0] px-2.5 py-0.5 font-mono-tech text-[11px] text-[#334155]">+ ${escapeHtml(m)}</span>`
+                    `<span class="max-w-full break-words rounded-full border border-[#0F172A]/10 bg-[#F4FAF0] px-2.5 py-0.5 font-mono-tech text-[11px] text-[#334155]">+ ${escapeHtml(m)}</span>`
                 )
                 .join("")}
             </div>
 
-            <div class="flex items-center gap-2">
+            <div class="flex flex-wrap items-center gap-2">
               <span class="font-mono-tech text-[11px] text-[#475569]">${escapeHtml(formatDate(q.createdAt))}</span>
               <select
                 data-quest-status-select="${escapeHtml(q.id)}"
                 aria-label="Quest status"
-                class="rounded-full border px-2.5 py-1 font-mono-tech text-[11px] font-semibold focus:outline-none ${meta.select}"
+                class="min-h-[28px] rounded-full border px-2.5 py-1 font-mono-tech text-[11px] font-semibold focus:outline-none ${meta.select}"
               >
                 <option value="New" ${q.status === "New" ? "selected" : ""}>New</option>
                 <option value="In Review" ${q.status === "In Review" ? "selected" : ""}>In Review</option>
@@ -143,20 +143,20 @@
             </div>
           </div>
 
-          <p class="${compact ? "mb-4 text-sm" : "mb-5 text-base"} leading-relaxed text-[#0F172A]">${escapeHtml(q.note)}</p>
+          <p class="${compact ? "mb-4 text-sm" : "mb-5 text-sm sm:text-base"} break-words leading-relaxed text-[#0F172A]">${escapeHtml(q.note)}</p>
 
-          <div class="flex flex-wrap items-center justify-between gap-3 border-t border-[#0F172A]/[0.08] pt-3.5">
-            <div class="flex items-center gap-4">
+          <div class="flex flex-wrap items-center justify-between gap-2.5 border-t border-[#0F172A]/[0.08] pt-3 sm:gap-3 sm:pt-3.5">
+            <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5">
               <a
                 href="mailto:${EMAIL}?subject=${subject}&body=${body}"
-                class="font-mono-tech text-xs font-semibold text-[#15803D] transition-colors hover:text-[#0F172A] hover:underline"
+                class="py-1 font-mono-tech text-xs font-semibold text-[#15803D] transition-colors hover:text-[#0F172A] hover:underline"
               >
                 Reply via Email →
               </a>
               <button
                 type="button"
                 data-quest-copy="${escapeHtml(q.id)}"
-                class="font-mono-tech text-xs text-[#475569] transition-colors hover:text-[#0F172A]"
+                class="py-1 font-mono-tech text-xs text-[#475569] transition-colors hover:text-[#0F172A]"
               >
                 Copy Brief
               </button>
@@ -164,7 +164,7 @@
             <button
               type="button"
               data-quest-delete="${escapeHtml(q.id)}"
-              class="font-mono-tech text-xs text-red-600 transition-colors hover:text-red-800 hover:underline"
+              class="py-1 font-mono-tech text-xs text-red-600 transition-colors hover:text-red-800 hover:underline"
             >
               Delete
             </button>
@@ -205,13 +205,13 @@
     if (filtered.length === 0) {
       listEl.className = "space-y-4";
       listEl.innerHTML = `
-        <div class="rounded-3xl border border-dashed border-[#65A30D]/40 bg-[#F4FAF0]/60 p-12 text-center">
+        <div class="rounded-2xl border border-dashed border-[#65A30D]/40 bg-[#F4FAF0]/60 p-6 text-center sm:rounded-3xl sm:p-12">
           <div class="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl border border-[#65A30D]/30 bg-white text-[#15803D] shadow-sm">
             <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48 2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48 2.83-2.83" />
             </svg>
           </div>
-          <p class="font-display mb-2 text-2xl font-bold text-[#0F172A]">
+          <p class="font-display mb-2 text-xl font-bold text-[#0F172A] sm:text-2xl">
             ${all.length === 0 ? "No quests submitted yet" : "No matching quests"}
           </p>
           <p class="mx-auto mb-6 max-w-md text-sm text-[#475569]">
@@ -231,13 +231,13 @@
 
     if (activeView === "board") {
       const columns = ["New", "In Review", "Completed"];
-      listEl.className = "grid grid-cols-1 gap-5 lg:grid-cols-3";
+      listEl.className = "grid grid-cols-1 gap-4 sm:gap-5 lg:grid-cols-3";
       listEl.innerHTML = columns
         .map((col) => {
           const colItems = filtered.filter((q) => (q.status || "New") === col);
           const meta = getStatusMeta(col);
           return `
-            <section class="flex flex-col rounded-3xl border border-[#0F172A]/[0.08] bg-[#F4FAF0]/50 p-4">
+            <section class="flex min-w-0 flex-col rounded-2xl border border-[#0F172A]/[0.08] bg-[#F4FAF0]/50 p-3 sm:rounded-3xl sm:p-4">
               <div class="mb-4 flex items-center justify-between px-1">
                 <div class="flex items-center gap-2">
                   <span class="h-2.5 w-2.5 rounded-full ${meta.dot}"></span>

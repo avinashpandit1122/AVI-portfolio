@@ -1085,26 +1085,26 @@
                 </div>
               </div>
 
-              <div class="flex flex-col justify-between bg-white p-6 sm:p-8 lg:col-span-6">
+              <div class="flex flex-col justify-between bg-white p-5 sm:p-8 lg:col-span-6">
                 <div>
                   <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
                     <span class="font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-[#15803D]">
                       Drag Card to Swap ↔
                     </span>
                     <div class="inline-flex rounded-full border border-[#0F172A]/10 bg-[#F4FAF0] p-1" role="tablist" aria-label="Project details tabs">
-                      <button type="button" data-stage-tab="summary" role="tab" aria-selected="${stageTab === "summary"}" class="rounded-full px-3 py-1 font-mono-tech text-[11px] transition-colors ${stageTab === "summary" ? "bg-white font-semibold text-[#15803D] shadow-sm" : "text-[#475569] hover:text-[#0F172A]"}">
+                      <button type="button" data-stage-tab="summary" role="tab" aria-selected="${stageTab === "summary"}" class="rounded-full px-2.5 py-1 font-mono-tech text-[11px] transition-colors sm:px-3 ${stageTab === "summary" ? "bg-white font-semibold text-[#15803D] shadow-sm" : "text-[#475569] hover:text-[#0F172A]"}">
                         Overview
                       </button>
-                      <button type="button" data-stage-tab="problem" role="tab" aria-selected="${stageTab === "problem"}" class="rounded-full px-3 py-1 font-mono-tech text-[11px] transition-colors ${stageTab === "problem" ? "bg-white font-semibold text-[#15803D] shadow-sm" : "text-[#475569] hover:text-[#0F172A]"}">
+                      <button type="button" data-stage-tab="problem" role="tab" aria-selected="${stageTab === "problem"}" class="rounded-full px-2.5 py-1 font-mono-tech text-[11px] transition-colors sm:px-3 ${stageTab === "problem" ? "bg-white font-semibold text-[#15803D] shadow-sm" : "text-[#475569] hover:text-[#0F172A]"}">
                         Problem
                       </button>
-                      <button type="button" data-stage-tab="solution" role="tab" aria-selected="${stageTab === "solution"}" class="rounded-full px-3 py-1 font-mono-tech text-[11px] transition-colors ${stageTab === "solution" ? "bg-white font-semibold text-[#15803D] shadow-sm" : "text-[#475569] hover:text-[#0F172A]"}">
+                      <button type="button" data-stage-tab="solution" role="tab" aria-selected="${stageTab === "solution"}" class="rounded-full px-2.5 py-1 font-mono-tech text-[11px] transition-colors sm:px-3 ${stageTab === "solution" ? "bg-white font-semibold text-[#15803D] shadow-sm" : "text-[#475569] hover:text-[#0F172A]"}">
                         Concept
                       </button>
                     </div>
                   </div>
 
-                  <h3 class="font-display mb-3 text-3xl font-extrabold tracking-tight text-[#0F172A] sm:text-4xl">
+                  <h3 class="font-display mb-3 text-2xl font-extrabold tracking-tight text-[#0F172A] sm:text-4xl">
                     ${cardProj.name}
                   </h3>
 
@@ -1311,18 +1311,16 @@
           const spanClass = p.featured && activeFilter === "all" && !searchQuery ? "md:col-span-2" : "";
           const shuffleStyle = shouldAnimateGrid ? `animation-delay: ${idx * 45}ms;` : "";
           return `
-            <article class="spotlight-card glass-panel group flex flex-col overflow-hidden rounded-2xl transition-all hover:border-[#65A30D]/55 ${shouldAnimateGrid ? "grid-shuffle-card" : ""}" data-cursor-project="true" style="${spanClass ? "grid-column: span 2 / span 2;" : ""} ${shuffleStyle}">
+            <article class="spotlight-card glass-panel group flex flex-col overflow-hidden rounded-2xl transition-all hover:border-[#65A30D]/55 ${spanClass} ${shouldAnimateGrid ? "grid-shuffle-card" : ""}" data-cursor-project="true" style="${shuffleStyle}">
               <div class="relative ${spanClass ? "h-56 sm:h-64" : "h-48"} w-full overflow-hidden border-b border-[#0F172A]/[0.08]">
                 <div class="h-full w-full transition-transform duration-500 group-hover:scale-105">
                   ${window.createProjectArtwork(p)}
                 </div>
-                <div class="absolute top-4 left-4 flex items-center gap-2">
-                  <span class="rounded-full border border-[#0F172A]/10 bg-white/85 px-3 py-1 font-mono-tech text-[11px] text-[#334155] backdrop-blur-md">
+                <div class="absolute top-3.5 right-3.5 left-3.5 flex flex-wrap items-center justify-between gap-1.5">
+                  <span class="max-w-full rounded-full border border-[#0F172A]/10 bg-white/90 px-2.5 py-0.5 font-mono-tech text-[10px] text-[#334155] backdrop-blur-md sm:px-3 sm:py-1 sm:text-[11px]">
                     ${p.category}
                   </span>
-                </div>
-                <div class="absolute top-4 right-4">
-                  <span class="rounded-full border border-[#65A30D]/35 bg-[#ECFCCB]/90 px-3 py-1 font-mono-tech text-[11px] font-medium text-[#3F6212] backdrop-blur-md">
+                  <span class="rounded-full border border-[#65A30D]/35 bg-[#ECFCCB]/95 px-2.5 py-0.5 font-mono-tech text-[10px] font-medium text-[#3F6212] backdrop-blur-md sm:px-3 sm:py-1 sm:text-[11px]">
                     ${p.status}
                   </span>
                 </div>
@@ -1364,12 +1362,12 @@
                     <p><strong class="font-mono-tech text-[11px] text-[#4D7C0F]">CONCEPT:</strong> ${p.solution}</p>
                   </div>
                 </div>
-                <div class="flex items-center justify-between border-t border-[#0F172A]/[0.08] pt-4">
+                <div class="flex flex-wrap items-center justify-between gap-3 border-t border-[#0F172A]/[0.08] pt-4">
                   <span class="font-mono-tech text-[11px] text-[#475569]">${p.techStack.join(" · ")}</span>
                   <button
                     type="button"
                     data-open-project="${p.id}"
-                    class="inline-flex items-center gap-1.5 rounded-full border border-[#65A30D]/40 bg-[#ECFCCB]/70 px-4 py-1.5 text-xs font-semibold text-[#3F6212] transition-colors hover:bg-[#ECFCCB]"
+                    class="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[#65A30D]/40 bg-[#ECFCCB]/70 px-4 py-1.5 text-xs font-semibold text-[#3F6212] transition-colors hover:bg-[#ECFCCB]"
                   >
                     Open Brief
                     <span aria-hidden="true">→</span>
