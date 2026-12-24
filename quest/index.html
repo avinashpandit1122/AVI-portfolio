@@ -8,6 +8,11 @@
       name="description"
       content="Collaboration Quest Board for Avinash Pandit — view, filter, and manage submitted collaboration quests."
     />
+    <link rel="icon" href="../favicons/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../favicons/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="../favicons/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="../favicons/apple-touch-icon.png" />
+    <meta name="theme-color" content="#03A493" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -32,8 +37,13 @@
         aria-label="Quest page navigation"
         class="glass-panel flex max-w-[calc(100vw-1.5rem)] flex-wrap items-center justify-center gap-x-2.5 gap-y-1.5 rounded-2xl bg-white/85 px-3.5 py-2 shadow-sm sm:max-w-[calc(100vw-2rem)] sm:gap-5 sm:rounded-full sm:px-5 sm:py-2.5"
       >
-        <a href="../#home" class="font-display shrink-0 text-base font-extrabold tracking-tight text-[#0F172A] sm:text-lg">
-          AP<span class="text-[#65A30D]">.</span>
+        <a href="../#home" class="inline-flex shrink-0 items-center" aria-label="Avinash Pandit — Home">
+          <img
+            src="../logos/ap-logo-navbar-1x.png"
+            srcset="../logos/ap-logo-navbar-1x.png 1x, ../logos/ap-logo-navbar-2x.png 2x"
+            alt="Avinash Pandit"
+            class="h-6 w-auto object-contain"
+          />
         </a>
         <span class="h-4 w-[1px] shrink-0 bg-[#0F172A]/15" aria-hidden="true"></span>
         <a
