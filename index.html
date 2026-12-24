@@ -187,7 +187,7 @@
       <!-- SECTION 1: HERO -->
       <section
         id="home"
-        class="relative flex min-h-[100svh] items-center overflow-hidden bg-white pt-24 pb-20 sm:pt-28 sm:pb-24"
+        class="relative flex items-center overflow-hidden bg-white pt-16 pb-6 sm:pt-28 sm:pb-20 lg:min-h-[100svh]"
       >
         <div class="bg-arch-grid pointer-events-none absolute inset-0 opacity-75" aria-hidden="true"></div>
         <div
@@ -199,22 +199,22 @@
         <canvas id="neural-canvas" class="pointer-events-none absolute inset-0 h-full w-full" aria-hidden="true"></canvas>
 
         <div class="relative z-10 mx-auto w-full max-w-6xl px-4 sm:px-8">
-          <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+          <div class="grid grid-cols-1 items-center gap-4 lg:grid-cols-12 lg:gap-12">
             <!-- Left Editorial Column -->
             <div class="flex flex-col items-start text-left lg:col-span-7">
               <!-- Status Eyebrow -->
-              <div class="mb-5 inline-flex flex-wrap items-center gap-2 rounded-full border border-[#65A30D]/35 bg-white/90 px-3.5 py-1.5 shadow-sm backdrop-blur-md">
-                <span class="relative flex h-2 w-2">
+              <div class="mb-3.5 inline-flex max-w-full items-center gap-2 rounded-full border border-[#65A30D]/35 bg-white/90 px-3 py-1 shadow-sm backdrop-blur-md sm:mb-5 sm:px-3.5 sm:py-1.5">
+                <span class="relative flex h-2 w-2 shrink-0">
                   <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#16A34A] opacity-75"></span>
                   <span class="relative inline-flex h-2 w-2 rounded-full bg-[#16A34A]"></span>
                 </span>
-                <span class="font-mono-tech text-[11px] font-semibold uppercase tracking-[0.14em] text-[#15803D]">
-                  Avinash Pandit · B.Pharm × AI × Product
+                <span class="truncate font-mono-tech text-[10px] font-semibold uppercase tracking-[0.12em] text-[#15803D] sm:text-[11px]">
+                  B.Pharm × AI × Product
                 </span>
               </div>
 
               <!-- Main Headline -->
-              <h1 class="font-display mb-5 text-[clamp(2rem,5.4vw,4.5rem)] leading-[1.03] font-extrabold tracking-[-0.03em] text-[#0F172A]">
+              <h1 class="font-display mb-3.5 text-[clamp(1.9rem,5.4vw,4.5rem)] leading-[1.03] font-extrabold tracking-[-0.03em] text-[#0F172A] sm:mb-5">
                 <span class="hero-word-mask"><span class="hero-word" style="animation-delay: 0.08s;">I</span></span>
                 <span class="hero-word-mask"><span class="hero-word" style="animation-delay: 0.14s;">Build</span></span>
                 <span class="hero-word-mask"><span class="hero-word" style="animation-delay: 0.2s;">Ideas</span></span>
@@ -225,14 +225,14 @@
                 <span class="hero-word-mask"><span class="hero-word gradient-text" style="animation-delay: 0.52s;">Matter.</span></span>
               </h1>
 
-              <p class="mb-6 max-w-xl text-base leading-relaxed text-[#334155] sm:text-lg">
+              <p class="mb-4 max-w-xl text-sm leading-relaxed text-[#334155] sm:mb-6 sm:text-lg">
                 Exploring the intersection of <strong class="font-semibold text-[#0F172A]">human needs</strong>, <strong class="font-semibold text-[#0F172A]">healthcare</strong>, and <strong class="font-semibold text-[#0F172A]">emerging technology</strong>—turning curiosity into real, growthful products.
               </p>
 
               <!-- Interactive Identity Pillar Switcher -->
-              <div class="mb-7 w-full max-w-xl rounded-2xl border border-[#0F172A]/[0.08] bg-white/85 p-3 shadow-sm backdrop-blur-md">
+              <div class="mb-5 w-full max-w-xl rounded-2xl border border-[#0F172A]/[0.08] bg-white/85 p-2.5 shadow-sm backdrop-blur-md sm:mb-7 sm:p-3">
                 <div
-                  class="mb-2 flex flex-wrap items-center gap-1.5"
+                  class="no-scrollbar mobile-scroll-fade mb-1.5 flex flex-nowrap items-center gap-1.5 overflow-x-auto pr-4 sm:mb-2 sm:flex-wrap sm:pr-0"
                   role="group"
                   aria-label="Explore core identity pillars"
                 >
@@ -240,7 +240,7 @@
                     type="button"
                     data-hero-pillar="healthcare"
                     aria-pressed="true"
-                    class="rounded-full bg-[#ECFCCB] px-3 py-1 font-mono-tech text-xs font-semibold text-[#3F6212] transition-all"
+                    class="shrink-0 rounded-full bg-[#ECFCCB] px-3 py-1 font-mono-tech text-xs font-semibold text-[#3F6212] transition-all"
                   >
                     Healthcare
                   </button>
@@ -248,7 +248,7 @@
                     type="button"
                     data-hero-pillar="ai"
                     aria-pressed="false"
-                    class="rounded-full px-3 py-1 font-mono-tech text-xs font-medium text-[#475569] transition-all hover:text-[#15803D]"
+                    class="shrink-0 rounded-full px-3 py-1 font-mono-tech text-xs font-medium text-[#475569] transition-all hover:text-[#15803D]"
                   >
                     AI
                   </button>
@@ -256,7 +256,7 @@
                     type="button"
                     data-hero-pillar="technology"
                     aria-pressed="false"
-                    class="rounded-full px-3 py-1 font-mono-tech text-xs font-medium text-[#475569] transition-all hover:text-[#15803D]"
+                    class="shrink-0 rounded-full px-3 py-1 font-mono-tech text-xs font-medium text-[#475569] transition-all hover:text-[#15803D]"
                   >
                     Technology
                   </button>
@@ -264,7 +264,7 @@
                     type="button"
                     data-hero-pillar="creativity"
                     aria-pressed="false"
-                    class="rounded-full px-3 py-1 font-mono-tech text-xs font-medium text-[#475569] transition-all hover:text-[#15803D]"
+                    class="shrink-0 rounded-full px-3 py-1 font-mono-tech text-xs font-medium text-[#475569] transition-all hover:text-[#15803D]"
                   >
                     Creativity
                   </button>
@@ -272,33 +272,33 @@
                 <p
                   id="hero-pillar-caption"
                   aria-live="polite"
-                  class="font-mono-tech px-1 text-xs leading-relaxed text-[#15803D] transition-opacity duration-200"
+                  class="font-mono-tech px-1 text-[11px] leading-relaxed text-[#15803D] transition-opacity duration-200 sm:text-xs"
                 >
                   Grounded in B.Pharm — designing calmer, faster care coordination.
                 </p>
               </div>
 
               <!-- Primary CTA Cluster -->
-              <div class="flex flex-wrap items-center gap-3">
+              <div class="flex flex-wrap items-center gap-2.5 sm:gap-3">
                 <a
                   href="#projects"
                   data-magnetic
-                  class="magnetic-btn gradient-btn inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold text-white"
+                  class="magnetic-btn gradient-btn inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-semibold text-white sm:px-6 sm:py-3.5 sm:text-sm"
                 >
-                  Explore My Work
+                  Explore Work
                   <span aria-hidden="true">→</span>
                 </a>
                 <a
                   href="#startups"
                   data-magnetic
-                  class="magnetic-btn glass-panel inline-flex items-center gap-2 rounded-full bg-white/90 px-5 py-3.5 text-sm font-semibold text-[#15803D] transition-colors hover:border-[#65A30D]/50 hover:bg-[#ECFCCB]/60"
+                  class="magnetic-btn glass-panel hidden items-center gap-2 rounded-full bg-white/90 px-5 py-3.5 text-sm font-semibold text-[#15803D] transition-colors hover:border-[#65A30D]/50 hover:bg-[#ECFCCB]/60 sm:inline-flex"
                 >
                   Startup Growth
                 </a>
                 <a
                   href="#connect"
                   data-magnetic
-                  class="magnetic-btn glass-panel inline-flex items-center gap-2 rounded-full bg-white/90 px-5 py-3.5 text-sm font-semibold text-[#0F172A] transition-colors hover:border-[#65A30D]/50 hover:bg-[#F4FAF0]"
+                  class="magnetic-btn glass-panel inline-flex items-center gap-2 rounded-full bg-white/90 px-5 py-2.5 text-xs font-semibold text-[#0F172A] transition-colors hover:border-[#65A30D]/50 hover:bg-[#F4FAF0] sm:py-3.5 sm:text-sm"
                 >
                   Let's Connect
                 </a>
@@ -307,91 +307,93 @@
 
             <!-- Right Visual Column: Interactive Builder Dossier Card -->
             <div class="lg:col-span-5">
-              <div class="glass-panel relative overflow-hidden rounded-3xl border border-[#0F172A]/10 bg-white/92 p-5 shadow-xl sm:p-6">
+              <div class="glass-panel relative overflow-hidden rounded-2xl border border-[#0F172A]/10 bg-white/95 p-4 shadow-md sm:rounded-3xl sm:p-6 sm:shadow-xl">
                 <div
-                  class="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[#ECFCCB]/55 to-transparent"
+                  class="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-[#ECFCCB]/55 to-transparent"
                   aria-hidden="true"
                 ></div>
 
                 <div class="relative z-10">
                   <!-- Profile Header -->
-                  <div class="mb-5 flex items-center justify-between gap-3 border-b border-[#0F172A]/[0.08] pb-4">
-                    <div class="flex items-center gap-3">
+                  <div class="mb-3.5 flex items-center justify-between gap-2.5 border-b border-[#0F172A]/[0.08] pb-3 sm:mb-5 sm:pb-4">
+                    <div class="flex min-w-0 items-center gap-2.5 sm:gap-3">
                       <img
                         src="./social/profile-avatar.png"
                         alt="Avinash Pandit"
-                        class="h-12 w-12 shrink-0 rounded-2xl border border-[#65A30D]/35 object-cover shadow-sm"
+                        class="h-10 w-10 shrink-0 rounded-xl border border-[#65A30D]/35 object-cover shadow-sm sm:h-12 sm:w-12 sm:rounded-2xl"
                       />
-                      <div>
-                        <p class="font-display text-base font-extrabold text-[#0F172A]">Avinash Pandit</p>
-                        <p class="font-mono-tech text-[11px] font-medium text-[#15803D]">Healthcare × AI × Technology</p>
+                      <div class="min-w-0">
+                        <p class="font-display truncate text-sm font-extrabold text-[#0F172A] sm:text-base">Avinash Pandit</p>
+                        <p class="truncate font-mono-tech text-[10px] font-medium text-[#15803D] sm:text-[11px]">Healthcare × AI × Tech</p>
                       </div>
                     </div>
-                    <span class="rounded-full border border-[#65A30D]/40 bg-[#ECFCCB] px-2.5 py-0.5 font-mono-tech text-[10px] font-semibold text-[#3F6212]">
+                    <span class="shrink-0 rounded-full border border-[#65A30D]/40 bg-[#ECFCCB] px-2.5 py-0.5 font-mono-tech text-[10px] font-semibold text-[#3F6212]">
                       ACTIVE
                     </span>
                   </div>
 
                   <!-- 3-Metric Proof Strip -->
-                  <div class="mb-5 grid grid-cols-3 gap-2.5 text-center">
-                    <a href="#projects" class="rounded-2xl border border-[#0F172A]/[0.08] bg-[#F4FAF0]/75 p-3 transition-colors hover:border-[#65A30D]/45">
-                      <p class="font-display text-xl font-extrabold text-[#0F172A]">7</p>
+                  <div class="mb-3.5 grid grid-cols-3 gap-2 text-center sm:mb-5 sm:gap-2.5">
+                    <a href="#projects" class="rounded-xl border border-[#0F172A]/[0.08] bg-[#F4FAF0]/75 p-2 transition-colors hover:border-[#65A30D]/45 sm:rounded-2xl sm:p-3">
+                      <p class="font-display text-lg font-extrabold text-[#0F172A] sm:text-xl">7</p>
                       <p class="font-mono-tech text-[10px] text-[#475569]">Concepts</p>
                     </a>
-                    <a href="#expertise" class="rounded-2xl border border-[#0F172A]/[0.08] bg-white p-3 transition-colors hover:border-[#65A30D]/45">
-                      <p class="font-display text-xl font-extrabold text-[#15803D]">4</p>
+                    <a href="#expertise" class="rounded-xl border border-[#0F172A]/[0.08] bg-white p-2 transition-colors hover:border-[#65A30D]/45 sm:rounded-2xl sm:p-3">
+                      <p class="font-display text-lg font-extrabold text-[#15803D] sm:text-xl">4</p>
                       <p class="font-mono-tech text-[10px] text-[#475569]">Domains</p>
                     </a>
-                    <a href="#startups" class="rounded-2xl border border-[#0F172A]/[0.08] bg-white p-3 transition-colors hover:border-[#65A30D]/45">
-                      <p class="font-display text-xl font-extrabold text-[#4D7C0F]">0→1</p>
+                    <a href="#startups" class="rounded-xl border border-[#0F172A]/[0.08] bg-white p-2 transition-colors hover:border-[#65A30D]/45 sm:rounded-2xl sm:p-3">
+                      <p class="font-display text-lg font-extrabold text-[#4D7C0F] sm:text-xl">0→1</p>
                       <p class="font-mono-tech text-[10px] text-[#475569]">Startups</p>
                     </a>
                   </div>
 
-                  <!-- Featured Builds Quick Links -->
-                  <div class="mb-5 space-y-2">
-                    <p class="font-mono-tech text-[10px] font-semibold uppercase tracking-wider text-[#475569]">
+                  <!-- Featured Builds Quick Links (horizontal rail on mobile, stacked on sm+) -->
+                  <div class="mb-3.5 sm:mb-5">
+                    <p class="font-mono-tech mb-2 text-[10px] font-semibold uppercase tracking-wider text-[#475569]">
                       Featured Focus
                     </p>
-                    <a
-                      href="./hospease-ai/"
-                      class="flex items-center justify-between rounded-2xl border border-[#0F172A]/[0.08] bg-white px-3.5 py-2.5 transition-all hover:border-[#65A30D]/50 hover:bg-[#F4FAF0]/70"
-                    >
-                      <div>
-                        <p class="font-display text-sm font-bold text-[#0F172A]">HospEase AI</p>
-                        <p class="font-mono-tech text-[10px] text-[#475569]">Healthcare × AI Triage</p>
-                      </div>
-                      <span class="font-mono-tech text-xs font-semibold text-[#15803D]">↗</span>
-                    </a>
-                    <a
-                      href="./tap-and-learn/"
-                      class="flex items-center justify-between rounded-2xl border border-[#0F172A]/[0.08] bg-white px-3.5 py-2.5 transition-all hover:border-[#65A30D]/50 hover:bg-[#F4FAF0]/70"
-                    >
-                      <div>
-                        <p class="font-display text-sm font-bold text-[#0F172A]">Tap &amp; Learn</p>
-                        <p class="font-mono-tech text-[10px] text-[#475569]">Offline-First EdTech</p>
-                      </div>
-                      <span class="font-mono-tech text-xs font-semibold text-[#15803D]">↗</span>
-                    </a>
-                    <a
-                      href="./spryzen-technologies/"
-                      class="flex items-center justify-between rounded-2xl border border-[#0F172A]/[0.08] bg-white px-3.5 py-2.5 transition-all hover:border-[#65A30D]/50 hover:bg-[#F4FAF0]/70"
-                    >
-                      <div>
-                        <p class="font-display text-sm font-bold text-[#0F172A]">Spryzen Technologies</p>
-                        <p class="font-mono-tech text-[10px] text-[#475569]">Product &amp; Startup Systems</p>
-                      </div>
-                      <span class="font-mono-tech text-xs font-semibold text-[#15803D]">↗</span>
-                    </a>
+                    <div class="no-scrollbar mobile-scroll-fade flex snap-x gap-2 overflow-x-auto pr-4 pb-0.5 sm:block sm:space-y-2 sm:overflow-visible sm:pr-0 sm:pb-0">
+                      <a
+                        href="./hospease-ai/"
+                        class="flex min-w-[185px] shrink-0 snap-start items-center justify-between rounded-xl border border-[#0F172A]/[0.08] bg-white px-3 py-2 transition-all hover:border-[#65A30D]/50 hover:bg-[#F4FAF0]/70 sm:min-w-0 sm:rounded-2xl sm:px-3.5 sm:py-2.5"
+                      >
+                        <div>
+                          <p class="font-display text-xs font-bold text-[#0F172A] sm:text-sm">HospEase AI</p>
+                          <p class="font-mono-tech text-[10px] text-[#475569]">Healthcare × AI</p>
+                        </div>
+                        <span class="font-mono-tech text-xs font-semibold text-[#15803D]">↗</span>
+                      </a>
+                      <a
+                        href="./tap-and-learn/"
+                        class="flex min-w-[185px] shrink-0 snap-start items-center justify-between rounded-xl border border-[#0F172A]/[0.08] bg-white px-3 py-2 transition-all hover:border-[#65A30D]/50 hover:bg-[#F4FAF0]/70 sm:min-w-0 sm:rounded-2xl sm:px-3.5 sm:py-2.5"
+                      >
+                        <div>
+                          <p class="font-display text-xs font-bold text-[#0F172A] sm:text-sm">Tap &amp; Learn</p>
+                          <p class="font-mono-tech text-[10px] text-[#475569]">Offline EdTech</p>
+                        </div>
+                        <span class="font-mono-tech text-xs font-semibold text-[#15803D]">↗</span>
+                      </a>
+                      <a
+                        href="./spryzen-technologies/"
+                        class="flex min-w-[195px] shrink-0 snap-start items-center justify-between rounded-xl border border-[#0F172A]/[0.08] bg-white px-3 py-2 transition-all hover:border-[#65A30D]/50 hover:bg-[#F4FAF0]/70 sm:min-w-0 sm:rounded-2xl sm:px-3.5 sm:py-2.5"
+                      >
+                        <div>
+                          <p class="font-display text-xs font-bold text-[#0F172A] sm:text-sm">Spryzen Tech</p>
+                          <p class="font-mono-tech text-[10px] text-[#475569]">Startup Systems</p>
+                        </div>
+                        <span class="font-mono-tech text-xs font-semibold text-[#15803D]">↗</span>
+                      </a>
+                    </div>
                   </div>
 
                   <!-- Dossier Footer Actions -->
-                  <div class="flex flex-wrap items-center justify-between gap-2 border-t border-[#0F172A]/[0.08] pt-3.5">
+                  <div class="flex flex-wrap items-center justify-between gap-2 border-t border-[#0F172A]/[0.08] pt-3">
                     <a
                       href="#anatomy"
-                      class="font-mono-tech text-xs font-semibold text-[#15803D] hover:underline"
+                      class="font-mono-tech text-[11px] font-semibold text-[#15803D] hover:underline sm:text-xs"
                     >
-                      Explore Skeleton Atlas ↓
+                      Explore Anatomy ↓
                     </a>
                     <a
                       href="./quest/"
@@ -422,13 +424,13 @@
       <!-- FULL-VIEWPORT INTERACTIVE HUMAN SKELETON ANATOMY -->
       <section
         id="anatomy"
-        class="relative flex min-h-[100svh] w-full flex-col justify-center overflow-hidden bg-[#F4FAF0]/60 py-20 transition-colors duration-300"
+        class="relative flex w-full flex-col justify-center overflow-hidden bg-[#F4FAF0]/60 py-12 transition-colors duration-300 sm:py-20 lg:min-h-[100svh]"
       >
         <div
           id="skeleton-atlas-card"
-          class="mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center px-5 text-left sm:px-10"
+          class="mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center px-4 text-left sm:px-10"
         >
-          <div class="mb-8 flex flex-wrap items-center justify-between gap-3 border-b border-[#0F172A]/[0.08] pb-4">
+          <div class="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-[#0F172A]/[0.08] pb-3 sm:mb-8 sm:pb-4">
             <div class="flex items-center gap-2.5">
               <span class="h-2.5 w-2.5 rounded-full bg-[#65E61C] shadow-[0_0_10px_#65E61C]"></span>
               <span id="skeleton-atlas-title" class="font-mono-tech text-xs font-semibold uppercase tracking-wider text-[#15803D] sm:text-sm">
@@ -445,15 +447,15 @@
             </button>
           </div>
 
-          <div class="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
+          <div class="grid grid-cols-1 items-center gap-5 lg:grid-cols-12 lg:gap-8">
             <!-- Anatomical SVG Human Skeleton -->
-            <div id="skeleton-stage-box" class="relative flex flex-col items-center justify-center overflow-visible p-3 lg:col-span-6">
+            <div id="skeleton-stage-box" class="relative flex flex-col items-center justify-center overflow-visible p-2 sm:p-3 lg:col-span-6">
               <svg
                 id="human-skeleton-svg"
                 viewBox="0 0 240 420"
                 overflow="visible"
                 style="touch-action: none; overflow: visible;"
-                class="relative z-20 h-[44vh] max-h-[380px] w-auto max-w-full cursor-grab overflow-visible select-none active:cursor-grabbing sm:h-[64vh] sm:max-h-none"
+                class="relative z-20 h-[34vh] max-h-[260px] w-auto max-w-full cursor-grab overflow-visible select-none active:cursor-grabbing sm:h-[64vh] sm:max-h-none"
                 aria-label="Interactive movable human skeleton portfolio map"
               >
                     <!-- Subtle Clinical Axis & Measurement Ticks -->
@@ -667,10 +669,10 @@
       </section>
 
       <!-- SECTION 2: ABOUT ME -->
-      <section id="about" class="relative overflow-hidden bg-white py-24 sm:py-32">
-        <div class="mx-auto max-w-6xl px-5 sm:px-8">
+      <section id="about" class="relative overflow-hidden bg-white py-12 sm:py-20 lg:py-28">
+        <div class="mx-auto max-w-6xl px-4 sm:px-8">
           <!-- Editorial Header Spread -->
-          <div class="reveal mb-14 grid grid-cols-1 gap-6 border-b border-[#0F172A]/[0.08] pb-12 lg:grid-cols-12 lg:items-end">
+          <div class="reveal mb-8 grid grid-cols-1 gap-4 border-b border-[#0F172A]/[0.08] pb-6 sm:mb-14 sm:gap-6 sm:pb-12 lg:grid-cols-12 lg:items-end">
             <div class="lg:col-span-5">
               <p class="font-mono-tech mb-3 text-xs font-semibold tracking-[0.18em] text-[#15803D] uppercase">
                 01 / About
@@ -821,27 +823,27 @@
       </section>
 
       <!-- SECTION 3: EXPERTISE -->
-      <section id="expertise" class="relative bg-[#F4FAF0]/75 py-24 sm:py-32">
-        <div class="mx-auto max-w-6xl px-5 sm:px-8">
-          <div class="reveal mb-8 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+      <section id="expertise" class="relative bg-[#F4FAF0]/75 py-12 sm:py-20 lg:py-28">
+        <div class="mx-auto max-w-6xl px-4 sm:px-8">
+          <div class="reveal mb-5 flex flex-col justify-between gap-4 sm:mb-8 sm:gap-6 md:flex-row md:items-end">
             <div class="max-w-2xl">
-              <p class="font-mono-tech mb-3 text-xs font-semibold tracking-[0.18em] text-[#15803D] uppercase">
+              <p class="font-mono-tech mb-2 text-xs font-semibold tracking-[0.18em] text-[#15803D] uppercase sm:mb-3">
                 02 / Domains
               </p>
-              <h2 class="font-display mb-3 text-[clamp(2rem,4vw,3.25rem)] leading-[1.08] font-bold tracking-[-0.025em] text-[#0F172A]">
+              <h2 class="font-display mb-2 text-[clamp(1.75rem,4vw,3.25rem)] leading-[1.08] font-bold tracking-[-0.025em] text-[#0F172A] sm:mb-3">
                 What I Explore
               </h2>
-              <p class="text-base leading-relaxed text-[#475569]">
-                Click or hover any domain to inspect the guiding question and related concepts.
+              <p class="text-sm leading-relaxed text-[#475569] sm:text-base">
+                Tap any domain to inspect the guiding question and related concepts.
               </p>
             </div>
 
             <!-- Domain Cluster Filters -->
-            <div class="flex flex-wrap gap-2" role="group" aria-label="Filter exploration domains">
-              <button type="button" data-expertise-filter="all" aria-pressed="true" class="rounded-full border border-[#65A30D]/60 bg-[#ECFCCB] px-3.5 py-1.5 font-mono-tech text-xs font-medium text-[#0F172A] transition-colors">All (8)</button>
-              <button type="button" data-expertise-filter="health-science" aria-pressed="false" class="rounded-full border border-[#0F172A]/10 bg-white/70 px-3.5 py-1.5 font-mono-tech text-xs text-[#475569] transition-colors hover:text-[#0F172A]">Health &amp; Science</button>
-              <button type="button" data-expertise-filter="ai-tech" aria-pressed="false" class="rounded-full border border-[#0F172A]/10 bg-white/70 px-3.5 py-1.5 font-mono-tech text-xs text-[#475569] transition-colors hover:text-[#0F172A]">AI &amp; Tech</button>
-              <button type="button" data-expertise-filter="product-media" aria-pressed="false" class="rounded-full border border-[#0F172A]/10 bg-white/70 px-3.5 py-1.5 font-mono-tech text-xs text-[#475569] transition-colors hover:text-[#0F172A]">Product &amp; Media</button>
+            <div class="no-scrollbar flex flex-nowrap gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0" role="group" aria-label="Filter exploration domains">
+              <button type="button" data-expertise-filter="all" aria-pressed="true" class="shrink-0 rounded-full border border-[#65A30D]/60 bg-[#ECFCCB] px-3.5 py-1.5 font-mono-tech text-xs font-medium text-[#0F172A] transition-colors">All (8)</button>
+              <button type="button" data-expertise-filter="health-science" aria-pressed="false" class="shrink-0 rounded-full border border-[#0F172A]/10 bg-white/70 px-3.5 py-1.5 font-mono-tech text-xs text-[#475569] transition-colors hover:text-[#0F172A]">Health &amp; Science</button>
+              <button type="button" data-expertise-filter="ai-tech" aria-pressed="false" class="shrink-0 rounded-full border border-[#0F172A]/10 bg-white/70 px-3.5 py-1.5 font-mono-tech text-xs text-[#475569] transition-colors hover:text-[#0F172A]">AI &amp; Tech</button>
+              <button type="button" data-expertise-filter="product-media" aria-pressed="false" class="shrink-0 rounded-full border border-[#0F172A]/10 bg-white/70 px-3.5 py-1.5 font-mono-tech text-xs text-[#475569] transition-colors hover:text-[#0F172A]">Product &amp; Media</button>
             </div>
           </div>
 
@@ -849,7 +851,7 @@
           <div
             id="expertise-explorer"
             aria-live="polite"
-            class="reveal glass-panel mb-6 flex flex-col justify-between gap-4 rounded-2xl bg-white/90 p-5 sm:flex-row sm:items-center"
+            class="reveal glass-panel mb-4 flex flex-col justify-between gap-3 rounded-2xl bg-white/90 p-4 sm:mb-6 sm:flex-row sm:items-center sm:gap-4 sm:p-5"
           >
             <div>
               <div class="mb-1 flex items-center gap-2">
@@ -866,23 +868,23 @@
 
           <div
             id="expertise-grid"
-            class="reveal grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4"
+            class="reveal grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4"
           ></div>
         </div>
       </section>
 
       <!-- SECTION 4: PROJECTS -->
-      <section id="projects" class="relative overflow-x-clip bg-white py-24 sm:py-32">
-        <div class="mx-auto max-w-6xl px-5 sm:px-8">
-          <div class="reveal mb-8 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+      <section id="projects" class="relative overflow-x-clip bg-white py-12 sm:py-20 lg:py-28">
+        <div class="mx-auto max-w-6xl px-4 sm:px-8">
+          <div class="reveal mb-5 flex flex-col justify-between gap-4 sm:mb-8 sm:gap-6 lg:flex-row lg:items-end">
             <div class="max-w-2xl">
-              <p class="font-mono-tech mb-3 text-xs font-semibold tracking-[0.18em] text-[#15803D] uppercase">
+              <p class="font-mono-tech mb-2 text-xs font-semibold tracking-[0.18em] text-[#15803D] uppercase sm:mb-3">
                 03 / Selected Work
               </p>
-              <h2 class="font-display mb-3 text-[clamp(2rem,4vw,3.25rem)] leading-[1.08] font-bold tracking-[-0.025em] text-[#0F172A]">
+              <h2 class="font-display mb-2 text-[clamp(1.75rem,4vw,3.25rem)] leading-[1.08] font-bold tracking-[-0.025em] text-[#0F172A] sm:mb-3">
                 Ideas. Experiments. Real Projects.
               </h2>
-              <p class="text-base leading-relaxed text-[#475569]">
+              <p class="text-sm leading-relaxed text-[#475569] sm:text-base">
                 Toggle between <strong class="font-medium text-[#0F172A]">Overview</strong> and <strong class="font-medium text-[#0F172A]">Problem &amp; Concept</strong> on any card, or open the full brief.
               </p>
             </div>
@@ -908,13 +910,13 @@
           </div>
 
           <!-- Filter Pills & View Switcher -->
-          <div class="reveal mb-8 flex flex-wrap items-center justify-between gap-4">
-            <div class="flex flex-wrap gap-2" role="group" aria-label="Filter projects by category">
-              <button type="button" data-project-filter="all" aria-pressed="true" class="rounded-full border border-[#65A30D]/60 bg-[#ECFCCB] px-3.5 py-1.5 font-mono-tech text-xs font-medium text-[#0F172A] transition-colors">All (7)</button>
-              <button type="button" data-project-filter="healthcare-ai" aria-pressed="false" class="rounded-full border border-[#0F172A]/10 px-3.5 py-1.5 font-mono-tech text-xs text-[#475569] transition-colors hover:text-[#0F172A]">Healthcare &amp; AI</button>
-              <button type="button" data-project-filter="digital-edtech" aria-pressed="false" class="rounded-full border border-[#0F172A]/10 px-3.5 py-1.5 font-mono-tech text-xs text-[#475569] transition-colors hover:text-[#0F172A]">Digital &amp; EdTech</button>
-              <button type="button" data-project-filter="gaming-ar" aria-pressed="false" class="rounded-full border border-[#0F172A]/10 px-3.5 py-1.5 font-mono-tech text-xs text-[#475569] transition-colors hover:text-[#0F172A]">Gaming &amp; AR</button>
-              <button type="button" data-project-filter="product-work" aria-pressed="false" class="rounded-full border border-[#0F172A]/10 px-3.5 py-1.5 font-mono-tech text-xs text-[#475569] transition-colors hover:text-[#0F172A]">Product Work</button>
+          <div class="reveal mb-5 flex flex-wrap items-center justify-between gap-3 sm:mb-8 sm:gap-4">
+            <div class="no-scrollbar mobile-scroll-fade flex w-full flex-nowrap gap-2 overflow-x-auto pr-4 pb-1 sm:w-auto sm:flex-wrap sm:overflow-visible sm:pr-0 sm:pb-0" role="group" aria-label="Filter projects by category">
+              <button type="button" data-project-filter="all" aria-pressed="true" class="shrink-0 rounded-full border border-[#65A30D]/60 bg-[#ECFCCB] px-3.5 py-1.5 font-mono-tech text-xs font-medium text-[#0F172A] transition-colors">All (7)</button>
+              <button type="button" data-project-filter="healthcare-ai" aria-pressed="false" class="shrink-0 rounded-full border border-[#0F172A]/10 px-3.5 py-1.5 font-mono-tech text-xs text-[#475569] transition-colors hover:text-[#0F172A]">Healthcare &amp; AI</button>
+              <button type="button" data-project-filter="digital-edtech" aria-pressed="false" class="shrink-0 rounded-full border border-[#0F172A]/10 px-3.5 py-1.5 font-mono-tech text-xs text-[#475569] transition-colors hover:text-[#0F172A]">Digital &amp; EdTech</button>
+              <button type="button" data-project-filter="gaming-ar" aria-pressed="false" class="shrink-0 rounded-full border border-[#0F172A]/10 px-3.5 py-1.5 font-mono-tech text-xs text-[#475569] transition-colors hover:text-[#0F172A]">Gaming &amp; AR</button>
+              <button type="button" data-project-filter="product-work" aria-pressed="false" class="shrink-0 rounded-full border border-[#0F172A]/10 px-3.5 py-1.5 font-mono-tech text-xs text-[#475569] transition-colors hover:text-[#0F172A]">Product Work</button>
             </div>
 
             <div class="flex flex-wrap items-center gap-3">
@@ -938,19 +940,19 @@
           </div>
 
           <!-- Interactive Card Swap Deck -->
-          <div id="projects-stage-wrapper" class="reveal space-y-12">
-            <div id="project-stage" class="relative mx-auto min-h-[430px] w-full max-w-4xl"></div>
-            <div id="project-dock" class="grid grid-cols-2 gap-3 pt-4 sm:grid-cols-4 lg:grid-cols-7"></div>
+          <div id="projects-stage-wrapper" class="reveal space-y-5 sm:space-y-10">
+            <div id="project-stage" class="relative mx-auto min-h-0 w-full max-w-4xl lg:min-h-[430px]"></div>
+            <div id="project-dock" class="no-scrollbar mobile-scroll-fade flex snap-x gap-2.5 overflow-x-auto pt-1 pr-4 pb-1 sm:grid sm:grid-cols-4 sm:gap-3 sm:overflow-visible sm:pt-4 sm:pr-0 sm:pb-0 lg:grid-cols-7"></div>
           </div>
 
           <!-- Grid View -->
-          <div id="projects-grid" class="reveal hidden grid-cols-1 gap-6 md:grid-cols-2"></div>
+          <div id="projects-grid" class="reveal hidden grid-cols-1 gap-4 sm:gap-6 md:grid-cols-2"></div>
         </div>
       </section>
 
       <!-- SECTION 5: BEYOND THE SCREEN -->
-      <section id="beyond" class="relative bg-[#F4FAF0]/75 py-24 sm:py-32">
-        <div class="mx-auto grid max-w-6xl grid-cols-1 gap-12 px-5 sm:px-8 lg:grid-cols-12">
+      <section id="beyond" class="relative bg-[#F4FAF0]/75 py-12 sm:py-20 lg:py-28">
+        <div class="mx-auto grid max-w-6xl grid-cols-1 gap-6 px-4 sm:px-8 lg:grid-cols-12 lg:gap-12">
           <div class="reveal lg:col-span-5">
             <p class="font-mono-tech mb-3 text-xs font-semibold tracking-[0.18em] text-[#15803D] uppercase">
               04 / Journal &amp; Perspective
@@ -967,8 +969,8 @@
       </section>
 
       <!-- SECTION 6: MY JOURNEY -->
-      <section id="journey" class="relative bg-white py-24 sm:py-32">
-        <div class="mx-auto grid max-w-6xl grid-cols-1 gap-12 px-5 sm:px-8 lg:grid-cols-12">
+      <section id="journey" class="relative bg-white py-12 sm:py-20 lg:py-28">
+        <div class="mx-auto grid max-w-6xl grid-cols-1 gap-6 px-4 sm:px-8 lg:grid-cols-12 lg:gap-12">
           <div class="reveal lg:sticky lg:top-28 lg:col-span-5 lg:self-start">
             <p class="font-mono-tech mb-3 text-xs font-semibold tracking-[0.18em] text-[#15803D] uppercase">
               05 / Timeline
@@ -996,28 +998,28 @@
       </section>
 
       <!-- SECTION 7: STARTUP GROWTH -->
-      <section id="startups" class="relative overflow-x-clip bg-[#F4FAF0]/60 py-24 sm:py-32">
-        <div class="mx-auto max-w-6xl px-5 sm:px-8">
-          <div class="reveal mb-12 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+      <section id="startups" class="relative overflow-x-clip bg-[#F4FAF0]/60 py-12 sm:py-20 lg:py-28">
+        <div class="mx-auto max-w-6xl px-4 sm:px-8">
+          <div class="reveal mb-6 flex flex-col justify-between gap-4 sm:mb-12 sm:gap-6 lg:flex-row lg:items-end">
             <div class="max-w-2xl">
-              <p class="font-mono-tech mb-3 text-xs font-semibold tracking-[0.18em] text-[#15803D] uppercase">
+              <p class="font-mono-tech mb-2 text-xs font-semibold tracking-[0.18em] text-[#15803D] uppercase sm:mb-3">
                 06 / Startup Growth
               </p>
-              <h2 class="font-display mb-4 text-[clamp(2rem,4.2vw,3.35rem)] leading-[1.06] font-extrabold tracking-[-0.025em] text-[#0F172A]">
+              <h2 class="font-display mb-3 text-[clamp(1.75rem,4.2vw,3.35rem)] leading-[1.06] font-extrabold tracking-[-0.025em] text-[#0F172A] sm:mb-4">
                 We Work With Startups. <br class="hidden sm:inline" />
                 <span class="gradient-text">And Make Them Growthful.</span>
               </h2>
-              <p class="text-base leading-relaxed text-[#475569] sm:text-lg">
+              <p class="text-sm leading-relaxed text-[#475569] sm:text-lg">
                 From zero-to-one MVP launches to compounding user traction, we partner with ambitious founders to build products people adopt, trust, and grow with.
               </p>
             </div>
 
-            <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Startup growth stage selector">
+            <div class="no-scrollbar flex flex-nowrap items-center gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0" role="group" aria-label="Startup growth stage selector">
               <button
                 type="button"
                 data-startup-stage="zero-to-one"
                 aria-pressed="true"
-                class="rounded-full border border-[#65A30D]/60 bg-[#ECFCCB] px-4 py-2 font-mono-tech text-xs font-semibold text-[#3F6212] transition-all"
+                class="shrink-0 rounded-full border border-[#65A30D]/60 bg-[#ECFCCB] px-3.5 py-1.5 font-mono-tech text-xs font-semibold text-[#3F6212] transition-all sm:px-4 sm:py-2"
               >
                 01 · 0 → 1 MVP
               </button>
@@ -1025,7 +1027,7 @@
                 type="button"
                 data-startup-stage="traction"
                 aria-pressed="false"
-                class="rounded-full border border-[#0F172A]/12 bg-white px-4 py-2 font-mono-tech text-xs text-[#475569] transition-all hover:border-[#65A30D]/45 hover:text-[#0F172A]"
+                class="shrink-0 rounded-full border border-[#0F172A]/12 bg-white px-3.5 py-1.5 font-mono-tech text-xs text-[#475569] transition-all hover:border-[#65A30D]/45 hover:text-[#0F172A] sm:px-4 sm:py-2"
               >
                 02 · Product-Market Fit
               </button>
@@ -1033,7 +1035,7 @@
                 type="button"
                 data-startup-stage="scale"
                 aria-pressed="false"
-                class="rounded-full border border-[#0F172A]/12 bg-white px-4 py-2 font-mono-tech text-xs text-[#475569] transition-all hover:border-[#65A30D]/45 hover:text-[#0F172A]"
+                class="shrink-0 rounded-full border border-[#0F172A]/12 bg-white px-3.5 py-1.5 font-mono-tech text-xs text-[#475569] transition-all hover:border-[#65A30D]/45 hover:text-[#0F172A] sm:px-4 sm:py-2"
               >
                 03 · Scale &amp; Momentum
               </button>
@@ -1041,13 +1043,13 @@
           </div>
 
           <!-- Interactive Growth Stage Panel -->
-          <div class="reveal glass-panel mb-10 grid grid-cols-1 gap-6 rounded-3xl border border-[#0F172A]/10 bg-white/95 p-6 shadow-sm lg:grid-cols-12 lg:p-8">
-            <div class="flex flex-col justify-between gap-5 lg:col-span-7">
+          <div class="reveal glass-panel mb-6 grid grid-cols-1 gap-4 rounded-2xl border border-[#0F172A]/10 bg-white/95 p-4 shadow-sm sm:mb-10 sm:gap-6 sm:rounded-3xl sm:p-6 lg:grid-cols-12 lg:p-8">
+            <div class="flex flex-col justify-between gap-4 sm:gap-5 lg:col-span-7">
               <div>
-                <span id="startup-stage-badge" class="inline-flex items-center gap-2 rounded-full border border-[#65A30D]/40 bg-[#ECFCCB] px-3 py-1 font-mono-tech text-[11px] font-semibold text-[#3F6212]">
+                <span id="startup-stage-badge" class="inline-flex items-center gap-2 rounded-full border border-[#65A30D]/40 bg-[#ECFCCB] px-3 py-1 font-mono-tech text-[10px] font-semibold text-[#3F6212] sm:text-[11px]">
                   STAGE 01 · ZERO TO ONE
                 </span>
-                <h3 id="startup-stage-title" class="font-display mt-4 mb-2 text-2xl font-extrabold text-[#0F172A] sm:text-3xl">
+                <h3 id="startup-stage-title" class="font-display mt-3 mb-2 text-xl font-extrabold text-[#0F172A] sm:mt-4 sm:text-3xl">
                   Turn Raw Founder Vision Into a Shippable Product
                 </h3>
                 <p id="startup-stage-desc" class="text-sm leading-relaxed text-[#334155] sm:text-base">
@@ -1056,13 +1058,13 @@
               </div>
 
               <div>
-                <p class="font-mono-tech mb-2.5 text-[10px] font-semibold uppercase tracking-wider text-[#475569]">
-                  Toggle Growth Levers (Click to Select)
+                <p class="font-mono-tech mb-2 text-[10px] font-semibold uppercase tracking-wider text-[#475569]">
+                  Toggle Growth Levers (Tap to Select)
                 </p>
-                <div id="startup-stage-levers" class="flex flex-wrap gap-2"></div>
+                <div id="startup-stage-levers" class="flex flex-wrap gap-1.5 sm:gap-2"></div>
               </div>
 
-              <div class="flex flex-wrap items-center gap-3 border-t border-[#0F172A]/[0.08] pt-4">
+              <div class="flex flex-wrap items-center gap-3 border-t border-[#0F172A]/[0.08] pt-3.5 sm:pt-4">
                 <a
                   href="#connect"
                   id="startup-cta-link"
@@ -1078,18 +1080,18 @@
             </div>
 
             <!-- Right: Interactive Growth Trajectory Card -->
-            <div class="flex flex-col justify-between rounded-2xl border border-[#65A30D]/25 bg-gradient-to-br from-[#F4FAF0] via-white to-[#ECFCCB]/60 p-5 lg:col-span-5">
-              <div class="mb-3 flex items-center justify-between">
-                <span class="font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-[#15803D]">
-                  Interactive Growth Trajectory
+            <div class="flex flex-col justify-between rounded-2xl border border-[#65A30D]/25 bg-gradient-to-br from-[#F4FAF0] via-white to-[#ECFCCB]/60 p-3.5 sm:p-5 lg:col-span-5">
+              <div class="mb-2.5 flex items-center justify-between gap-2 sm:mb-3">
+                <span class="font-mono-tech text-[10px] font-semibold uppercase tracking-wider text-[#15803D] sm:text-[11px]">
+                  Growth Trajectory
                 </span>
-                <span id="startup-growth-multiplier" class="rounded-full border border-[#65A30D]/40 bg-[#ECFCCB] px-2.5 py-0.5 font-mono-tech text-[11px] font-bold text-[#3F6212]">
+                <span id="startup-growth-multiplier" class="rounded-full border border-[#65A30D]/40 bg-[#ECFCCB] px-2.5 py-0.5 font-mono-tech text-[10px] font-bold text-[#3F6212] sm:text-[11px]">
                   +Launch Velocity
                 </span>
               </div>
 
-              <div class="my-2 rounded-xl border border-[#0F172A]/[0.08] bg-white/90 p-4">
-                <svg viewBox="0 0 280 120" class="h-28 w-full" fill="none" aria-hidden="true">
+              <div class="my-1.5 rounded-xl border border-[#0F172A]/[0.08] bg-white/90 p-3 sm:my-2 sm:p-4">
+                <svg viewBox="0 0 280 120" class="h-24 w-full sm:h-28" fill="none" aria-hidden="true">
                   <defs>
                     <linearGradient id="startupGrowthFill" x1="0" y1="0" x2="0" y2="1">
                       <stop offset="0%" stop-color="#84CC16" stop-opacity="0.38" />
@@ -1152,32 +1154,32 @@
           </div>
 
           <!-- 4 Interactive Growth Pillars -->
-          <div id="startups-pillars" class="reveal grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            <button type="button" data-startup-pillar="Idea to MVP Fast" aria-pressed="true" class="glass-panel rounded-2xl border-[#65A30D]/55 bg-[#ECFCCB]/50 p-5 text-left transition-all hover:-translate-y-0.5">
+          <div id="startups-pillars" class="reveal grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
+            <button type="button" data-startup-pillar="Idea to MVP Fast" aria-pressed="true" class="glass-panel rounded-2xl border-[#65A30D]/55 bg-[#ECFCCB]/50 p-4 text-left transition-all hover:-translate-y-0.5 sm:p-5">
               <span class="font-mono-tech text-xs font-semibold text-[#15803D]">01 / VELOCITY</span>
-              <h3 class="font-display mt-2 mb-1.5 text-lg font-bold text-[#0F172A]">Idea to MVP Fast</h3>
-              <p class="text-sm leading-relaxed text-[#475569]">
+              <h3 class="font-display mt-1.5 mb-1 text-base font-bold text-[#0F172A] sm:mt-2 sm:mb-1.5 sm:text-lg">Idea to MVP Fast</h3>
+              <p class="text-xs leading-relaxed text-[#475569] sm:text-sm">
                 Go from concept sketches to interactive, testable products without months of wasted build time.
               </p>
             </button>
-            <button type="button" data-startup-pillar="Healthcare & AI Edge" aria-pressed="false" class="glass-panel rounded-2xl bg-white p-5 text-left transition-all hover:-translate-y-0.5 hover:border-[#65A30D]/45">
+            <button type="button" data-startup-pillar="Healthcare & AI Edge" aria-pressed="false" class="glass-panel rounded-2xl bg-white p-4 text-left transition-all hover:-translate-y-0.5 hover:border-[#65A30D]/45 sm:p-5">
               <span class="font-mono-tech text-xs font-semibold text-[#15803D]">02 / DOMAIN EDGE</span>
-              <h3 class="font-display mt-2 mb-1.5 text-lg font-bold text-[#0F172A]">Healthcare &amp; AI</h3>
-              <p class="text-sm leading-relaxed text-[#475569]">
+              <h3 class="font-display mt-1.5 mb-1 text-base font-bold text-[#0F172A] sm:mt-2 sm:mb-1.5 sm:text-lg">Healthcare &amp; AI</h3>
+              <p class="text-xs leading-relaxed text-[#475569] sm:text-sm">
                 Deep domain empathy for healthtech, AI assistants, EdTech, and human-centered digital startups.
               </p>
             </button>
-            <button type="button" data-startup-pillar="Conversion-First UX" aria-pressed="false" class="glass-panel rounded-2xl bg-white p-5 text-left transition-all hover:-translate-y-0.5 hover:border-[#65A30D]/45">
+            <button type="button" data-startup-pillar="Conversion-First UX" aria-pressed="false" class="glass-panel rounded-2xl bg-white p-4 text-left transition-all hover:-translate-y-0.5 hover:border-[#65A30D]/45 sm:p-5">
               <span class="font-mono-tech text-xs font-semibold text-[#15803D]">03 / ACTIVATION</span>
-              <h3 class="font-display mt-2 mb-1.5 text-lg font-bold text-[#0F172A]">Conversion-First UX</h3>
-              <p class="text-sm leading-relaxed text-[#475569]">
+              <h3 class="font-display mt-1.5 mb-1 text-base font-bold text-[#0F172A] sm:mt-2 sm:mb-1.5 sm:text-lg">Conversion-First UX</h3>
+              <p class="text-xs leading-relaxed text-[#475569] sm:text-sm">
                 Clear onboarding, high-trust interfaces, and frictionless flows that turn visitors into active users.
               </p>
             </button>
-            <button type="button" data-startup-pillar="Compounding Growth" aria-pressed="false" class="glass-panel rounded-2xl bg-white p-5 text-left transition-all hover:-translate-y-0.5 hover:border-[#65A30D]/45">
+            <button type="button" data-startup-pillar="Compounding Growth" aria-pressed="false" class="glass-panel rounded-2xl bg-white p-4 text-left transition-all hover:-translate-y-0.5 hover:border-[#65A30D]/45 sm:p-5">
               <span class="font-mono-tech text-xs font-semibold text-[#15803D]">04 / MOMENTUM</span>
-              <h3 class="font-display mt-2 mb-1.5 text-lg font-bold text-[#0F172A]">Compounding Growth</h3>
-              <p class="text-sm leading-relaxed text-[#475569]">
+              <h3 class="font-display mt-1.5 mb-1 text-base font-bold text-[#0F172A] sm:mt-2 sm:mb-1.5 sm:text-lg">Compounding Growth</h3>
+              <p class="text-xs leading-relaxed text-[#475569] sm:text-sm">
                 Continuous experiments, feedback loops, and product iterations built to sustain long-term growth.
               </p>
             </button>
@@ -1186,13 +1188,13 @@
       </section>
 
       <!-- SECTION 8: CONNECT -->
-      <section id="connect" class="relative overflow-hidden bg-[#F4FAF0]/85 py-24 sm:py-32">
+      <section id="connect" class="relative overflow-hidden bg-[#F4FAF0]/85 py-12 sm:py-20 lg:py-28">
         <div
           class="pointer-events-none absolute inset-0"
           style="background: radial-gradient(circle at 50% 50%, rgba(132,204,22,0.18) 0%, rgba(34,197,94,0.1) 40%, transparent 72%);"
           aria-hidden="true"
         ></div>
-        <div class="reveal relative z-10 mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-5 sm:px-8 lg:grid-cols-12">
+        <div class="reveal relative z-10 mx-auto grid max-w-6xl grid-cols-1 items-center gap-8 px-4 sm:px-8 lg:grid-cols-12 lg:gap-12">
           <!-- Left: Editorial Collaboration Call -->
           <div class="lg:col-span-6">
             <p class="font-mono-tech mb-3 text-xs font-semibold tracking-[0.18em] text-[#15803D] uppercase">
@@ -1314,60 +1316,60 @@
     </main>
 
     <!-- INTERACTIVE TECH + HEALTHCARE BOTTOM BAR / FOOTER -->
-    <footer id="interactive-footer" class="relative overflow-hidden border-t border-[#0F172A]/[0.08] bg-gradient-to-b from-[#F4FAF0]/75 via-white to-white pt-14 pb-10">
+    <footer id="interactive-footer" class="relative overflow-hidden border-t border-[#0F172A]/[0.08] bg-gradient-to-b from-[#F4FAF0]/75 via-white to-white pt-10 pb-8 sm:pt-14 sm:pb-10">
       <div
         class="pointer-events-none absolute inset-x-0 top-0 h-40 opacity-70"
         style="background: radial-gradient(circle at 22% 0%, rgba(132,204,22,0.16), transparent 55%), radial-gradient(circle at 78% 0%, rgba(22,163,74,0.12), transparent 55%);"
         aria-hidden="true"
       ></div>
 
-      <div class="relative z-10 mx-auto max-w-6xl px-5 sm:px-8">
+      <div class="relative z-10 mx-auto max-w-6xl px-4 sm:px-8">
         <!-- Interactive Tech + Healthcare Console (3D Flippable Card with QR Back) -->
-        <div class="console-card-scene mb-10">
+        <div class="console-card-scene mb-6 sm:mb-10">
           <div id="console-card-inner" class="console-card-inner">
             <!-- FRONT FACE: Tech + Healthcare Console -->
             <div
               id="console-card-front"
-              class="console-card-face console-card-front glass-panel grid cursor-pointer grid-cols-1 gap-6 rounded-3xl border border-[#0F172A]/10 bg-white/95 p-5 shadow-sm sm:p-6 lg:grid-cols-12 lg:p-8"
+              class="console-card-face console-card-front glass-panel grid cursor-pointer grid-cols-1 gap-4 rounded-2xl border border-[#0F172A]/10 bg-white/95 p-4 shadow-sm sm:gap-6 sm:rounded-3xl sm:p-6 lg:grid-cols-12 lg:p-8"
             >
               <!-- Left: Mode & Focus Selector -->
-              <div class="flex flex-col justify-between gap-5 lg:col-span-6">
+              <div class="flex flex-col justify-between gap-3.5 sm:gap-5 lg:col-span-6">
                 <div>
-                  <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+                  <div class="mb-2 flex flex-wrap items-center justify-between gap-2 sm:mb-3">
                     <div class="flex items-center gap-2">
                       <span class="inline-flex h-2 w-2 rounded-full bg-[#16A34A]"></span>
-                      <span class="font-mono-tech text-[11px] font-semibold uppercase tracking-[0.16em] text-[#15803D]">
+                      <span class="font-mono-tech text-[10px] font-semibold uppercase tracking-[0.14em] text-[#15803D] sm:text-[11px]">
                         Tech + Healthcare Console
                       </span>
                     </div>
                     <button
                       type="button"
                       id="console-flip-to-qr"
-                      class="inline-flex items-center gap-1.5 rounded-full border border-[#65A30D]/45 bg-[#ECFCCB]/85 px-3 py-1 font-mono-tech text-[11px] font-semibold text-[#3F6212] transition-all hover:border-[#65A30D] hover:bg-[#ECFCCB]"
+                      class="inline-flex items-center gap-1 rounded-full border border-[#65A30D]/45 bg-[#ECFCCB]/85 px-2.5 py-1 font-mono-tech text-[10px] font-semibold text-[#3F6212] transition-all hover:border-[#65A30D] hover:bg-[#ECFCCB] sm:gap-1.5 sm:px-3 sm:text-[11px]"
                     >
                       <span aria-hidden="true">↻</span>
-                      QR Details Card
+                      QR Card
                     </button>
                   </div>
-                  <p class="font-display text-2xl font-extrabold tracking-tight text-[#0F172A] sm:text-3xl">
+                  <p class="font-display text-xl font-extrabold tracking-tight text-[#0F172A] sm:text-3xl">
                     AVINASH PANDIT
                   </p>
-                  <p class="mt-1.5 text-sm leading-relaxed text-[#475569]">
+                  <p class="mt-1 text-xs leading-relaxed text-[#475569] sm:mt-1.5 sm:text-sm">
                     "Building, exploring and creating with purpose — where clinical empathy meets intelligent technology."
                   </p>
                 </div>
 
                 <!-- Interactive Mode Switcher -->
                 <div>
-                  <p class="font-mono-tech mb-2 text-[10px] font-semibold uppercase tracking-wider text-[#475569]">
+                  <p class="font-mono-tech mb-1.5 text-[10px] font-semibold uppercase tracking-wider text-[#475569] sm:mb-2">
                     Switch Lens
                   </p>
-                  <div class="flex flex-wrap gap-2" role="group" aria-label="Footer Tech and Healthcare lens">
+                  <div class="no-scrollbar mobile-scroll-fade flex flex-nowrap gap-1.5 overflow-x-auto pr-4 pb-0.5 sm:flex-wrap sm:gap-2 sm:overflow-visible sm:pr-0 sm:pb-0" role="group" aria-label="Footer Tech and Healthcare lens">
                     <button
                       type="button"
                       data-footer-mode="synthesis"
                       aria-pressed="true"
-                      class="rounded-full border border-[#65A30D]/60 bg-[#ECFCCB] px-3.5 py-1.5 font-mono-tech text-xs font-semibold text-[#3F6212] transition-all"
+                      class="shrink-0 rounded-full border border-[#65A30D]/60 bg-[#ECFCCB] px-3 py-1 font-mono-tech text-[11px] font-semibold text-[#3F6212] transition-all sm:px-3.5 sm:py-1.5 sm:text-xs"
                     >
                       Tech + Healthcare
                     </button>
@@ -1375,7 +1377,7 @@
                       type="button"
                       data-footer-mode="healthcare"
                       aria-pressed="false"
-                      class="rounded-full border border-[#0F172A]/12 bg-white px-3.5 py-1.5 font-mono-tech text-xs text-[#475569] transition-all hover:border-[#65A30D]/40 hover:text-[#0F172A]"
+                      class="shrink-0 rounded-full border border-[#0F172A]/12 bg-white px-3 py-1 font-mono-tech text-[11px] text-[#475569] transition-all hover:border-[#65A30D]/40 hover:text-[#0F172A] sm:px-3.5 sm:py-1.5 sm:text-xs"
                     >
                       Healthcare
                     </button>
@@ -1383,7 +1385,7 @@
                       type="button"
                       data-footer-mode="tech"
                       aria-pressed="false"
-                      class="rounded-full border border-[#0F172A]/12 bg-white px-3.5 py-1.5 font-mono-tech text-xs text-[#475569] transition-all hover:border-[#65A30D]/40 hover:text-[#0F172A]"
+                      class="shrink-0 rounded-full border border-[#0F172A]/12 bg-white px-3 py-1 font-mono-tech text-[11px] text-[#475569] transition-all hover:border-[#65A30D]/40 hover:text-[#0F172A] sm:px-3.5 sm:py-1.5 sm:text-xs"
                     >
                       AI &amp; Tech
                     </button>
@@ -1392,33 +1394,33 @@
 
                 <!-- Interactive Focus Chips -->
                 <div>
-                  <p class="font-mono-tech mb-2 text-[10px] font-semibold uppercase tracking-wider text-[#475569]">
-                    Explore Signal Nodes
+                  <p class="font-mono-tech mb-1.5 text-[10px] font-semibold uppercase tracking-wider text-[#475569] sm:mb-2">
+                    Signal Nodes
                   </p>
-                  <div id="footer-signal-nodes" class="flex flex-wrap gap-1.5"></div>
+                  <div id="footer-signal-nodes" class="no-scrollbar flex flex-nowrap gap-1.5 overflow-x-auto pb-0.5 sm:flex-wrap sm:overflow-visible sm:pb-0"></div>
                 </div>
               </div>
 
               <!-- Right: Live Synthesis Card with ECG + Circuit Wave -->
-              <div class="flex flex-col justify-between rounded-2xl border border-[#65A30D]/25 bg-gradient-to-br from-[#F4FAF0]/90 via-white to-[#ECFCCB]/50 p-5 lg:col-span-6">
+              <div class="flex flex-col justify-between rounded-2xl border border-[#65A30D]/25 bg-gradient-to-br from-[#F4FAF0]/90 via-white to-[#ECFCCB]/50 p-3.5 sm:p-5 lg:col-span-6">
                 <div>
-                  <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
-                    <span id="footer-live-badge" class="rounded-full border border-[#65A30D]/40 bg-[#ECFCCB] px-2.5 py-0.5 font-mono-tech text-[10px] font-semibold uppercase tracking-wider text-[#3F6212]">
+                  <div class="mb-2.5 flex items-center justify-between gap-2 sm:mb-3">
+                    <span id="footer-live-badge" class="truncate rounded-full border border-[#65A30D]/40 bg-[#ECFCCB] px-2.5 py-0.5 font-mono-tech text-[10px] font-semibold uppercase tracking-wider text-[#3F6212]">
                       SYNTHESIS · LIVE
                     </span>
                     <button
                       type="button"
                       id="footer-shuffle-spark"
-                      class="inline-flex items-center gap-1 rounded-full border border-[#0F172A]/12 bg-white px-2.5 py-1 font-mono-tech text-[10px] font-semibold text-[#15803D] transition-colors hover:border-[#65A30D]/50 hover:bg-[#F4FAF0]"
+                      class="inline-flex shrink-0 items-center gap-1 rounded-full border border-[#0F172A]/12 bg-white px-2.5 py-1 font-mono-tech text-[10px] font-semibold text-[#15803D] transition-colors hover:border-[#65A30D]/50 hover:bg-[#F4FAF0]"
                     >
                       <span aria-hidden="true">⇄</span>
-                      Next Signal
+                      Next
                     </button>
                   </div>
 
                   <!-- Live ECG + Circuit SVG Waveform -->
-                  <div class="mb-3 overflow-hidden rounded-xl border border-[#0F172A]/[0.08] bg-white/90 px-3 py-2">
-                    <svg viewBox="0 0 260 44" class="h-9 w-full" fill="none" aria-hidden="true">
+                  <div class="mb-2.5 overflow-hidden rounded-xl border border-[#0F172A]/[0.08] bg-white/90 px-3 py-1.5 sm:mb-3 sm:py-2">
+                    <svg viewBox="0 0 260 44" class="h-7 w-full sm:h-9" fill="none" aria-hidden="true">
                       <path
                         d="M0 24 H42 L52 24 L58 10 L65 36 L72 6 L79 32 L85 24 H130 L140 16 H172 L182 24 H206 L213 13 L220 33 L226 24 H260"
                         stroke="rgba(15,23,42,0.08)"
@@ -1438,14 +1440,14 @@
                     </svg>
                   </div>
 
-                  <h3 id="footer-live-title" class="font-display mb-1.5 text-xl font-bold text-[#0F172A]"></h3>
-                  <p id="footer-live-desc" class="mb-4 text-sm leading-relaxed text-[#334155]"></p>
+                  <h3 id="footer-live-title" class="font-display mb-1 text-lg font-bold text-[#0F172A] sm:mb-1.5 sm:text-xl"></h3>
+                  <p id="footer-live-desc" class="mb-3 text-xs leading-relaxed text-[#334155] sm:mb-4 sm:text-sm"></p>
                 </div>
 
-                <div class="border-t border-[#0F172A]/[0.08] pt-3">
+                <div class="border-t border-[#0F172A]/[0.08] pt-2.5 sm:pt-3">
                   <div class="flex flex-wrap items-center justify-between gap-2">
                     <span class="font-mono-tech text-[10px] font-semibold uppercase tracking-wider text-[#475569]">
-                      Connected Builds:
+                      Builds:
                     </span>
                     <div id="footer-live-projects" class="flex flex-wrap gap-1.5"></div>
                   </div>
@@ -1457,73 +1459,69 @@
             <div
               id="console-card-back"
               aria-hidden="true"
-              class="console-card-face console-card-back glass-panel flex cursor-pointer flex-col justify-between rounded-3xl border border-[#65A30D]/30 bg-gradient-to-br from-white via-[#F4FAF0]/90 to-[#ECFCCB]/60 p-5 shadow-sm sm:p-6 lg:p-8"
+              class="console-card-face console-card-back glass-panel flex cursor-pointer flex-col justify-start gap-4 rounded-2xl border border-[#65A30D]/30 bg-gradient-to-br from-white via-[#F4FAF0]/90 to-[#ECFCCB]/60 p-4 shadow-sm sm:rounded-3xl sm:p-6 lg:justify-between lg:p-8"
             >
-              <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#0F172A]/[0.08] pb-4">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#0F172A]/[0.08] pb-3 sm:pb-4">
                 <div class="flex items-center gap-2">
                   <span class="inline-flex h-2 w-2 rounded-full bg-[#16A34A]"></span>
-                  <span class="font-mono-tech text-[11px] font-semibold uppercase tracking-[0.16em] text-[#15803D]">
-                    Digital Contact Card · Scan QR
+                  <span class="font-mono-tech text-[10px] font-semibold uppercase tracking-[0.14em] text-[#15803D] sm:text-[11px]">
+                    Digital Contact Card · QR
                   </span>
                 </div>
                 <button
                   type="button"
                   id="console-flip-to-front"
-                  class="inline-flex items-center gap-1.5 rounded-full border border-[#0F172A]/15 bg-white px-3.5 py-1 font-mono-tech text-[11px] font-semibold text-[#0F172A] transition-colors hover:border-[#65A30D]/50 hover:bg-[#ECFCCB]"
+                  class="inline-flex items-center gap-1 rounded-full border border-[#0F172A]/15 bg-white px-3 py-1 font-mono-tech text-[10px] font-semibold text-[#0F172A] transition-colors hover:border-[#65A30D]/50 hover:bg-[#ECFCCB] sm:text-[11px]"
                 >
                   <span aria-hidden="true">↻</span>
-                  Back to Console
+                  Back
                 </button>
               </div>
 
-              <div class="grid grid-cols-1 items-center gap-6 pt-5 md:my-auto md:grid-cols-12 md:py-4">
+              <div class="grid grid-cols-1 items-center gap-4 pt-3.5 md:my-auto md:grid-cols-12 md:gap-6 md:py-4">
                 <!-- Details Summary -->
-                <div class="space-y-3 md:col-span-7">
-                  <div class="flex items-center gap-3.5">
+                <div class="space-y-2.5 sm:space-y-3 md:col-span-7">
+                  <div class="flex items-center gap-3">
                     <img
                       src="./social/profile-avatar.png"
                       alt="Avinash Pandit avatar"
-                      class="h-12 w-12 shrink-0 rounded-2xl border border-[#65A30D]/30 object-cover shadow-sm"
+                      class="h-10 w-10 shrink-0 rounded-xl border border-[#65A30D]/30 object-cover shadow-sm sm:h-12 sm:w-12 sm:rounded-2xl"
                     />
                     <div>
-                      <h3 class="font-display text-2xl font-extrabold text-[#0F172A] sm:text-3xl">
+                      <h3 class="font-display text-xl font-extrabold text-[#0F172A] sm:text-3xl">
                         Avinash Pandit
                       </h3>
-                      <p class="font-mono-tech mt-0.5 text-xs font-semibold text-[#15803D]">
+                      <p class="font-mono-tech mt-0.5 text-[11px] font-semibold text-[#15803D] sm:text-xs">
                         Healthcare × AI × Technology · B.Pharm
                       </p>
                     </div>
                   </div>
 
-                  <div class="space-y-2 rounded-2xl border border-[#0F172A]/[0.08] bg-white/85 p-4 text-xs sm:text-sm">
-                    <div class="flex flex-wrap items-center justify-between gap-2">
-                      <span class="font-mono-tech text-[11px] uppercase tracking-wider text-[#475569]">Email</span>
-                      <span class="font-mono-tech break-all font-medium text-[#0F172A]">avinashpandit944@gmail.com</span>
+                  <div class="space-y-1.5 rounded-xl border border-[#0F172A]/[0.08] bg-white/85 p-3 text-xs sm:space-y-2 sm:rounded-2xl sm:p-4 sm:text-sm">
+                    <div class="flex flex-wrap items-center justify-between gap-1.5">
+                      <span class="font-mono-tech text-[10px] uppercase tracking-wider text-[#475569] sm:text-[11px]">Email</span>
+                      <span class="font-mono-tech break-all text-[11px] font-medium text-[#0F172A] sm:text-xs">avinashpandit944@gmail.com</span>
                     </div>
-                    <div class="flex flex-wrap items-center justify-between gap-2 border-t border-[#0F172A]/[0.06] pt-2">
-                      <span class="font-mono-tech text-[11px] uppercase tracking-wider text-[#475569]">LinkedIn</span>
-                      <span class="font-mono-tech break-all text-xs text-[#15803D]">/in/avinash-pandit-healthcare-research-ai</span>
-                    </div>
-                    <div class="flex flex-wrap items-center justify-between gap-2 border-t border-[#0F172A]/[0.06] pt-2">
-                      <span class="font-mono-tech text-[11px] uppercase tracking-wider text-[#475569]">Focus</span>
-                      <span class="text-xs text-[#334155]">Healthcare, AI, Digital Health &amp; Product</span>
+                    <div class="flex flex-wrap items-center justify-between gap-1.5 border-t border-[#0F172A]/[0.06] pt-1.5 sm:pt-2">
+                      <span class="font-mono-tech text-[10px] uppercase tracking-wider text-[#475569] sm:text-[11px]">LinkedIn</span>
+                      <span class="font-mono-tech break-all text-[11px] text-[#15803D] sm:text-xs">/in/avinash-pandit-healthcare-research-ai</span>
                     </div>
                   </div>
 
-                  <div class="flex flex-wrap items-center gap-2.5 pt-1">
+                  <div class="flex flex-wrap items-center gap-2 pt-0.5">
                     <button
                       type="button"
                       id="footer-download-vcf"
-                      class="gradient-btn inline-flex items-center gap-1.5 rounded-full px-4 py-2 font-mono-tech text-xs font-semibold text-white"
+                      class="gradient-btn inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 font-mono-tech text-[11px] font-semibold text-white sm:px-4 sm:py-2 sm:text-xs"
                     >
-                      Save Contact (.vcf) ↓
+                      Save (.vcf) ↓
                     </button>
                     <div class="inline-flex rounded-full border border-[#0F172A]/10 bg-white p-0.5" role="group" aria-label="QR code mode">
                       <button
                         type="button"
                         data-qr-payload="vcard"
                         aria-pressed="true"
-                        class="rounded-full bg-[#ECFCCB] px-3 py-1 font-mono-tech text-[10px] font-semibold text-[#3F6212]"
+                        class="rounded-full bg-[#ECFCCB] px-2.5 py-1 font-mono-tech text-[10px] font-semibold text-[#3F6212]"
                       >
                         Contact QR
                       </button>
@@ -1531,7 +1529,7 @@
                         type="button"
                         data-qr-payload="url"
                         aria-pressed="false"
-                        class="rounded-full px-3 py-1 font-mono-tech text-[10px] text-[#475569] hover:text-[#0F172A]"
+                        class="rounded-full px-2.5 py-1 font-mono-tech text-[10px] text-[#475569] hover:text-[#0F172A]"
                       >
                         LinkedIn QR
                       </button>
@@ -1541,10 +1539,10 @@
 
                 <!-- Scannable QR Code -->
                 <div class="flex flex-col items-center justify-center md:col-span-5">
-                  <div class="rounded-2xl border border-[#65A30D]/35 bg-white p-3.5 shadow-md">
-                    <div id="footer-qr-box" class="flex h-36 w-36 items-center justify-center overflow-hidden rounded-xl bg-white sm:h-44 sm:w-44"></div>
+                  <div class="rounded-2xl border border-[#65A30D]/35 bg-white p-2.5 shadow-sm sm:p-3.5 sm:shadow-md">
+                    <div id="footer-qr-box" class="flex h-28 w-28 items-center justify-center overflow-hidden rounded-xl bg-white sm:h-44 sm:w-44"></div>
                   </div>
-                  <p id="footer-qr-caption" class="mt-2.5 text-center font-mono-tech text-[11px] text-[#475569]">
+                  <p id="footer-qr-caption" class="mt-2 text-center font-mono-tech text-[10px] text-[#475569] sm:text-[11px]">
                     Scan to view &amp; save my details
                   </p>
                 </div>

@@ -98,7 +98,29 @@ body {
 .bg-arch-grid {
   background-image: linear-gradient(to right, rgba(15, 23, 42, 0.04) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
-  background-size: 64px 64px;
+  background-size: 40px 40px;
+}
+
+@media (min-width: 640px) {
+  .bg-arch-grid {
+    background-size: 64px 64px;
+  }
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (max-width: 639px) {
+  .mobile-scroll-fade {
+    -webkit-mask-image: linear-gradient(to right, #000 88%, transparent 100%);
+    mask-image: linear-gradient(to right, #000 88%, transparent 100%);
+  }
 }
 
 /* Scroll Reveal (Downward Arrangement Cascade) */
@@ -408,7 +430,7 @@ body {
   }
 }
 
-@media (pointer: coarse) {
+@media (pointer: coarse), (max-width: 1023px) {
   #custom-cursor-dot,
   #custom-cursor-ring {
     display: none !important;

@@ -903,29 +903,31 @@
               type="button"
               data-expertise-card="${item.index}"
               aria-pressed="${isSelected}"
-              class="spotlight-card glass-panel group flex h-full flex-col rounded-2xl p-6 text-left transition-all duration-200 ${
+              class="spotlight-card glass-panel group flex h-full flex-col rounded-2xl p-4 text-left transition-all duration-200 sm:p-6 ${
                 isSelected
-                  ? "border-[#65A30D] bg-white shadow-lg -translate-y-0.5"
+                  ? "border-[#65A30D] bg-white shadow-md sm:shadow-lg -translate-y-0.5"
                   : "hover:border-[#65A30D]/45"
               }"
             >
-              <div class="mb-5 flex w-full items-center justify-between">
+              <div class="mb-2.5 flex w-full items-center justify-between sm:mb-4">
                 <span class="font-mono-tech text-xs font-semibold tracking-wider ${
                   isSelected ? "text-[#15803D]" : "text-[#475569] group-hover:text-[#15803D]"
                 }">
                   ${item.index}
                 </span>
-                <span class="rounded-full border border-[#0F172A]/10 bg-[#F4FAF0] px-2.5 py-0.5 font-mono-tech text-[11px] text-[#334155]">
+                <span class="rounded-full border border-[#0F172A]/10 bg-[#F4FAF0] px-2.5 py-0.5 font-mono-tech text-[10px] text-[#334155] sm:text-[11px]">
                   ${item.tag}
                 </span>
               </div>
-              <div class="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#84CC16]/30 ${
-                isSelected ? "bg-[#ECFCCB] text-[#3F6212]" : "bg-[#F4FAF0] text-[#15803D]"
-              }">
-                ${item.icon}
+              <div class="mb-2 flex items-center gap-3 sm:block">
+                <div class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#84CC16]/30 sm:mb-3 sm:h-10 sm:w-10 ${
+                  isSelected ? "bg-[#ECFCCB] text-[#3F6212]" : "bg-[#F4FAF0] text-[#15803D]"
+                }">
+                  ${item.icon}
+                </div>
+                <h3 class="text-base font-semibold text-[#0F172A] sm:mb-2 sm:text-lg">${item.title}</h3>
               </div>
-              <h3 class="mb-2 text-lg font-semibold text-[#0F172A]">${item.title}</h3>
-              <p class="text-sm leading-relaxed text-[#334155]">${item.description}</p>
+              <p class="line-clamp-3 text-xs leading-relaxed text-[#334155] sm:line-clamp-none sm:text-sm">${item.description}</p>
             </button>
           `;
         })
@@ -1067,68 +1069,68 @@
             data-stack-card="true"
             data-cursor-project="true"
             style="z-index: ${z}; transform: translate3d(0, ${ty}px, 0) scale(${scale}) rotate(${rot}deg); opacity: ${opacity}; ${isFront ? "touch-action: pan-y;" : ""}"
-            class="${isFront ? `relative cursor-grab active:cursor-grabbing ${dealClass}` : "absolute inset-0 cursor-pointer"} overflow-hidden rounded-3xl border border-[#0F172A]/12 bg-white shadow-xl transition-all duration-300"
+            class="${isFront ? `relative cursor-grab active:cursor-grabbing ${dealClass}` : "absolute inset-0 hidden cursor-pointer sm:block"} overflow-hidden rounded-2xl border border-[#0F172A]/12 bg-white shadow-md transition-all duration-300 sm:rounded-3xl sm:shadow-xl"
           >
             <div class="grid grid-cols-1 lg:grid-cols-12">
-              <div class="relative min-h-[220px] overflow-hidden border-b border-[#0F172A]/[0.08] lg:col-span-6 lg:min-h-[380px] lg:border-r lg:border-b-0">
+              <div class="relative min-h-[164px] overflow-hidden border-b border-[#0F172A]/[0.08] sm:min-h-[220px] lg:col-span-6 lg:min-h-[380px] lg:border-r lg:border-b-0">
                 ${window.createProjectArtwork(cardProj)}
-                <div class="absolute top-4 left-4 flex flex-wrap gap-2">
-                  <span class="rounded-full border border-[#0F172A]/10 bg-white/90 px-3 py-1 font-mono-tech text-xs font-medium text-[#334155] backdrop-blur-md">
+                <div class="absolute top-3 right-3 left-3 flex flex-wrap items-center justify-between gap-1.5 sm:top-4 sm:right-4 sm:left-4">
+                  <span class="rounded-full border border-[#0F172A]/10 bg-white/90 px-2.5 py-0.5 font-mono-tech text-[10px] font-medium text-[#334155] backdrop-blur-md sm:px-3 sm:py-1 sm:text-xs">
                     ${cardProj.category}
                   </span>
-                  <span class="rounded-full border border-[#65A30D]/40 bg-[#ECFCCB]/95 px-3 py-1 font-mono-tech text-xs font-semibold text-[#3F6212] backdrop-blur-md">
+                  <span class="rounded-full border border-[#65A30D]/40 bg-[#ECFCCB]/95 px-2.5 py-0.5 font-mono-tech text-[10px] font-semibold text-[#3F6212] backdrop-blur-md sm:px-3 sm:py-1 sm:text-xs">
                     ${cardProj.status}
                   </span>
                 </div>
-                <div class="absolute bottom-4 left-4 rounded-full border border-[#0F172A]/10 bg-white/85 px-3 py-1 font-mono-tech text-xs font-semibold text-[#15803D] backdrop-blur-md">
+                <div class="absolute bottom-3 left-3 rounded-full border border-[#0F172A]/10 bg-white/85 px-2.5 py-0.5 font-mono-tech text-[10px] font-semibold text-[#15803D] backdrop-blur-md sm:bottom-4 sm:left-4 sm:px-3 sm:py-1 sm:text-xs">
                   ${cardProj.index} / 0${DATA.projects.length}
                 </div>
               </div>
 
-              <div class="flex flex-col justify-between bg-white p-5 sm:p-8 lg:col-span-6">
+              <div class="flex flex-col justify-between bg-white p-4 sm:p-8 lg:col-span-6">
                 <div>
-                  <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
-                    <span class="font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-[#15803D]">
+                  <div class="mb-3 flex flex-wrap items-center justify-between gap-2 sm:mb-4">
+                    <span class="font-mono-tech text-[10px] font-semibold uppercase tracking-wider text-[#15803D] sm:text-[11px]">
                       Drag Card to Swap ↔
                     </span>
                     <div class="inline-flex rounded-full border border-[#0F172A]/10 bg-[#F4FAF0] p-1" role="tablist" aria-label="Project details tabs">
-                      <button type="button" data-stage-tab="summary" role="tab" aria-selected="${stageTab === "summary"}" class="rounded-full px-2.5 py-1 font-mono-tech text-[11px] transition-colors sm:px-3 ${stageTab === "summary" ? "bg-white font-semibold text-[#15803D] shadow-sm" : "text-[#475569] hover:text-[#0F172A]"}">
+                      <button type="button" data-stage-tab="summary" role="tab" aria-selected="${stageTab === "summary"}" class="rounded-full px-2.5 py-1 font-mono-tech text-[10px] transition-colors sm:px-3 sm:text-[11px] ${stageTab === "summary" ? "bg-white font-semibold text-[#15803D] shadow-sm" : "text-[#475569] hover:text-[#0F172A]"}">
                         Overview
                       </button>
-                      <button type="button" data-stage-tab="problem" role="tab" aria-selected="${stageTab === "problem"}" class="rounded-full px-2.5 py-1 font-mono-tech text-[11px] transition-colors sm:px-3 ${stageTab === "problem" ? "bg-white font-semibold text-[#15803D] shadow-sm" : "text-[#475569] hover:text-[#0F172A]"}">
+                      <button type="button" data-stage-tab="problem" role="tab" aria-selected="${stageTab === "problem"}" class="rounded-full px-2.5 py-1 font-mono-tech text-[10px] transition-colors sm:px-3 sm:text-[11px] ${stageTab === "problem" ? "bg-white font-semibold text-[#15803D] shadow-sm" : "text-[#475569] hover:text-[#0F172A]"}">
                         Problem
                       </button>
-                      <button type="button" data-stage-tab="solution" role="tab" aria-selected="${stageTab === "solution"}" class="rounded-full px-2.5 py-1 font-mono-tech text-[11px] transition-colors sm:px-3 ${stageTab === "solution" ? "bg-white font-semibold text-[#15803D] shadow-sm" : "text-[#475569] hover:text-[#0F172A]"}">
+                      <button type="button" data-stage-tab="solution" role="tab" aria-selected="${stageTab === "solution"}" class="rounded-full px-2.5 py-1 font-mono-tech text-[10px] transition-colors sm:px-3 sm:text-[11px] ${stageTab === "solution" ? "bg-white font-semibold text-[#15803D] shadow-sm" : "text-[#475569] hover:text-[#0F172A]"}">
                         Concept
                       </button>
                     </div>
                   </div>
 
-                  <h3 class="font-display mb-3 text-2xl font-extrabold tracking-tight text-[#0F172A] sm:text-4xl">
+                  <h3 class="font-display mb-2 text-2xl font-extrabold tracking-tight text-[#0F172A] sm:mb-3 sm:text-4xl">
                     ${cardProj.name}
                   </h3>
 
-                  <div class="mb-5 min-h-[84px]">
+                  <div class="mb-4 min-h-0 sm:mb-5 sm:min-h-[84px]">
                     ${tabContent}
                   </div>
 
-                  <div class="mb-5 flex flex-wrap gap-2">
+                  <div class="mb-4 flex flex-wrap gap-1.5 sm:mb-5 sm:gap-2">
                     ${cardProj.techStack
                       .map(
                         (t) =>
-                          `<span class="rounded-full border border-[#0F172A]/10 bg-[#F4FAF0] px-3 py-1 font-mono-tech text-[11px] text-[#334155]">${t}</span>`
+                          `<span class="rounded-full border border-[#0F172A]/10 bg-[#F4FAF0] px-2.5 py-0.5 font-mono-tech text-[10px] text-[#334155] sm:px-3 sm:py-1 sm:text-[11px]">${t}</span>`
                       )
                       .join("")}
                   </div>
                 </div>
 
-                <div class="flex flex-wrap items-center justify-between gap-3 border-t border-[#0F172A]/[0.08] pt-4">
-                  <div class="flex items-center gap-2">
+                <div class="flex flex-wrap items-center justify-between gap-2.5 border-t border-[#0F172A]/[0.08] pt-3.5 sm:gap-3 sm:pt-4">
+                  <div class="flex items-center gap-1.5 sm:gap-2">
                     <button
                       type="button"
                       id="stage-prev-btn"
                       aria-label="Swap to previous project card"
-                      class="rounded-full border border-[#0F172A]/15 bg-[#F4FAF0] px-3.5 py-2 font-mono-tech text-xs font-medium text-[#0F172A] transition-colors hover:border-[#65A30D]/50"
+                      class="rounded-full border border-[#0F172A]/15 bg-[#F4FAF0] px-3 py-1.5 font-mono-tech text-xs font-medium text-[#0F172A] transition-colors hover:border-[#65A30D]/50 sm:px-3.5 sm:py-2"
                     >
                       ← Swap
                     </button>
@@ -1136,7 +1138,7 @@
                       type="button"
                       id="stage-next-btn"
                       aria-label="Swap to next project card"
-                      class="rounded-full border border-[#0F172A]/15 bg-[#F4FAF0] px-3.5 py-2 font-mono-tech text-xs font-medium text-[#0F172A] transition-colors hover:border-[#65A30D]/50"
+                      class="rounded-full border border-[#0F172A]/15 bg-[#F4FAF0] px-3 py-1.5 font-mono-tech text-xs font-medium text-[#0F172A] transition-colors hover:border-[#65A30D]/50 sm:px-3.5 sm:py-2"
                     >
                       Swap →
                     </button>
@@ -1144,7 +1146,7 @@
                   <button
                     type="button"
                     data-open-project="${cardProj.id}"
-                    class="gradient-btn inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-semibold text-white"
+                    class="gradient-btn inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold text-white sm:gap-2 sm:px-5 sm:py-2.5"
                   >
                     Open Brief
                     <span aria-hidden="true">→</span>
@@ -1168,10 +1170,10 @@
               type="button"
               data-dock-project="${item.id}"
               aria-pressed="${isCurrent}"
-              class="glass-panel group flex flex-col justify-between rounded-2xl p-3 text-left transition-all ${
+              class="glass-panel group flex min-w-[164px] shrink-0 snap-start flex-col justify-between rounded-2xl p-3 text-left transition-all sm:min-w-0 ${
                 isCurrent
-                  ? "border-[#65A30D] bg-[#ECFCCB]/75 shadow-md -translate-y-0.5"
-                  : "bg-white/80 hover:border-[#65A30D]/45 hover:bg-[#F4FAF0]"
+                  ? "border-[#65A30D] bg-[#ECFCCB]/75 shadow-sm -translate-y-0.5"
+                  : "bg-white/85 hover:border-[#65A30D]/45 hover:bg-[#F4FAF0]"
               }"
             >
               <div class="mb-2 flex items-center justify-between">
@@ -1580,7 +1582,7 @@
     container.innerHTML = DATA.journal
       .map(
         (entry, idx) => `
-        <article class="group border-b border-[#0F172A]/[0.08] py-5 first:border-t">
+        <article class="group border-b border-[#0F172A]/[0.08] py-3.5 first:border-t sm:py-5">
           <button
             type="button"
             data-journal-toggle="${idx}"
@@ -1639,7 +1641,7 @@
     container.innerHTML = DATA.journey
       .map(
         (item) => `
-        <div class="relative pl-8 pb-10 last:pb-0">
+        <div class="relative pl-6 pb-6 last:pb-0 sm:pl-8 sm:pb-10">
           <span class="absolute top-1.5 left-[-5px] h-2.5 w-2.5 rounded-full border-2 border-[#65A30D] bg-white shadow-[0_0_12px_rgba(132,204,22,0.75)]"></span>
           <span class="font-mono-tech mb-1.5 block text-[11px] uppercase tracking-wider text-[#15803D]">
             ${item.phase}
@@ -1865,7 +1867,7 @@
           }
         });
       },
-      { threshold: 0.1 }
+      { threshold: 0.02, rootMargin: "0px 0px -10px 0px" }
     );
     elements.forEach((el) => observer.observe(el));
   };
