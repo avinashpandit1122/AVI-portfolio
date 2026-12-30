@@ -420,7 +420,8 @@ body {
     animation: none;
   }
 
-  .console-card-inner {
+  .console-card-inner,
+  .dossier-flip-card {
     transition: none;
   }
 
@@ -428,6 +429,48 @@ body {
   #custom-cursor-ring {
     display: none !important;
   }
+}
+
+/* 3D Flip Animation for Upper-Right Dossier Plane */
+.dossier-flip-scene {
+  perspective: 1200px;
+}
+
+.dossier-flip-card {
+  transform-style: preserve-3d;
+  transition: transform 0.68s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.dossier-flip-card.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.dossier-flip-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.dossier-flip-face-front {
+  transform: rotateY(0deg);
+  opacity: 1;
+  transition: opacity 0s linear 0.3s;
+}
+
+.dossier-flip-card.is-flipped .dossier-flip-face-front {
+  opacity: 0;
+  transition: opacity 0s linear 0.3s;
+}
+
+.dossier-flip-face-back {
+  transform: rotateY(180deg);
+  opacity: 0;
+  transition: opacity 0s linear 0.3s;
+}
+
+.dossier-flip-card.is-flipped .dossier-flip-face-back {
+  opacity: 1;
+  transition: opacity 0s linear 0.3s;
 }
 
 @media (pointer: coarse), (max-width: 1023px) {

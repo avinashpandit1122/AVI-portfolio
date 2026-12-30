@@ -283,6 +283,306 @@
   };
 
   /* --------------------------------------------------
+   * 3b-2. Upper-Right Dossier Plane -> Official AP Logo Streamline Flow
+   * -------------------------------------------------- */
+  const initHeroDossierLogoFlow = () => {
+    const card = document.getElementById("hero-dossier-card");
+    const frontView = document.getElementById("dossier-front-view");
+    const logoView = document.getElementById("dossier-logo-view");
+    const closeBtn = document.getElementById("dossier-logo-close");
+    const canvas = document.getElementById("ap-logo-particle-canvas");
+    if (!card || !frontView || !logoView || !canvas) return;
+
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    const SIZE = 210;
+    const PADDING = 12;
+    const LOGO_W = SIZE - PADDING * 2;
+    const LOGO_H = SIZE - PADDING * 2;
+
+    const maskCanvas = document.createElement("canvas");
+    maskCanvas.width = SIZE;
+    maskCanvas.height = SIZE;
+    const maskCtx = maskCanvas.getContext("2d", { willReadFrequently: true });
+
+    const streamCanvas = document.createElement("canvas");
+    streamCanvas.width = SIZE;
+    streamCanvas.height = SIZE;
+    const streamCtx = streamCanvas.getContext("2d");
+
+    let maskData = null;
+    let validPoints = [];
+    let logoLoaded = false;
+    let isActive = false;
+    let rafId = null;
+    let time = 0;
+    const pointer = { x: -999, y: -999, active: false };
+
+    const logoImg = new Image();
+    logoImg.src = "./logos/ap-icon-transparent.png";
+
+    const setupCanvasResolution = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = SIZE * dpr;
+      canvas.height = SIZE * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+
+    const isInsideLogo = (x, y) => {
+      if (!maskData) return false;
+      const ix = Math.round(x);
+      const iy = Math.round(y);
+      if (ix < 0 || ix >= SIZE || iy < 0 || iy >= SIZE) return false;
+      const alpha = maskData[(iy * SIZE + ix) * 4 + 3];
+      return alpha > 45;
+    };
+
+    const getRegionColor = (x, y) => {
+      if (!maskData) return "#00A389";
+      const ix = Math.max(0, Math.min(SIZE - 1, Math.round(x)));
+      const iy = Math.max(0, Math.min(SIZE - 1, Math.round(y)));
+      const idx = (iy * SIZE + ix) * 4;
+      const r = maskData[idx];
+      const g = maskData[idx + 1];
+      // Navy 'A' side has low green vs Teal 'P' side
+      if (g > r + 40) {
+        return Math.random() > 0.28 ? "#00E5B8" : "#84CC16";
+      }
+      return Math.random() > 0.35 ? "#60A5FA" : "#38BDF8";
+    };
+
+    const particles = [];
+    const PARTICLE_COUNT = 165;
+
+    const spawnParticle = (p) => {
+      if (validPoints.length === 0) return;
+      const pt = validPoints[Math.floor(Math.random() * validPoints.length)];
+      p.x = pt.x;
+      p.y = pt.y;
+      p.trail = [{ x: pt.x, y: pt.y }];
+      p.speed = 0.75 + Math.random() * 0.95;
+      p.life = 0;
+      p.maxLife = 42 + Math.floor(Math.random() * 58);
+      p.width = 1.1 + Math.random() * 1.4;
+      p.color = getRegionColor(pt.x, pt.y);
+    };
+
+    const initParticles = () => {
+      particles.length = 0;
+      for (let i = 0; i < PARTICLE_COUNT; i += 1) {
+        const p = { x: 0, y: 0, trail: [], speed: 1, life: 0, maxLife: 60, width: 1.5, color: "#00E5B8" };
+        spawnParticle(p);
+        p.life = Math.floor(Math.random() * p.maxLife);
+        particles.push(p);
+      }
+    };
+
+    const getStreamVelocity = (x, y, t) => {
+      const nx = x / SIZE;
+      const ny = y / SIZE;
+      const wave = Math.sin(nx * 10 + ny * 8 - t * 2.1) * 0.22;
+
+      let vx = 0;
+      let vy = 0;
+
+      if (nx < 0.47) {
+        // Left 'A' diagonal leg & crossbar: upward-right streamline
+        vx = 0.52 + wave * 0.5;
+        vy = -0.84 + Math.cos(nx * 9 + t * 1.8) * 0.16;
+      } else {
+        // Right 'P' stem & upper bowl: upward along stem, curving clockwise around bowl
+        const cx = 0.62;
+        const cy = 0.41;
+        const dx = nx - cx;
+        const dy = ny - cy;
+        if (ny < 0.58 && nx > 0.52) {
+          // Tangential clockwise streamline around P loop
+          vx = -dy * 1.65 + 0.22;
+          vy = dx * 1.65 - 0.18;
+        } else {
+          vx = 0.08 + wave * 0.45;
+          vy = -0.96;
+        }
+      }
+
+      if (pointer.active) {
+        const pdx = x - pointer.x;
+        const pdy = y - pointer.y;
+        const dist = Math.hypot(pdx, pdy);
+        if (dist > 4 && dist < 64) {
+          const force = (1 - dist / 64) * 1.1;
+          vx += (-pdy / dist) * force;
+          vy += (pdx / dist) * force;
+        }
+      }
+
+      const mag = Math.hypot(vx, vy) || 1;
+      return { vx: vx / mag, vy: vy / mag };
+    };
+
+    const drawFrame = () => {
+      ctx.clearRect(0, 0, SIZE, SIZE);
+      if (!logoLoaded) return;
+
+      // 1. Crisp official AP logo base
+      ctx.save();
+      ctx.globalAlpha = 0.92;
+      ctx.drawImage(logoImg, PADDING, PADDING, LOGO_W, LOGO_H);
+      ctx.restore();
+
+      // 2. Render streamline trails & particles on offscreen buffer
+      if (streamCtx) {
+        streamCtx.clearRect(0, 0, SIZE, SIZE);
+        streamCtx.save();
+        streamCtx.lineCap = "round";
+
+        particles.forEach((p) => {
+          if (!isReducedMotion()) {
+            const vel = getStreamVelocity(p.x, p.y, time);
+            p.x += vel.vx * p.speed;
+            p.y += vel.vy * p.speed;
+            p.life += 1;
+            p.trail.push({ x: p.x, y: p.y });
+            if (p.trail.length > 11) p.trail.shift();
+
+            if (p.life >= p.maxLife || !isInsideLogo(p.x, p.y)) {
+              spawnParticle(p);
+            }
+          }
+
+          if (p.trail.length > 1) {
+            const lifeRatio = Math.sin((p.life / p.maxLife) * Math.PI);
+            const alpha = Math.max(0.15, Math.min(0.95, lifeRatio));
+
+            streamCtx.beginPath();
+            streamCtx.moveTo(p.trail[0].x, p.trail[0].y);
+            for (let i = 1; i < p.trail.length; i += 1) {
+              streamCtx.lineTo(p.trail[i].x, p.trail[i].y);
+            }
+            streamCtx.strokeStyle = p.color;
+            streamCtx.globalAlpha = alpha * 0.72;
+            streamCtx.lineWidth = p.width;
+            streamCtx.stroke();
+
+            // Glowing particle head
+            streamCtx.beginPath();
+            streamCtx.arc(p.x, p.y, p.width * 0.95, 0, Math.PI * 2);
+            streamCtx.fillStyle = "#FFFFFF";
+            streamCtx.globalAlpha = alpha * 0.95;
+            streamCtx.fill();
+          }
+        });
+
+        // Strictly clip streamlines to the official AP logo silhouette
+        streamCtx.globalCompositeOperation = "destination-in";
+        streamCtx.globalAlpha = 1;
+        streamCtx.drawImage(logoImg, PADDING, PADDING, LOGO_W, LOGO_H);
+        streamCtx.restore();
+
+        ctx.drawImage(streamCanvas, 0, 0, SIZE, SIZE);
+      }
+
+      // 3. Subtle pulse at the central medical-cross circuit node
+      const nodeX = PADDING + LOGO_W * 0.502;
+      const nodeY = PADDING + LOGO_H * 0.548;
+      const pulse = 0.5 + 0.5 * Math.sin(time * 3.2);
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(nodeX, nodeY, 4 + pulse * 4, 0, Math.PI * 2);
+      ctx.strokeStyle = `rgba(0, 163, 137, ${(0.45 - pulse * 0.35).toFixed(2)})`;
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
+      ctx.restore();
+    };
+
+    const loop = () => {
+      if (!isActive) return;
+      time += 0.024;
+      drawFrame();
+      if (!isReducedMotion()) {
+        rafId = requestAnimationFrame(loop);
+      }
+    };
+
+    logoImg.onload = () => {
+      logoLoaded = true;
+      setupCanvasResolution();
+      if (maskCtx) {
+        maskCtx.clearRect(0, 0, SIZE, SIZE);
+        maskCtx.drawImage(logoImg, PADDING, PADDING, LOGO_W, LOGO_H);
+        const imgData = maskCtx.getImageData(0, 0, SIZE, SIZE);
+        maskData = imgData.data;
+        validPoints = [];
+        for (let y = 0; y < SIZE; y += 2) {
+          for (let x = 0; x < SIZE; x += 2) {
+            if (maskData[(y * SIZE + x) * 4 + 3] > 100) {
+              validPoints.push({ x, y });
+            }
+          }
+        }
+        initParticles();
+      }
+      if (isActive) drawFrame();
+    };
+
+    const setLogoMode = (open) => {
+      isActive = open;
+      card.setAttribute("aria-expanded", String(open));
+      card.classList.toggle("is-flipped", open);
+      frontView.setAttribute("aria-hidden", String(open));
+      logoView.setAttribute("aria-hidden", String(!open));
+
+      if (open) {
+        frontView.classList.add("pointer-events-none");
+        logoView.classList.remove("pointer-events-none");
+        logoView.classList.add("pointer-events-auto");
+        if (rafId) cancelAnimationFrame(rafId);
+        loop();
+      } else {
+        if (rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+        frontView.classList.remove("pointer-events-none");
+        logoView.classList.add("pointer-events-none");
+        logoView.classList.remove("pointer-events-auto");
+      }
+    };
+
+    card.addEventListener("click", (e) => {
+      if (e.target instanceof Element && e.target.closest("a")) return;
+      e.stopPropagation();
+      if (e.target instanceof Element && e.target.closest("#dossier-logo-close")) {
+        setLogoMode(false);
+        return;
+      }
+      setLogoMode(!isActive);
+    });
+
+    card.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        if (e.target instanceof Element && e.target.closest("a")) return;
+        e.preventDefault();
+        setLogoMode(!isActive);
+      } else if (e.key === "Escape" && isActive) {
+        setLogoMode(false);
+      }
+    });
+
+    canvas.addEventListener("pointermove", (e) => {
+      const rect = canvas.getBoundingClientRect();
+      pointer.x = ((e.clientX - rect.left) / rect.width) * SIZE;
+      pointer.y = ((e.clientY - rect.top) / rect.height) * SIZE;
+      pointer.active = true;
+    });
+
+    canvas.addEventListener("pointerleave", () => {
+      pointer.active = false;
+    });
+  };
+
+  /* --------------------------------------------------
    * 3c. Interactive Human Skeleton Portfolio Atlas
    * -------------------------------------------------- */
   const initSkeletonAtlas = () => {
@@ -2356,6 +2656,7 @@
     initCustomCursor();
     initNeuralCanvas();
     initHeroInteractions();
+    initHeroDossierLogoFlow();
     initSkeletonAtlas();
     initAboutInteractions();
     initNavigation();

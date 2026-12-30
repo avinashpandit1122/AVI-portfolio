@@ -68,7 +68,7 @@
 
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="./tailwind.css" />
+    <link rel="stylesheet" href="./tailwind.css?v=2" />
   </head>
   <body class="bg-white text-[#0F172A] selection:bg-[#84CC16]/30 selection:text-[#0F172A]">
     <!-- Top Scroll Progress Bar -->
@@ -187,7 +187,7 @@
       <!-- SECTION 1: HERO -->
       <section
         id="home"
-        class="relative flex items-center overflow-hidden bg-white pt-16 pb-6 sm:pt-28 sm:pb-20 lg:min-h-[100svh]"
+        class="relative flex items-start overflow-hidden bg-white pt-24 pb-10 sm:pt-28 sm:pb-20 lg:min-h-[100svh] lg:pt-28"
       >
         <div class="bg-arch-grid pointer-events-none absolute inset-0 opacity-75" aria-hidden="true"></div>
         <div
@@ -198,10 +198,10 @@
         ></div>
         <canvas id="neural-canvas" class="pointer-events-none absolute inset-0 h-full w-full" aria-hidden="true"></canvas>
 
-        <div class="relative z-10 mx-auto w-full max-w-6xl px-4 sm:px-8">
-          <div class="grid grid-cols-1 items-center gap-4 lg:grid-cols-12 lg:gap-12">
+        <div class="relative z-10 mx-auto w-full max-w-[1320px] px-4 sm:px-8 lg:px-10">
+          <div class="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-10">
             <!-- Left Editorial Column -->
-            <div class="flex flex-col items-start text-left lg:col-span-7">
+            <div class="flex min-w-0 flex-col items-start text-left lg:col-span-7 lg:pt-8 lg:pr-6">
               <!-- Status Eyebrow -->
               <div class="mb-3.5 inline-flex max-w-full items-center gap-2 rounded-full border border-[#65A30D]/35 bg-white/90 px-3 py-1 shadow-sm backdrop-blur-md sm:mb-5 sm:px-3.5 sm:py-1.5">
                 <span class="relative flex h-2 w-2 shrink-0">
@@ -214,7 +214,7 @@
               </div>
 
               <!-- Main Headline -->
-              <h1 class="font-display mb-3.5 text-[clamp(1.9rem,5.4vw,4.5rem)] leading-[1.03] font-extrabold tracking-[-0.03em] text-[#0F172A] sm:mb-5">
+              <h1 class="font-display mb-3.5 max-w-full break-words text-[clamp(1.75rem,3.1vw,3.2rem)] leading-[1.08] font-extrabold tracking-[-0.03em] text-[#0F172A] sm:mb-5">
                 <span class="hero-word-mask"><span class="hero-word" style="animation-delay: 0.08s;">I</span></span>
                 <span class="hero-word-mask"><span class="hero-word" style="animation-delay: 0.14s;">Build</span></span>
                 <span class="hero-word-mask"><span class="hero-word" style="animation-delay: 0.2s;">Ideas</span></span>
@@ -305,102 +305,160 @@
               </div>
             </div>
 
-            <!-- Right Visual Column: Interactive Builder Dossier Card -->
-            <div class="lg:col-span-5">
-              <div class="glass-panel relative overflow-hidden rounded-2xl border border-[#0F172A]/10 bg-white/95 p-4 shadow-md sm:rounded-3xl sm:p-6 sm:shadow-xl">
+            <!-- Right Visual Column: Upper-Right Thin Free Plane Dossier Card -->
+            <div class="dossier-flip-scene lg:col-span-5 lg:flex lg:justify-end lg:self-start">
+              <div
+                id="hero-dossier-card"
+                role="button"
+                tabindex="0"
+                aria-expanded="false"
+                aria-label="Avinash Pandit dossier card — tap to flip and view official AP logo with streamline particle flow"
+                class="dossier-flip-card group relative w-full cursor-pointer lg:max-w-[330px]"
+              >
+                <!-- Front Face: Compact Dossier View -->
                 <div
-                  class="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-[#ECFCCB]/55 to-transparent"
-                  aria-hidden="true"
-                ></div>
-
-                <div class="relative z-10">
+                  id="dossier-front-view"
+                  class="dossier-flip-face dossier-flip-face-front relative z-10 overflow-hidden rounded-2xl border border-[#0F172A]/10 bg-white/95 p-3.5 shadow-[0_8px_30px_-12px_rgba(15,23,42,0.08)] transition-colors duration-300 group-hover:border-[#65A30D]/45 group-hover:shadow-md sm:rounded-[22px] sm:p-4"
+                >
+                  <div
+                    class="pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-[#ECFCCB]/50 to-transparent"
+                    aria-hidden="true"
+                  ></div>
+                  <div class="relative z-10">
                   <!-- Profile Header -->
-                  <div class="mb-3.5 flex items-center justify-between gap-2.5 border-b border-[#0F172A]/[0.08] pb-3 sm:mb-5 sm:pb-4">
-                    <div class="flex min-w-0 items-center gap-2.5 sm:gap-3">
+                  <div class="mb-3 flex items-center justify-between gap-2 border-b border-[#0F172A]/[0.08] pb-2.5">
+                    <div class="flex min-w-0 items-center gap-2.5">
                       <img
-                        src="./social/profile-avatar.png"
-                        alt="Avinash Pandit"
-                        class="h-10 w-10 shrink-0 rounded-xl border border-[#65A30D]/35 object-cover shadow-sm sm:h-12 sm:w-12 sm:rounded-2xl"
+                        src="./logos/ap-icon-transparent.png"
+                        alt="Avinash Pandit Official Mark"
+                        class="h-9 w-9 shrink-0 rounded-xl border border-[#65A30D]/30 bg-white object-contain p-1 shadow-xs"
                       />
                       <div class="min-w-0">
-                        <p class="font-display truncate text-sm font-extrabold text-[#0F172A] sm:text-base">Avinash Pandit</p>
-                        <p class="truncate font-mono-tech text-[10px] font-medium text-[#15803D] sm:text-[11px]">Healthcare × AI × Tech</p>
+                        <p class="font-display truncate text-sm font-extrabold text-[#0F172A]">Avinash Pandit</p>
+                        <p class="truncate font-mono-tech text-[10px] font-medium text-[#15803D]">Healthcare × AI × Tech</p>
                       </div>
                     </div>
-                    <span class="shrink-0 rounded-full border border-[#65A30D]/40 bg-[#ECFCCB] px-2.5 py-0.5 font-mono-tech text-[10px] font-semibold text-[#3F6212]">
+                    <span class="shrink-0 rounded-full border border-[#65A30D]/40 bg-[#ECFCCB] px-2 py-0.5 font-mono-tech text-[9px] font-semibold text-[#3F6212]">
                       ACTIVE
                     </span>
                   </div>
 
                   <!-- 3-Metric Proof Strip -->
-                  <div class="mb-3.5 grid grid-cols-3 gap-2 text-center sm:mb-5 sm:gap-2.5">
-                    <a href="#projects" class="rounded-xl border border-[#0F172A]/[0.08] bg-[#F4FAF0]/75 p-2 transition-colors hover:border-[#65A30D]/45 sm:rounded-2xl sm:p-3">
-                      <p class="font-display text-lg font-extrabold text-[#0F172A] sm:text-xl">7</p>
-                      <p class="font-mono-tech text-[10px] text-[#475569]">Concepts</p>
+                  <div class="mb-3 grid grid-cols-3 gap-1.5 text-center">
+                    <a href="#projects" class="rounded-xl border border-[#0F172A]/[0.08] bg-[#F4FAF0]/75 p-1.5 transition-colors hover:border-[#65A30D]/45">
+                      <p class="font-display text-base font-extrabold text-[#0F172A]">7</p>
+                      <p class="font-mono-tech text-[9px] text-[#475569]">Concepts</p>
                     </a>
-                    <a href="#expertise" class="rounded-xl border border-[#0F172A]/[0.08] bg-white p-2 transition-colors hover:border-[#65A30D]/45 sm:rounded-2xl sm:p-3">
-                      <p class="font-display text-lg font-extrabold text-[#15803D] sm:text-xl">4</p>
-                      <p class="font-mono-tech text-[10px] text-[#475569]">Domains</p>
+                    <a href="#expertise" class="rounded-xl border border-[#0F172A]/[0.08] bg-white p-1.5 transition-colors hover:border-[#65A30D]/45">
+                      <p class="font-display text-base font-extrabold text-[#15803D]">4</p>
+                      <p class="font-mono-tech text-[9px] text-[#475569]">Domains</p>
                     </a>
-                    <a href="#startups" class="rounded-xl border border-[#0F172A]/[0.08] bg-white p-2 transition-colors hover:border-[#65A30D]/45 sm:rounded-2xl sm:p-3">
-                      <p class="font-display text-lg font-extrabold text-[#4D7C0F] sm:text-xl">0→1</p>
-                      <p class="font-mono-tech text-[10px] text-[#475569]">Startups</p>
+                    <a href="#startups" class="rounded-xl border border-[#0F172A]/[0.08] bg-white p-1.5 transition-colors hover:border-[#65A30D]/45">
+                      <p class="font-display text-base font-extrabold text-[#4D7C0F]">0→1</p>
+                      <p class="font-mono-tech text-[9px] text-[#475569]">Startups</p>
                     </a>
                   </div>
 
-                  <!-- Featured Builds Quick Links (horizontal rail on mobile, stacked on sm+) -->
-                  <div class="mb-3.5 sm:mb-5">
-                    <p class="font-mono-tech mb-2 text-[10px] font-semibold uppercase tracking-wider text-[#475569]">
+                  <!-- Featured Builds Quick Links -->
+                  <div class="mb-3">
+                    <p class="font-mono-tech mb-1.5 text-[9px] font-semibold uppercase tracking-wider text-[#475569]">
                       Featured Focus
                     </p>
-                    <div class="no-scrollbar mobile-scroll-fade flex snap-x gap-2 overflow-x-auto pr-4 pb-0.5 sm:block sm:space-y-2 sm:overflow-visible sm:pr-0 sm:pb-0">
+                    <div class="no-scrollbar mobile-scroll-fade flex snap-x gap-1.5 overflow-x-auto pr-4 pb-0.5 sm:block sm:space-y-1.5 sm:overflow-visible sm:pr-0 sm:pb-0">
                       <a
                         href="./hospease-ai/"
-                        class="flex min-w-[185px] shrink-0 snap-start items-center justify-between rounded-xl border border-[#0F172A]/[0.08] bg-white px-3 py-2 transition-all hover:border-[#65A30D]/50 hover:bg-[#F4FAF0]/70 sm:min-w-0 sm:rounded-2xl sm:px-3.5 sm:py-2.5"
+                        class="flex min-w-[170px] shrink-0 snap-start items-center justify-between rounded-xl border border-[#0F172A]/[0.08] bg-white px-2.5 py-1.5 transition-all hover:border-[#65A30D]/50 hover:bg-[#F4FAF0]/70 sm:min-w-0"
                       >
                         <div>
-                          <p class="font-display text-xs font-bold text-[#0F172A] sm:text-sm">HospEase AI</p>
-                          <p class="font-mono-tech text-[10px] text-[#475569]">Healthcare × AI</p>
+                          <p class="font-display text-xs font-bold text-[#0F172A]">HospEase AI</p>
+                          <p class="font-mono-tech text-[9px] text-[#475569]">Healthcare × AI</p>
                         </div>
-                        <span class="font-mono-tech text-xs font-semibold text-[#15803D]">↗</span>
+                        <span class="font-mono-tech text-[11px] font-semibold text-[#15803D]">↗</span>
                       </a>
                       <a
                         href="./tap-and-learn/"
-                        class="flex min-w-[185px] shrink-0 snap-start items-center justify-between rounded-xl border border-[#0F172A]/[0.08] bg-white px-3 py-2 transition-all hover:border-[#65A30D]/50 hover:bg-[#F4FAF0]/70 sm:min-w-0 sm:rounded-2xl sm:px-3.5 sm:py-2.5"
+                        class="flex min-w-[170px] shrink-0 snap-start items-center justify-between rounded-xl border border-[#0F172A]/[0.08] bg-white px-2.5 py-1.5 transition-all hover:border-[#65A30D]/50 hover:bg-[#F4FAF0]/70 sm:min-w-0"
                       >
                         <div>
-                          <p class="font-display text-xs font-bold text-[#0F172A] sm:text-sm">Tap &amp; Learn</p>
-                          <p class="font-mono-tech text-[10px] text-[#475569]">Offline EdTech</p>
+                          <p class="font-display text-xs font-bold text-[#0F172A]">Tap &amp; Learn</p>
+                          <p class="font-mono-tech text-[9px] text-[#475569]">Offline EdTech</p>
                         </div>
-                        <span class="font-mono-tech text-xs font-semibold text-[#15803D]">↗</span>
+                        <span class="font-mono-tech text-[11px] font-semibold text-[#15803D]">↗</span>
                       </a>
                       <a
                         href="./spryzen-technologies/"
-                        class="flex min-w-[195px] shrink-0 snap-start items-center justify-between rounded-xl border border-[#0F172A]/[0.08] bg-white px-3 py-2 transition-all hover:border-[#65A30D]/50 hover:bg-[#F4FAF0]/70 sm:min-w-0 sm:rounded-2xl sm:px-3.5 sm:py-2.5"
+                        class="flex min-w-[175px] shrink-0 snap-start items-center justify-between rounded-xl border border-[#0F172A]/[0.08] bg-white px-2.5 py-1.5 transition-all hover:border-[#65A30D]/50 hover:bg-[#F4FAF0]/70 sm:min-w-0"
                       >
                         <div>
-                          <p class="font-display text-xs font-bold text-[#0F172A] sm:text-sm">Spryzen Tech</p>
-                          <p class="font-mono-tech text-[10px] text-[#475569]">Startup Systems</p>
+                          <p class="font-display text-xs font-bold text-[#0F172A]">Spryzen Tech</p>
+                          <p class="font-mono-tech text-[9px] text-[#475569]">Startup Systems</p>
                         </div>
-                        <span class="font-mono-tech text-xs font-semibold text-[#15803D]">↗</span>
+                        <span class="font-mono-tech text-[11px] font-semibold text-[#15803D]">↗</span>
                       </a>
                     </div>
                   </div>
 
                   <!-- Dossier Footer Actions -->
-                  <div class="flex flex-wrap items-center justify-between gap-2 border-t border-[#0F172A]/[0.08] pt-3">
+                  <div class="flex flex-wrap items-center justify-between gap-2 border-t border-[#0F172A]/[0.08] pt-2.5">
                     <a
                       href="#anatomy"
-                      class="font-mono-tech text-[11px] font-semibold text-[#15803D] hover:underline sm:text-xs"
+                      class="font-mono-tech text-[10px] font-semibold text-[#15803D] hover:underline"
                     >
                       Explore Anatomy ↓
                     </a>
-                    <a
-                      href="./quest/"
-                      class="rounded-full border border-[#0F172A]/12 bg-[#F4FAF0] px-3 py-1 font-mono-tech text-[11px] font-semibold text-[#0F172A] transition-colors hover:border-[#65A30D]/50 hover:bg-[#ECFCCB]"
+                    <div class="flex items-center gap-1.5">
+                      <span class="font-mono-tech text-[9px] font-medium text-[#64748B] transition-colors group-hover:text-[#15803D]">
+                        Tap to flip ✦
+                      </span>
+                      <a
+                        href="./quest/"
+                        class="rounded-full border border-[#0F172A]/12 bg-[#F4FAF0] px-2.5 py-0.5 font-mono-tech text-[10px] font-semibold text-[#0F172A] transition-colors hover:border-[#65A30D]/50 hover:bg-[#ECFCCB]"
+                      >
+                        Quest ↗
+                      </a>
+                    </div>
+                  </div>
+                  </div>
+                </div>
+
+                <!-- Back Face: Official AP Logo with Streamline Particle Flow -->
+                <div
+                  id="dossier-logo-view"
+                  aria-hidden="true"
+                  class="dossier-flip-face dossier-flip-face-back pointer-events-none absolute inset-0 z-20 flex flex-col justify-between overflow-hidden rounded-2xl border border-[#0F172A]/10 bg-white/95 p-3.5 shadow-[0_8px_30px_-12px_rgba(15,23,42,0.10)] sm:rounded-[22px] sm:p-4"
+                >
+                  <div class="flex items-center justify-between border-b border-[#0F172A]/[0.08] pb-2">
+                    <div class="flex items-center gap-1.5">
+                      <span class="h-1.5 w-1.5 rounded-full bg-[#00A389]"></span>
+                      <span class="font-mono-tech text-[10px] font-semibold uppercase tracking-wider text-[#0F172A]">
+                        Official Mark
+                      </span>
+                    </div>
+                    <button
+                      type="button"
+                      id="dossier-logo-close"
+                      aria-label="Return to dossier view"
+                      class="rounded-full border border-[#0F172A]/12 bg-[#F4FAF0] px-2.5 py-0.5 font-mono-tech text-[10px] font-semibold text-[#15803D] transition-colors hover:bg-[#ECFCCB]"
                     >
-                      Quest Board ↗
-                    </a>
+                      Dossier ↺
+                    </button>
+                  </div>
+
+                  <div class="relative my-1 flex flex-1 items-center justify-center">
+                    <canvas
+                      id="ap-logo-particle-canvas"
+                      class="h-[210px] w-[210px] touch-none select-none"
+                      aria-label="Official AP logo with moving streamline particle flow"
+                    ></canvas>
+                  </div>
+
+                  <div class="flex items-center justify-between border-t border-[#0F172A]/[0.08] pt-2">
+                    <span class="font-mono-tech text-[9px] font-medium text-[#475569]">
+                      AP · Streamline Flow
+                    </span>
+                    <span class="font-mono-tech text-[9px] text-[#15803D]">
+                      Tap to return
+                    </span>
                   </div>
                 </div>
               </div>
@@ -1681,6 +1739,6 @@
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
     <script src="./js/data.js"></script>
-    <script src="./js/app.js"></script>
+    <script src="./js/app.js?v=2"></script>
   </body>
 </html>
