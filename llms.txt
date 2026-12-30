@@ -1,0 +1,29 @@
+# Avinash Pandit — Portfolio & Product Concepts
+
+> Avinash Pandit is a B.Pharm student, healthcare-focused product builder, and AI/technology explorer working at the intersection of Healthcare, Artificial Intelligence, Product Development, and Human-Centered Media.
+
+- Canonical Portfolio: https://avinashpandit1122.github.io/AVI-portfolio/
+- LinkedIn: https://www.linkedin.com/in/avinash-pandit-healthcare-research-ai
+- GitHub: https://github.com/avinashpandit1122
+- Contact: avinashpandit944@gmail.com
+
+## Core Domains
+- Healthcare & Pharmaceutical Sciences (B.Pharm)
+- Digital Health & Emergency Care Coordination
+- Assistive Artificial Intelligence & Conversational Companions
+- Offline-First Mobile Applications & EdTech
+- 0-to-1 Product Development & Startup Systems
+
+## Featured Projects
+- [HospEase AI](https://avinashpandit1122.github.io/AVI-portfolio/hospease-ai/): Healthcare × AI concept for calmer, faster emergency triage and care coordination.
+- [Tap & Learn](https://avinashpandit1122.github.io/AVI-portfolio/tap-and-learn/): Offline-first mobile EdTech app built for zero-connectivity learning loops.
+- [Spryzen Technologies](https://avinashpandit1122.github.io/AVI-portfolio/spryzen-technologies/): Startup systems and technology product development initiatives.
+- [D.ARK](https://avinashpandit1122.github.io/AVI-portfolio/dark/): Assistive conversational AI companion designed to augment human judgment without noise.
+- [Only4U](https://avinashpandit1122.github.io/AVI-portfolio/only4u/): Human-centered digital storytelling and personalized media concept.
+- [Bubble Panda](https://avinashpandit1122.github.io/AVI-portfolio/bubble-panda/): Playful mobile game exploring pacing, feedback loops, and delight.
+- [REALM WARS](https://avinashpandit1122.github.io/AVI-portfolio/realm-wars/): Spatial/GPS and AR-inspired interactive game concept.
+
+## Blogs & Field Notes
+- From B.Pharm Labs to Digital Health Product Systems (Healthcare, Digital Health, Care UX)
+- Why Offline-First Design Still Wins in Emerging Tech (Product, Offline-First, EdTech)
+- Assistive AI: Augmenting Human Judgment Without Noise (AI & Tech, HospEase AI)

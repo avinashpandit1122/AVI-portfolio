@@ -201,67 +201,6 @@ body {
   animation: heroWordIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-/* Custom Desktop Cursor */
-#custom-cursor-dot,
-#custom-cursor-ring {
-  position: fixed;
-  top: 0;
-  left: 0;
-  pointer-events: none;
-  z-index: 9999;
-  opacity: 0;
-  transition: opacity 0.2s ease;
-}
-
-#custom-cursor-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 9999px;
-  background-color: #15803d;
-  transform: translate(-50%, -50%);
-}
-
-#custom-cursor-ring {
-  width: 34px;
-  height: 34px;
-  border-radius: 9999px;
-  border: 1.5px solid rgba(101, 163, 13, 0.55);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transform: translate(-50%, -50%);
-  transition: width 0.22s ease, height 0.22s ease, background-color 0.22s ease,
-    border-color 0.22s ease, opacity 0.2s ease;
-}
-
-#custom-cursor-ring.is-hover {
-  width: 50px;
-  height: 50px;
-  background-color: rgba(132, 204, 22, 0.14);
-  border-color: rgba(21, 128, 61, 0.85);
-}
-
-#custom-cursor-ring.is-project {
-  width: 66px;
-  height: 66px;
-  background-color: rgba(255, 255, 255, 0.9);
-  border-color: rgba(101, 163, 13, 0.75);
-  backdrop-filter: blur(8px);
-}
-
-#custom-cursor-label {
-  font-family: "JetBrains Mono", monospace;
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  color: #15803d;
-  display: none;
-}
-
-#custom-cursor-ring.is-project #custom-cursor-label {
-  display: block;
-}
-
 /* Deck Shuffle Animations (Projects Section) */
 @keyframes deckShuffleLeft {
   0% {
@@ -424,11 +363,6 @@ body {
   .dossier-flip-card {
     transition: none;
   }
-
-  #custom-cursor-dot,
-  #custom-cursor-ring {
-    display: none !important;
-  }
 }
 
 /* 3D Flip Animation for Upper-Right Dossier Plane */
@@ -471,11 +405,4 @@ body {
 .dossier-flip-card.is-flipped .dossier-flip-face-back {
   opacity: 1;
   transition: opacity 0s linear 0.3s;
-}
-
-@media (pointer: coarse), (max-width: 1023px) {
-  #custom-cursor-dot,
-  #custom-cursor-ring {
-    display: none !important;
-  }
 }

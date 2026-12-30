@@ -268,6 +268,45 @@ window.PORTFOLIO_DATA = {
     },
   ],
 
+  blogs: [
+    {
+      id: "bpharm-to-product-systems",
+      title: "From B.Pharm Labs to Digital Health Product Systems",
+      category: "Healthcare",
+      date: "2026-12-18",
+      readTime: "4 min read",
+      tags: ["B.Pharm", "Digital Health", "Care UX"],
+      excerpt:
+        "How pharmaceutical precision—dosage safety, clinical workflows, and patient empathy—translates into calmer digital health interfaces.",
+      content:
+        "Studying pharmaceutical sciences trains you to respect precision: every milligram, interaction, and contraindication carries real-world weight.\n\nWhen we design healthcare software, that same discipline matters. Patients and families rarely interact with health tools when they feel calm; they open them during moments of uncertainty, urgency, or fatigue.\n\n## Designing for High-Stress Moments\n\nInstead of crowding screens with clinical jargon, product systems should surface the next clear action first—whether that is triaging symptoms, locating a nearby facility, or tracking a medication schedule without cognitive overload.\n\nThat intersection of clinical rigor and calm human communication is where meaningful digital health products are built."
+    },
+    {
+      id: "offline-first-edtech-design",
+      title: "Why Offline-First Design Still Wins in Emerging Tech",
+      category: "Product",
+      date: "2026-12-10",
+      readTime: "5 min read",
+      tags: ["Offline-First", "EdTech", "Mobile"],
+      excerpt:
+        "Great software shouldn't assume fiber internet. Lessons from framing Tap & Learn for real-world classrooms and patchy connectivity.",
+      content:
+        "Most modern apps are tested on fast Wi-Fi and flagship phones. Yet the moment you step outside a major metro, connectivity drops, data plans are metered, and latency breaks fragile cloud-only flows.\n\n## Resilience as a Core Feature\n\nBuilding Tap & Learn forced a simple rule: every core learning loop must work with zero signal. Local caching, compact assets, and instant feedback aren't fallback states—they are the primary experience.\n\nWhen products respect real-world constraints from day one, they end up faster and more reliable for everyone."
+    },
+    {
+      id: "assistive-ai-human-judgment",
+      title: "Assistive AI: Augmenting Human Judgment Without Noise",
+      category: "AI & Tech",
+      date: "2026-12-02",
+      readTime: "4 min read",
+      tags: ["AI", "HospEase AI", "Human-Centered"],
+      excerpt:
+        "Exploring how AI companions and triage tools can reduce decision fatigue while keeping humans firmly in control.",
+      content:
+        "The best AI interfaces don't try to replace human agency—they clear away the friction that clouds good judgment.\n\nIn concepts like HospEase AI and D.ARK, the goal is never to overwhelm users with chatty walls of text. Instead, assistive systems should summarize context, highlight what needs attention right now, and explain their reasoning transparently.\n\n## Calm Intelligence\n\nAs models become faster and more capable, the real differentiator is restraint: knowing when to surface an insight and when to stay out of the way."
+    }
+  ],
+
   journey: [
     {
       phase: "Phase 01 · Foundation",
@@ -302,6 +341,10 @@ window.PORTFOLIO_DATA = {
  */
 let svgUidCounter = 0;
 window.createProjectArtwork = function createProjectArtwork(project) {
+  if (project && project.coverImage) {
+    const safeName = String(project.name || "Project cover").replace(/"/g, "&quot;");
+    return `<img src="${project.coverImage}" alt="${safeName}" class="h-full w-full object-cover" />`;
+  }
   svgUidCounter += 1;
   const uid = `${project.id}-${svgUidCounter}`;
   const gradId = `grad-${uid}`;
@@ -369,3 +412,42 @@ window.createProjectArtwork = function createProjectArtwork(project) {
     </svg>
   `;
 };
+
+/* Merge custom & edited projects & blogs added via /admin (persisted in localStorage) */
+(function mergeAdminLocalData() {
+  try {
+    const customProjectsRaw = localStorage.getItem("avi_portfolio_custom_projects");
+    if (customProjectsRaw) {
+      const customProjects = JSON.parse(customProjectsRaw);
+      if (Array.isArray(customProjects)) {
+        customProjects.forEach((proj) => {
+          if (!proj || !proj.id) return;
+          const idx = window.PORTFOLIO_DATA.projects.findIndex((p) => p.id === proj.id);
+          if (idx !== -1) {
+            window.PORTFOLIO_DATA.projects[idx] = proj;
+          } else {
+            window.PORTFOLIO_DATA.projects.push(proj);
+          }
+        });
+      }
+    }
+
+    const customBlogsRaw = localStorage.getItem("avi_portfolio_custom_blogs");
+    if (customBlogsRaw) {
+      const customBlogs = JSON.parse(customBlogsRaw);
+      if (Array.isArray(customBlogs)) {
+        customBlogs.forEach((blog) => {
+          if (!blog || !blog.id) return;
+          const idx = window.PORTFOLIO_DATA.blogs.findIndex((b) => b.id === blog.id);
+          if (idx !== -1) {
+            window.PORTFOLIO_DATA.blogs[idx] = blog;
+          } else {
+            window.PORTFOLIO_DATA.blogs.unshift(blog);
+          }
+        });
+      }
+    }
+  } catch (e) {
+    // Ignore storage parse errors
+  }
+})();

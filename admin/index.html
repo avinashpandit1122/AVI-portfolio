@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Studio — Avinash Pandit</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <meta
+      name="description"
+      content="Admin Studio for Avinash Pandit portfolio — add and manage projects and blog posts."
+    />
+    <link rel="icon" href="../favicons/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../favicons/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="../favicons/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="../favicons/apple-touch-icon.png" />
+    <meta name="theme-color" content="#03A493" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="../tailwind.css?v=2" />
+  </head>
+  <body class="relative min-h-screen overflow-x-hidden bg-white text-[#0F172A] selection:bg-[#84CC16]/30 selection:text-[#0F172A]">
+    <!-- Background Grid & Glow -->
+    <div class="bg-arch-grid pointer-events-none fixed inset-0 -z-20 opacity-60" aria-hidden="true"></div>
+    <div
+      class="pointer-events-none fixed inset-0 -z-10"
+      style="background: radial-gradient(circle at 15% 10%, rgba(132, 204, 22, 0.14) 0%, transparent 42%), radial-gradient(circle at 86% 18%, rgba(22, 163, 74, 0.1) 0%, transparent 45%);"
+      aria-hidden="true"
+    ></div>
+
+    <!-- Floating Pill Navigation -->
+    <header class="fixed top-3 right-0 left-0 z-50 flex justify-center px-3 sm:top-4 sm:px-4">
+      <nav
+        aria-label="Admin navigation"
+        class="glass-panel flex max-w-[calc(100vw-1.5rem)] flex-wrap items-center justify-center gap-x-3 gap-y-1.5 rounded-2xl bg-white/90 px-4 py-2 shadow-sm sm:max-w-none sm:gap-5 sm:rounded-full sm:px-5 sm:py-2.5"
+      >
+        <a href="../#home" class="inline-flex shrink-0 items-center" aria-label="Avinash Pandit — Home">
+          <img
+            src="../logos/ap-logo-navbar-1x.png"
+            srcset="../logos/ap-logo-navbar-1x.png 1x, ../logos/ap-logo-navbar-2x.png 2x"
+            alt="Avinash Pandit"
+            class="h-6 w-auto object-contain"
+          />
+        </a>
+        <span class="h-4 w-[1px] shrink-0 bg-[#0F172A]/15" aria-hidden="true"></span>
+        <a href="../#home" class="font-mono-tech text-xs text-[#475569] transition-colors hover:text-[#0F172A]">
+          Portfolio
+        </a>
+        <a href="../#projects" class="font-mono-tech text-xs text-[#475569] transition-colors hover:text-[#0F172A]">
+          Projects
+        </a>
+        <a href="../#blogs" class="font-mono-tech text-xs text-[#475569] transition-colors hover:text-[#0F172A]">
+          Blogs
+        </a>
+        <a href="../quest/" class="font-mono-tech text-xs text-[#475569] transition-colors hover:text-[#0F172A]">
+          Quest Board
+        </a>
+      </nav>
+    </header>
+
+    <main class="mx-auto max-w-6xl px-4 pt-24 pb-20 sm:px-8 sm:pt-28">
+      <!-- Studio Header -->
+      <div class="mb-8 flex flex-col gap-5 sm:mb-10 lg:flex-row lg:items-end lg:justify-between">
+        <div>
+          <div class="mb-3 inline-flex items-center gap-2 rounded-full border border-[#65A30D]/40 bg-[#ECFCCB] px-3 py-1">
+            <span class="h-2 w-2 rounded-full bg-[#16A34A]"></span>
+            <span class="font-mono-tech text-[11px] font-semibold tracking-wider text-[#3F6212] uppercase">
+              Portfolio CMS Studio
+            </span>
+          </div>
+          <h1 class="font-display text-[clamp(2rem,4vw,3rem)] leading-[1.08] font-extrabold tracking-[-0.025em] text-[#0F172A]">
+            Publish <span class="gradient-text">Projects &amp; Blogs</span>.
+          </h1>
+          <p class="mt-2 max-w-2xl text-sm leading-relaxed text-[#475569] sm:text-base">
+            Add new projects and blog posts directly to your portfolio. Changes sync immediately to the main page via browser storage, and you can export JSON anytime.
+          </p>
+        </div>
+
+        <!-- Live Stats & Export Actions -->
+        <div class="flex flex-wrap items-center gap-2.5">
+          <span
+            id="admin-counts-badge"
+            class="rounded-full border border-[#0F172A]/10 bg-white px-3.5 py-2 font-mono-tech text-xs font-semibold text-[#0F172A] shadow-xs"
+          >
+            0 Projects · 0 Blogs
+          </span>
+          <button
+            id="admin-export-btn"
+            type="button"
+            class="rounded-full border border-[#65A30D]/45 bg-[#ECFCCB] px-3.5 py-2 font-mono-tech text-xs font-semibold text-[#3F6212] transition-colors hover:bg-[#D9F99D]"
+          >
+            Copy Custom JSON
+          </button>
+          <button
+            id="admin-reset-btn"
+            type="button"
+            class="rounded-full border border-[#0F172A]/10 bg-white px-3.5 py-2 font-mono-tech text-xs font-medium text-[#475569] transition-colors hover:border-red-300 hover:text-red-600"
+          >
+            Reset Custom
+          </button>
+        </div>
+      </div>
+
+      <!-- Toast Feedback Banner -->
+      <div
+        id="admin-toast"
+        role="status"
+        aria-live="polite"
+        class="mb-6 hidden items-center justify-between gap-4 rounded-2xl border border-[#65A30D]/45 bg-[#ECFCCB] px-4 py-3 text-sm font-medium text-[#3F6212]"
+      >
+        <span id="admin-toast-text">Saved!</span>
+        <a id="admin-toast-link" href="../#home" class="font-mono-tech text-xs font-bold underline">
+          View on Portfolio ↗
+        </a>
+      </div>
+
+      <!-- Studio Mode Tabs -->
+      <div class="mb-6 inline-flex rounded-full border border-[#0F172A]/10 bg-white/90 p-1 shadow-xs" role="tablist">
+        <button
+          id="tab-btn-projects"
+          type="button"
+          role="tab"
+          aria-selected="true"
+          data-admin-tab="projects"
+          class="rounded-full bg-[#15803D] px-5 py-2 font-mono-tech text-xs font-semibold text-white transition-all"
+        >
+          + Add Project
+        </button>
+        <button
+          id="tab-btn-blogs"
+          type="button"
+          role="tab"
+          aria-selected="false"
+          data-admin-tab="blogs"
+          class="rounded-full px-5 py-2 font-mono-tech text-xs font-semibold text-[#475569] transition-all hover:text-[#0F172A]"
+        >
+          + Add Blog
+        </button>
+      </div>
+
+      <!-- PANEL 1: ADD PROJECT -->
+      <section id="panel-projects" class="grid grid-cols-1 gap-8 lg:grid-cols-12">
+        <form
+          id="admin-project-form"
+          class="glass-panel rounded-3xl border border-[#0F172A]/10 bg-white/95 p-6 shadow-sm sm:p-8 lg:col-span-7"
+        >
+          <h2 id="proj-form-heading" class="font-display mb-5 text-xl font-bold text-[#0F172A]">New Project Details</h2>
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <label for="proj-name" class="font-mono-tech mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-[#475569]">
+                Project Name *
+              </label>
+              <input
+                id="proj-name"
+                type="text"
+                required
+                placeholder="e.g. MedFlow Copilot"
+                class="w-full rounded-xl border border-[#0F172A]/12 bg-white px-3.5 py-2.5 text-sm text-[#0F172A] focus:border-[#65A30D] focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label for="proj-category" class="font-mono-tech mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-[#475569]">
+                Category *
+              </label>
+              <input
+                id="proj-category"
+                type="text"
+                required
+                placeholder="e.g. Healthcare × AI"
+                class="w-full rounded-xl border border-[#0F172A]/12 bg-white px-3.5 py-2.5 text-sm text-[#0F172A] focus:border-[#65A30D] focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label for="proj-filter" class="font-mono-tech mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-[#475569]">
+                Filter Group
+              </label>
+              <select
+                id="proj-filter"
+                class="w-full rounded-xl border border-[#0F172A]/12 bg-white px-3.5 py-2.5 text-sm text-[#0F172A] focus:border-[#65A30D] focus:outline-none"
+              >
+                <option value="healthcare-ai">Healthcare &amp; AI</option>
+                <option value="digital-edtech">Digital &amp; EdTech</option>
+                <option value="gaming-ar">Gaming &amp; AR</option>
+                <option value="product-work">Product Work</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="proj-status" class="font-mono-tech mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-[#475569]">
+                Status
+              </label>
+              <select
+                id="proj-status"
+                class="w-full rounded-xl border border-[#0F172A]/12 bg-white px-3.5 py-2.5 text-sm text-[#0F172A] focus:border-[#65A30D] focus:outline-none"
+              >
+                <option value="Concept">Concept</option>
+                <option value="Prototype">Prototype</option>
+                <option value="In Progress">In Progress</option>
+                <option value="Active">Active</option>
+              </select>
+            </div>
+
+            <div class="sm:col-span-2">
+              <label for="proj-short" class="font-mono-tech mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-[#475569]">
+                Short Description *
+              </label>
+              <textarea
+                id="proj-short"
+                rows="2"
+                required
+                placeholder="Concise 1–2 sentence summary shown on project cards."
+                class="w-full rounded-xl border border-[#0F172A]/12 bg-white px-3.5 py-2.5 text-sm text-[#0F172A] focus:border-[#65A30D] focus:outline-none"
+              ></textarea>
+            </div>
+
+            <div class="sm:col-span-2">
+              <label for="proj-problem" class="font-mono-tech mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-[#475569]">
+                Problem Statement
+              </label>
+              <textarea
+                id="proj-problem"
+                rows="2"
+                placeholder="What human or system bottleneck does this address?"
+                class="w-full rounded-xl border border-[#0F172A]/12 bg-white px-3.5 py-2.5 text-sm text-[#0F172A] focus:border-[#65A30D] focus:outline-none"
+              ></textarea>
+            </div>
+
+            <div class="sm:col-span-2">
+              <label for="proj-solution" class="font-mono-tech mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-[#475569]">
+                Solution / Approach
+              </label>
+              <textarea
+                id="proj-solution"
+                rows="2"
+                placeholder="How does your concept solve it?"
+                class="w-full rounded-xl border border-[#0F172A]/12 bg-white px-3.5 py-2.5 text-sm text-[#0F172A] focus:border-[#65A30D] focus:outline-none"
+              ></textarea>
+            </div>
+
+            <div>
+              <label for="proj-tech" class="font-mono-tech mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-[#475569]">
+                Tech &amp; Focus (comma separated)
+              </label>
+              <input
+                id="proj-tech"
+                type="text"
+                placeholder="AI, Mobile, B.Pharm"
+                class="w-full rounded-xl border border-[#0F172A]/12 bg-white px-3.5 py-2.5 text-sm text-[#0F172A] focus:border-[#65A30D] focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label for="proj-motif" class="font-mono-tech mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-[#475569]">
+                Artwork Motif
+              </label>
+              <select
+                id="proj-motif"
+                class="w-full rounded-xl border border-[#0F172A]/12 bg-white px-3.5 py-2.5 text-sm text-[#0F172A] focus:border-[#65A30D] focus:outline-none"
+              >
+                <option value="hospease">Pulse / Healthcare Wave</option>
+                <option value="dark">Orbit / AI Core</option>
+                <option value="taplearn">Mobile / Card Frame</option>
+                <option value="spryzen">Growth / Trajectory</option>
+                <option value="realmwars">Hexagon / Spatial</option>
+                <option value="bubblepanda">Playful Orbs</option>
+                <option value="only4u">Editorial Frame</option>
+              </select>
+            </div>
+
+            <div class="sm:col-span-2">
+              <label for="proj-photo" class="font-mono-tech mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-[#475569]">
+                Project Cover Photo (optional)
+              </label>
+              <div class="flex flex-wrap items-center gap-3">
+                <label
+                  for="proj-photo"
+                  class="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-dashed border-[#65A30D]/55 bg-[#F4FAF0]/70 px-4 py-2.5 font-mono-tech text-xs font-semibold text-[#15803D] transition-colors hover:bg-[#ECFCCB]"
+                >
+                  <span>Upload Photo</span>
+                  <input id="proj-photo" type="file" accept="image/*" class="sr-only" />
+                </label>
+                <button
+                  id="proj-photo-remove"
+                  type="button"
+                  class="hidden rounded-full border border-red-200 bg-red-50 px-3 py-1.5 font-mono-tech text-[11px] font-semibold text-red-600 hover:bg-red-100"
+                >
+                  Remove Photo
+                </button>
+              </div>
+              <div id="proj-photo-preview-wrap" class="mt-3 hidden overflow-hidden rounded-2xl border border-[#0F172A]/10 bg-[#F4FAF0]">
+                <img id="proj-photo-preview" src="" alt="Project cover preview" class="max-h-44 w-full object-cover" />
+              </div>
+            </div>
+
+            <div class="sm:col-span-2">
+              <label for="proj-url" class="font-mono-tech mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-[#475569]">
+                Detail / Live URL (optional)
+              </label>
+              <input
+                id="proj-url"
+                type="text"
+                placeholder="https://... or ./my-project/"
+                class="w-full rounded-xl border border-[#0F172A]/12 bg-white px-3.5 py-2.5 text-sm text-[#0F172A] focus:border-[#65A30D] focus:outline-none"
+              />
+            </div>
+          </div>
+
+          <div class="mt-6 flex items-center justify-end gap-3">
+            <button
+              id="proj-cancel-edit"
+              type="button"
+              class="hidden rounded-full border border-[#0F172A]/12 bg-white px-5 py-3 text-sm font-semibold text-[#475569] hover:text-[#0F172A]"
+            >
+              Cancel Edit
+            </button>
+            <button
+              id="proj-submit-btn"
+              type="submit"
+              class="gradient-btn rounded-full px-6 py-3 text-sm font-semibold text-white"
+            >
+              Publish Project →
+            </button>
+          </div>
+        </form>
+
+        <!-- Existing Projects List -->
+        <aside class="glass-panel rounded-3xl border border-[#0F172A]/10 bg-white/90 p-6 shadow-sm lg:col-span-5">
+          <div class="mb-4 flex items-center justify-between">
+            <h3 class="font-display text-lg font-bold text-[#0F172A]">All Projects</h3>
+            <a href="../#projects" class="font-mono-tech text-xs font-semibold text-[#15803D] hover:underline">
+              View Section ↗
+            </a>
+          </div>
+          <div id="admin-projects-list" class="max-h-[560px] space-y-2.5 overflow-y-auto pr-1"></div>
+        </aside>
+      </section>
+
+      <!-- PANEL 2: ADD BLOG -->
+      <section id="panel-blogs" class="hidden grid-cols-1 gap-8 lg:grid-cols-12">
+        <form
+          id="admin-blog-form"
+          class="glass-panel rounded-3xl border border-[#0F172A]/10 bg-white/95 p-6 shadow-sm sm:p-8 lg:col-span-7"
+        >
+          <h2 id="blog-form-heading" class="font-display mb-5 text-xl font-bold text-[#0F172A]">Write New Blog Post</h2>
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div class="sm:col-span-2">
+              <label for="blog-title" class="font-mono-tech mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-[#475569]">
+                Blog Title *
+              </label>
+              <input
+                id="blog-title"
+                type="text"
+                required
+                placeholder="e.g. Designing Calmer Clinical Workflows with AI"
+                class="w-full rounded-xl border border-[#0F172A]/12 bg-white px-3.5 py-2.5 text-sm text-[#0F172A] focus:border-[#65A30D] focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label for="blog-category" class="font-mono-tech mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-[#475569]">
+                Category *
+              </label>
+              <select
+                id="blog-category"
+                class="w-full rounded-xl border border-[#0F172A]/12 bg-white px-3.5 py-2.5 text-sm text-[#0F172A] focus:border-[#65A30D] focus:outline-none"
+              >
+                <option value="Healthcare">Healthcare</option>
+                <option value="AI & Tech">AI &amp; Tech</option>
+                <option value="Product">Product</option>
+                <option value="Startup">Startup</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="blog-date" class="font-mono-tech mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-[#475569]">
+                Publish Date
+              </label>
+              <input
+                id="blog-date"
+                type="date"
+                class="w-full rounded-xl border border-[#0F172A]/12 bg-white px-3.5 py-2.5 text-sm text-[#0F172A] focus:border-[#65A30D] focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label for="blog-tags" class="font-mono-tech mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-[#475569]">
+                Tags (comma separated)
+              </label>
+              <input
+                id="blog-tags"
+                type="text"
+                placeholder="B.Pharm, Digital Health, AI"
+                class="w-full rounded-xl border border-[#0F172A]/12 bg-white px-3.5 py-2.5 text-sm text-[#0F172A] focus:border-[#65A30D] focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label for="blog-readtime" class="font-mono-tech mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-[#475569]">
+                Read Time (optional)
+              </label>
+              <input
+                id="blog-readtime"
+                type="text"
+                placeholder="Auto-calculated if blank"
+                class="w-full rounded-xl border border-[#0F172A]/12 bg-white px-3.5 py-2.5 text-sm text-[#0F172A] focus:border-[#65A30D] focus:outline-none"
+              />
+            </div>
+
+            <div class="sm:col-span-2">
+              <label for="blog-excerpt" class="font-mono-tech mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-[#475569]">
+                Short Excerpt *
+              </label>
+              <textarea
+                id="blog-excerpt"
+                rows="2"
+                required
+                placeholder="A brief 1–2 sentence hook shown on the blog card."
+                class="w-full rounded-xl border border-[#0F172A]/12 bg-white px-3.5 py-2.5 text-sm text-[#0F172A] focus:border-[#65A30D] focus:outline-none"
+              ></textarea>
+            </div>
+
+            <div class="sm:col-span-2">
+              <label for="blog-photo" class="font-mono-tech mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-[#475569]">
+                Blog Cover Photo (optional)
+              </label>
+              <div class="flex flex-wrap items-center gap-3">
+                <label
+                  for="blog-photo"
+                  class="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-dashed border-[#65A30D]/55 bg-[#F4FAF0]/70 px-4 py-2.5 font-mono-tech text-xs font-semibold text-[#15803D] transition-colors hover:bg-[#ECFCCB]"
+                >
+                  <span>Upload Photo</span>
+                  <input id="blog-photo" type="file" accept="image/*" class="sr-only" />
+                </label>
+                <button
+                  id="blog-photo-remove"
+                  type="button"
+                  class="hidden rounded-full border border-red-200 bg-red-50 px-3 py-1.5 font-mono-tech text-[11px] font-semibold text-red-600 hover:bg-red-100"
+                >
+                  Remove Photo
+                </button>
+              </div>
+              <div id="blog-photo-preview-wrap" class="mt-3 hidden overflow-hidden rounded-2xl border border-[#0F172A]/10 bg-[#F4FAF0]">
+                <img id="blog-photo-preview" src="" alt="Blog cover preview" class="max-h-44 w-full object-cover" />
+              </div>
+            </div>
+
+            <div class="sm:col-span-2">
+              <label for="blog-content" class="font-mono-tech mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-[#475569]">
+                Article Content * (blank lines = paragraphs, ## = heading)
+              </label>
+              <textarea
+                id="blog-content"
+                rows="7"
+                required
+                placeholder="Write your full article here...&#10;&#10;## Key Takeaway&#10;&#10;Use blank lines between paragraphs."
+                class="w-full rounded-xl border border-[#0F172A]/12 bg-white px-3.5 py-2.5 text-sm leading-relaxed text-[#0F172A] focus:border-[#65A30D] focus:outline-none"
+              ></textarea>
+            </div>
+          </div>
+
+          <div class="mt-6 flex items-center justify-end gap-3">
+            <button
+              id="blog-cancel-edit"
+              type="button"
+              class="hidden rounded-full border border-[#0F172A]/12 bg-white px-5 py-3 text-sm font-semibold text-[#475569] hover:text-[#0F172A]"
+            >
+              Cancel Edit
+            </button>
+            <button
+              id="blog-submit-btn"
+              type="submit"
+              class="gradient-btn rounded-full px-6 py-3 text-sm font-semibold text-white"
+            >
+              Publish Blog →
+            </button>
+          </div>
+        </form>
+
+        <!-- Existing Blogs List -->
+        <aside class="glass-panel rounded-3xl border border-[#0F172A]/10 bg-white/90 p-6 shadow-sm lg:col-span-5">
+          <div class="mb-4 flex items-center justify-between">
+            <h3 class="font-display text-lg font-bold text-[#0F172A]">Published Blogs</h3>
+            <a href="../#blogs" class="font-mono-tech text-xs font-semibold text-[#15803D] hover:underline">
+              View Section ↗
+            </a>
+          </div>
+          <div id="admin-blogs-list" class="max-h-[560px] space-y-2.5 overflow-y-auto pr-1"></div>
+        </aside>
+      </section>
+    </main>
+
+    <script src="../js/data.js?v=3"></script>
+    <script src="../js/admin.js?v=2"></script>
+  </body>
+</html>

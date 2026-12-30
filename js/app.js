@@ -29,55 +29,6 @@
   };
 
   /* --------------------------------------------------
-   * 2. Custom Desktop Cursor (pointer-events: none)
-   * -------------------------------------------------- */
-  const initCustomCursor = () => {
-    const dot = document.getElementById("custom-cursor-dot");
-    const ring = document.getElementById("custom-cursor-ring");
-    if (!dot || !ring) return;
-    if (isReducedMotion() || window.matchMedia("(pointer: coarse)").matches) return;
-
-    let mouseX = -100;
-    let mouseY = -100;
-    let ringX = -100;
-    let ringY = -100;
-    let rafId = null;
-
-    const animateRing = () => {
-      ringX += (mouseX - ringX) * 0.16;
-      ringY += (mouseY - ringY) * 0.16;
-      ring.style.left = `${ringX}px`;
-      ring.style.top = `${ringY}px`;
-      rafId = requestAnimationFrame(animateRing);
-    };
-
-    window.addEventListener("mousemove", (e) => {
-      mouseX = e.clientX;
-      mouseY = e.clientY;
-      dot.style.left = `${mouseX}px`;
-      dot.style.top = `${mouseY}px`;
-      dot.style.opacity = "1";
-      ring.style.opacity = "1";
-      if (!rafId) rafId = requestAnimationFrame(animateRing);
-    });
-
-    document.addEventListener("mouseleave", () => {
-      dot.style.opacity = "0";
-      ring.style.opacity = "0";
-    });
-
-    document.addEventListener("mouseover", (e) => {
-      const target = e.target;
-      if (!(target instanceof Element)) return;
-      const projectCard = target.closest("[data-cursor-project]");
-      const interactive = target.closest("a, button, [role='button']");
-
-      ring.classList.toggle("is-project", Boolean(projectCard));
-      ring.classList.toggle("is-hover", !projectCard && Boolean(interactive));
-    });
-  };
-
-  /* --------------------------------------------------
    * 3. Neural / Orbital Node Canvas + Click Ripples
    * -------------------------------------------------- */
   const initNeuralCanvas = () => {
@@ -1934,6 +1885,202 @@
     });
   };
 
+  /* --------------------------------------------------
+   * 7b. Blogs & Field Notes Section + Reader Modal
+   * -------------------------------------------------- */
+  const initBlogs = () => {
+    const grid = document.getElementById("blogs-grid");
+    const searchInput = document.getElementById("blog-search");
+    const filterButtons = document.querySelectorAll("[data-blog-filter]");
+    const modal = document.getElementById("blog-reader-modal");
+    const modalBackdrop = document.getElementById("blog-modal-backdrop");
+    const modalClose = document.getElementById("blog-modal-close");
+    const modalCategory = document.getElementById("blog-modal-category");
+    const modalMeta = document.getElementById("blog-modal-meta");
+    const modalCover = document.getElementById("blog-modal-cover");
+    const modalTitle = document.getElementById("blog-modal-title");
+    const modalTags = document.getElementById("blog-modal-tags");
+    const modalBody = document.getElementById("blog-modal-body");
+
+    if (!grid) return;
+
+    const blogs = Array.isArray(DATA.blogs) ? DATA.blogs : [];
+    let activeCategory = "all";
+    let query = "";
+
+    const escapeHtml = (str) =>
+      String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+
+    const formatContent = (raw) => {
+      const blocks = String(raw || "").split(/\n\s*\n/).filter(Boolean);
+      return blocks
+        .map((block) => {
+          const trimmed = block.trim();
+          if (trimmed.startsWith("## ")) {
+            return `<h4 class="font-display pt-2 text-lg font-bold text-[#0F172A] sm:text-xl">${escapeHtml(trimmed.slice(3))}</h4>`;
+          }
+          return `<p>${escapeHtml(trimmed)}</p>`;
+        })
+        .join("");
+    };
+
+    const openBlog = (blogId) => {
+      const blog = blogs.find((b) => b.id === blogId);
+      if (!blog || !modal) return;
+      if (modalCategory) modalCategory.textContent = blog.category || "Article";
+      if (modalMeta) modalMeta.textContent = `${blog.date || ""} · ${blog.readTime || "3 min read"}`;
+      if (modalCover) {
+        if (blog.coverImage) {
+          modalCover.src = blog.coverImage;
+          modalCover.alt = blog.title || "Blog cover";
+          modalCover.classList.remove("hidden");
+        } else {
+          modalCover.src = "";
+          modalCover.classList.add("hidden");
+        }
+      }
+      if (modalTitle) modalTitle.textContent = blog.title || "";
+      if (modalTags) {
+        modalTags.innerHTML = (blog.tags || [])
+          .map(
+            (tag) =>
+              `<span class="rounded-full border border-[#0F172A]/10 bg-[#F4FAF0] px-2.5 py-0.5 font-mono-tech text-[10px] font-medium text-[#334155]">${escapeHtml(tag)}</span>`
+          )
+          .join("");
+      }
+      if (modalBody) modalBody.innerHTML = formatContent(blog.content || blog.excerpt || "");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      document.body.style.overflow = "hidden";
+    };
+
+    const closeBlog = () => {
+      if (!modal) return;
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      document.body.style.overflow = "";
+    };
+
+    const renderBlogs = () => {
+      const q = query.trim().toLowerCase();
+      const visible = blogs.filter((b) => {
+        const matchesCat = activeCategory === "all" || b.category === activeCategory;
+        const matchesQuery =
+          !q ||
+          (b.title || "").toLowerCase().includes(q) ||
+          (b.excerpt || "").toLowerCase().includes(q) ||
+          (b.category || "").toLowerCase().includes(q) ||
+          (b.tags || []).some((t) => t.toLowerCase().includes(q));
+        return matchesCat && matchesQuery;
+      });
+
+      if (visible.length === 0) {
+        grid.innerHTML = `
+          <div class="glass-panel col-span-full rounded-3xl border border-[#0F172A]/10 bg-white/90 p-10 text-center">
+            <p class="font-display mb-2 text-xl font-bold text-[#0F172A]">No matching blog posts</p>
+            <p class="font-mono-tech mb-4 text-xs text-[#475569]">Try another filter or publish a new post from /admin.</p>
+            <a href="./admin/?tab=blogs" class="inline-flex items-center gap-1.5 rounded-full bg-[#15803D] px-4 py-2 font-mono-tech text-xs font-semibold text-white">
+              + Add Blog in /admin
+            </a>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = visible
+        .map(
+          (blog) => `
+          <article class="glass-panel group flex flex-col justify-between rounded-3xl border border-[#0F172A]/10 bg-white/95 p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#65A30D]/50 hover:shadow-lg">
+            <div>
+              ${
+                blog.coverImage
+                  ? `<div class="mb-4 h-40 w-full overflow-hidden rounded-2xl border border-[#0F172A]/[0.08] bg-[#F4FAF0]"><img src="${escapeHtml(blog.coverImage)}" alt="${escapeHtml(blog.title)}" class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105" /></div>`
+                  : ""
+              }
+              <div class="mb-3.5 flex items-center justify-between gap-2">
+                <span class="rounded-full border border-[#65A30D]/35 bg-[#ECFCCB] px-2.5 py-0.5 font-mono-tech text-[10px] font-semibold text-[#3F6212]">
+                  ${escapeHtml(blog.category || "Article")}
+                </span>
+                <span class="font-mono-tech text-[10px] text-[#64748B]">
+                  ${escapeHtml(blog.date || "")} · ${escapeHtml(blog.readTime || "4 min read")}
+                </span>
+              </div>
+              <h3 class="font-display mb-2.5 text-xl leading-snug font-bold text-[#0F172A] transition-colors group-hover:text-[#15803D]">
+                ${escapeHtml(blog.title)}
+              </h3>
+              <p class="mb-4 line-clamp-3 text-sm leading-relaxed text-[#475569]">
+                ${escapeHtml(blog.excerpt)}
+              </p>
+            </div>
+            <div>
+              <div class="mb-4 flex flex-wrap gap-1.5">
+                ${(blog.tags || [])
+                  .slice(0, 3)
+                  .map(
+                    (tag) =>
+                      `<span class="rounded-full border border-[#0F172A]/[0.08] bg-[#F4FAF0] px-2.5 py-0.5 font-mono-tech text-[10px] text-[#475569]">${escapeHtml(tag)}</span>`
+                  )
+                  .join("")}
+              </div>
+              <button
+                type="button"
+                data-blog-read="${escapeHtml(blog.id)}"
+                class="inline-flex items-center gap-1.5 font-mono-tech text-xs font-semibold text-[#15803D] transition-colors hover:text-[#0F172A]"
+              >
+                Read Article <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </article>
+        `
+        )
+        .join("");
+
+      grid.querySelectorAll("[data-blog-read]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-blog-read");
+          if (id) openBlog(id);
+        });
+      });
+    };
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeCategory = btn.getAttribute("data-blog-filter") || "all";
+        filterButtons.forEach((b) => {
+          const active = b === btn;
+          b.setAttribute("aria-pressed", String(active));
+          b.classList.toggle("border-[#65A30D]/45", active);
+          b.classList.toggle("bg-[#ECFCCB]", active);
+          b.classList.toggle("text-[#3F6212]", active);
+          b.classList.toggle("font-semibold", active);
+          b.classList.toggle("border-[#0F172A]/10", !active);
+          b.classList.toggle("bg-white", !active);
+          b.classList.toggle("text-[#475569]", !active);
+        });
+        renderBlogs();
+      });
+    });
+
+    searchInput?.addEventListener("input", () => {
+      query = searchInput.value || "";
+      renderBlogs();
+    });
+
+    modalClose?.addEventListener("click", closeBlog);
+    modalBackdrop?.addEventListener("click", closeBlog);
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && modal && !modal.classList.contains("hidden")) {
+        closeBlog();
+      }
+    });
+
+    renderBlogs();
+  };
+
   const renderJourney = () => {
     const container = document.getElementById("journey-list");
     if (!container) return;
@@ -2653,7 +2800,6 @@
    * -------------------------------------------------- */
   document.addEventListener("DOMContentLoaded", () => {
     initScrollProgress();
-    initCustomCursor();
     initNeuralCanvas();
     initHeroInteractions();
     initHeroDossierLogoFlow();
@@ -2662,6 +2808,7 @@
     initNavigation();
     renderExpertise();
     initProjects();
+    initBlogs();
     renderJournal();
     renderJourney();
     initStartupGrowth();
